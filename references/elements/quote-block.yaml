@@ -1,4 +1,5 @@
 _generated: 2026-05-21 (deterministic from template)
+_updated: 2026-08-10 (brand standards alignment)
 _manual_fields:
 - when_to_use
 - constraints
@@ -9,22 +10,23 @@ type: element
 name: Quote Block
 description: Full-slide or half-slide customer or analyst quote with attribution.
 section: Overview, agenda, content, and quotes
+brand_authority: .cursor/rules/branding.mdc (flush left; WCAG contrast)
 when_to_use:
 - Customer voice or analyst validation after a challenge/solution slide.
 - Social proof in sales decks — place after ROI metrics.
-- Executive summary as a 'proof point' before the detailed agenda.
+- Executive summary as a proof point before the detailed agenda.
 constraints:
-- 'Quote text: 20–28pt, Red Hat Display, italic, left-aligned.'
-- Attribution line (name + title + company) immediately below the quote.
+- 'Quote text: 20–28pt, Red Hat Display, italic, left-aligned (never justified), #151515.'
+- Attribution line (name + title + company) immediately below the quote; sentence case for titles.
 - Optional headshot photo in right 35% of slide — must be right-click replaceable.
 - Do not use quotation marks AND decorative quote glyphs — pick one.
 - Maximum 50 words for the quote body.
 visual:
   quote_font: 'Red Hat Display italic, 22–26pt, #151515'
-  attribution_font: 'Red Hat Text Medium, 13pt, #EE0000'
+  attribution_font: 'Red Hat Text Medium, 13pt, #ee0000'
   accent: Large opening quote glyph in Red Hat red or 4pt red left rule
   photo_zone: right 30–35%, vertically centred, circular crop optional
-  background: White or very light grey
+  background: White or #f5f5f5
 rh_examples:
 - slide_hint: Full-width quote, no photo, red quote glyph
 - slide_hint: Quote left + headshot photo right

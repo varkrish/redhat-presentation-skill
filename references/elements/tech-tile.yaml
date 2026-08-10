@@ -1,4 +1,5 @@
 _generated: 2026-05-21 (deterministic from template)
+_updated: 2026-08-10 (brand standards alignment)
 _manual_fields:
 - when_to_use
 - constraints
@@ -9,22 +10,28 @@ type: element
 name: Technology / Product Tile
 description: Grid of product or technology names with icons and one-line descriptions.
 section: Overview, agenda, content, and quotes
+brand_authority: >-
+  .cursor/rules/branding.mdc; skills/red-hat-icons; skills/red-hat-logo
+  (product logos vs technology icons).
 when_to_use:
 - Portfolio overview showing multiple Red Hat products in one slide.
 - Solution architecture layers (platform → middleware → app).
 - Partner ecosystem maps.
 constraints:
 - 2×2, 3×2, or 3×3 grid — do not mix tile sizes.
-- 'Each tile: product logo or icon, product name (bold), one-line descriptor.'
+- 'Each tile: icon or product logo, product name (bold, sentence case), one-line descriptor.'
 - Consistent tile size and padding across the grid.
-- Use official Red Hat product logos — not hand-drawn icons.
+- Dense grids: prefer @rhds/icons technology icons (auto-pick) over multiple product logos.
+- Single product with space: official product logo per brand.redhat.com product-logo standards.
+- Never hand-drawn, emoji, or AI-generated logos.
 - Max 9 tiles per slide; if more, split across two slides.
+- Icon size ≤ 100px (typically 32–48px).
 visual:
-  tile_background: White with 1pt light grey border, or flat light grey
+  tile_background: White with 1pt light grey border, or flat #f5f5f5
   logo_zone: top-centre of tile, 32–48px
-  name_font: Red Hat Display, 14–16pt, bold
-  desc_font: Red Hat Text, 12pt, grey
+  name_font: Red Hat Display, 14–16pt, bold, #151515 or #ee0000
+  desc_font: Red Hat Text, 12pt, #595959
   grid_gap: 12–16px consistent gap
 rh_examples:
-- slide_hint: 2×2 RHEL / OpenShift / Ansible / Satellite tiles
+- slide_hint: 2×2 RHEL / OpenShift / Ansible / Satellite tiles with @rhds/icons
 - slide_hint: 3×2 solution layer tiles with coloured headers

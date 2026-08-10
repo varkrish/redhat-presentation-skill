@@ -8,6 +8,10 @@ alwaysApply: true
 
 When generating UI, CSS, or documentation, adhere strictly to these Red Hat guidelines.
 
+> **Golden source for digital UI:** [Red Hat Design System](https://github.com/RedHat-UX/red-hat-design-system) ([ux.redhat.com](https://ux.redhat.com)).  
+> This rule is a condensed agent shorthand. If it conflicts with RHDS foundations/tokens/elements, **RHDS wins**.  
+> See `skills/rhds/SKILL.md`. AI-specific UX: `skills/rh-ai-guidelines/SKILL.md`. Icons: `skills/red-hat-icons/SKILL.md`. Logos/trademarks: `skills/red-hat-logo/SKILL.md`.
+
 ## 1. Color Palette (Core)
 - **Red Hat Red:** `#ee0000` (Brand identity only — never for errors or danger states).
 - **Dark Red:** `#cc0000` (Gradients and hover states paired with Red Hat Red).
@@ -34,30 +38,47 @@ When generating UI, CSS, or documentation, adhere strictly to these Red Hat guid
   ```html
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&family=Red+Hat+Text:wght@400;700&family=Red+Hat+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;700&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   ```
 
-## 5. Icons
+## 5. Logos (trademarks)
+- **Golden source:** https://www.redhat.com/en/about/brand/standards/logo — follow `skills/red-hat-logo/SKILL.md`.
+- **Default:** Logo A (horizontal). Logo C = signage only. Hat alone only for tiny/clear brand context.
+- **Clear space:** ≥ height of the “e” in “Red” on all sides; more is better.
+- **Don't:** stretch, recolour, add shadows/gradients, use grayscale full-colour, use legacy logos/Tux, or **AI-generate** logos/fedoras.
+- **Initiative marks** (e.g. Open Innovation Labs): when used, always show with a Red Hat logo nearby on the same layout.
+- **Presentations:** inline official SVG from `assets/logos/`; no logos on title/closing red slides. **Do not add an Open Innovation Labs footer unless the user explicitly asks** — then use `body.with-oil-footer` and keep the Red Hat header logo on content slides.
+
+## 6. Icons
+- **Preferred source:** Use icons from the official Red Hat icon repository whenever an icon is needed: https://github.com/RedHat-UX/red-hat-icons (npm: `@rhds/icons`). Prefer these over generic emoji, Font Awesome, Material, or ad-hoc SVGs.
+- **Agent workflow:** Follow `skills/red-hat-icons/SKILL.md` — pick the correct set (`standard` for presentations, `ui` / `microns` for product UI, `social` for platforms), verify the name in the catalog, and inline SVG for self-contained HTML.
 - **UI Icons:** Use for navigation/utility. Stroke weight 2px on a 32px grid.
 - **Tech Icons:**
   - Products: Black rounded rectangle background.
   - Components: White rounded rectangle background.
+- **Self-contained HTML:** Inline the SVG (or use a data URI). Do not rely on a network fetch or npm package at runtime for presentations.
+- **Product representation:** Prefer technology icons in tight grids; use full product logos only when space allows (see brand product-logo standards).
 
-## 6. Accessibility
+## 7. Accessibility
 - Minimum body text: 12px (0.75rem at 16px base).
 - Never use colour alone to convey meaning — add labels, patterns, or icons.
 - Dark-on-light contrast must meet WCAG AA (4.5:1 for text, 3:1 for large text/UI).
 
-## 7. Dark Backgrounds
+## 8. Dark Backgrounds
 - On dark panels (`#151515` or `#1a1a1a`), use white (`#ffffff`) text and `#ee0000` for accent borders/highlights.
 - For print, provide a light-mode fallback (white card with red left border) so dark panels remain readable.
+- Logos on dark: use reverse/white wordmark assets — not the standard dark wordmark.
 
-## 8. Print / PDF
+## 9. Print / PDF
 - Always include `print-color-adjust: exact; -webkit-print-color-adjust: exact;` on coloured backgrounds, borders, and text in `@media print` blocks.
 - Use `@page { margin: 0; size: A4 landscape; }` for slide-based exports.
 - Hide navigation and progress UI in print.
 
-## 9. Documentation Sources
+## 10. Documentation Sources
+- **RHDS (golden, digital):** https://github.com/RedHat-UX/red-hat-design-system · https://ux.redhat.com
+- **Logo standards (golden, trademarks):** https://www.redhat.com/en/about/brand/standards/logo
 - Brand Standards: https://www.redhat.com/en/about/brand/standards
+- Red Hat Icons: https://github.com/RedHat-UX/red-hat-icons
 - UI Icons: https://www.redhat.com/en/about/brand/standards/icons/ui-icons
 - Tech Icons: https://www.redhat.com/en/about/brand/standards/icons/technology-icons
+- AI guidelines (RHDS submodule): `skills/rh-ai-guidelines/`

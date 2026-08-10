@@ -1,4 +1,5 @@
 _generated: 2026-05-21 (deterministic from template)
+_updated: 2026-08-10 (brand standards alignment)
 _manual_fields:
 - when_to_use
 - constraints
@@ -9,23 +10,30 @@ type: element
 name: Title Block
 description: Opening or closing slide with presentation title, optional subheading, and presenter name.
 section: Title and closing slides
+brand_authority: >-
+  .cursor/rules/branding.mdc; skills/red-hat-logo. HTML decks prefer no logo on
+  full-bleed red title/closing slides.
 when_to_use:
 - First slide of every deck — never skip.
 - Use a photo-variant when the presentation is for an external audience.
 - Use the plain (no-photo) variant for internal-only decks.
-- Closing 'Thank you' slide reuses the same layout with boilerplate company copy.
+- Closing "Thank you" slide reuses the same layout with boilerplate company copy.
 constraints:
-- Presentation title MUST NOT exceed two lines.
+- Presentation title MUST NOT exceed two lines; use sentence case.
 - Subheading is optional — delete the placeholder if unused; do not leave it blank.
-- Presenter name and title appear in the lower-left zone.
-- Product logo may replace the Red Hat hat logo ONLY on product-focused decks.
+- Presenter name and title appear in the lower-left zone; job titles in sentence case.
+- Prefer Logo A (horizontal) when a logo is required; clear space ≥ height of "e" in "Red".
+- On solid red / gradient backgrounds: omit logo (preferred) or use one-colour white only — never standard dark wordmark.
+- Product logo may appear ONLY on product-focused decks; follow product-logo standards — do not invent lockups.
+- Do not AI-generate logos or fedoras; do not stretch or recolour trademarks.
+- Do not add Open Innovation Labs footer unless the user explicitly requests it.
 - Do not add extra shapes or text outside the defined placeholder zones.
 visual:
-  background: Dark Red Hat red (#EE0000) or full-bleed photo
+  background: 'Red Hat red (#ee0000) or gradient #ee0000 → #cc0000, or full-bleed photo'
   title_font: Red Hat Display, 36–44pt, white
   subheading_font: Red Hat Text, 20–24pt, white
   presenter_font: Red Hat Text, 14pt, white
-  logo_position: top-right, ~2% margin
+  logo_position: optional; if used, respect clear space (~2% margin minimum)
   photo_zone: right 40% of slide, full height
 rh_examples:
 - layout: TITLE_1

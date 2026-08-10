@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RHDS skills test deck — 10 Aug 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&family=Red+Hat+Text:wght@400;700&family=Red+Hat+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --rh-red:#EE0000; --rh-red-dark:#CC0000; --rh-black:#151515; --rh-white:#FFFFFF; --rh-gray-light:#f5f5f5; --rh-gray-dark:#595959; }
+    * { box-sizing: border-box; }
+    body { font-family:'Red Hat Text','Helvetica Neue',Arial,sans-serif; background:#1a1a1a; color:#333; margin:0; padding:0; font-size:16px; overflow:hidden; }
+    h1,h2,h3 { font-family:'Red Hat Display','Helvetica Neue',Arial,sans-serif; font-weight:700; color:var(--rh-black); text-transform:none; }
+    .presentation-container { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
+    .deck-container { position:relative; height:100vh; width:100%; max-width:1400px; max-height:900px; margin:0 auto; }
+    .slide { width:95vw; height:95vh; max-width:1400px; max-height:900px; margin:0 auto; padding:50px 80px 100px; display:none !important; flex-direction:column; background:white; box-shadow:0 20px 80px rgba(0,0,0,.3); position:relative; overflow:hidden; }
+    .slide.active { display:flex !important; }
+    .slide:not(.title-slide)::after { content:''; position:absolute; bottom:20px; right:24px; width:220px; height:42px; background:url('data:image/svg+xml;base64,PHN2ZyBpZD0iTG9nb3MiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEyNjAuMjYgMjQ0Ij48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2UwMDt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPkxvZ28tUmVkX0hhdC1PcGVuX0lubm92YXRpb25fTGFicy1BLVN0YW5kYXJkLVJHQjwvdGl0bGU+PG1ldGFkYXRhPjw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDguMC1jMDAxIDEuMDAwMDAwLCAwMDAwLzAwLzAwLTAwOjAwOjAwICAgICAgICAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6eG1wUmlnaHRzPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvcmlnaHRzLyI+CiAgICAgICAgIDx4bXA6cmhjYy1lZmZlY3RpdmUtb24+MjAyNC0wMy0wM1QyMjozMzo1MS4yNDhaPC94bXA6cmhjYy1lZmZlY3RpdmUtb24+CiAgICAgICAgIDx4bXA6cmhjYy1tZXRhZGF0YS1jb21wbGV0ZS1tb2RlcmF0b3I+cGVuZGluZzwveG1wOnJoY2MtbWV0YWRhdGEtY29tcGxldGUtbW9kZXJhdG9yPgogICAgICAgICA8eG1wOnJoY2MtdHJhbnNsYXRpb24taWQ+VFJBYWQ3OTRlZDMtOTFlYy00ZjQyLTk3M2QtN2JhNTEzYmVhNGJiPC94bXA6cmhjYy10cmFuc2xhdGlvbi1pZD4KICAgICAgICAgPHhtcDpicmFuZC1jb250ZW50LXR5cGU+TG9nbzwveG1wOmJyYW5kLWNvbnRlbnQtdHlwZT4KICAgICAgICAgPHhtcDpDcmVhdGVEYXRlPjIwMjQtMDMtMDNUMjI6MzM6NTEuMjQ4WjwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6cmhjYy1lZmZlY3RpdmUtb24tc2V0LW9uLXVwbG9hZD50cnVlPC94bXA6cmhjYy1lZmZlY3RpdmUtb24tc2V0LW9uLXVwbG9hZD4KICAgICAgICAgPHhtcDpicmFuZC1jb2xvci1tb2RlPlJHQjwveG1wOmJyYW5kLWNvbG9yLW1vZGU+CiAgICAgICAgIDx4bXA6YnJhbmQtbG9nby12ZXJzaW9uPlR3byBsaW5lPC94bXA6YnJhbmQtbG9nby12ZXJzaW9uPgogICAgICAgICA8eG1wOnJoY2MtbWV0YWRhdGEtY29tcGxldGUtdXBsb2FkZXI+cGVuZGluZzwveG1wOnJoY2MtbWV0YWRhdGEtY29tcGxldGUtdXBsb2FkZXI+CiAgICAgICAgIDx4bXA6cmhjYy1maWxlLWxhc3QtbW9kaWZpZWQ+MjAyNC0wNy0xMlQxODoyNTo0Ni42NTlaPC94bXA6cmhjYy1maWxlLWxhc3QtbW9kaWZpZWQ+CiAgICAgICAgIDx4bXA6cmhjYy1hdWRpZW5jZT5yaGNjLWF1ZGllbmNlOmludGVybmFsPC94bXA6cmhjYy1hdWRpZW5jZT4KICAgICAgICAgPHhtcDpyaGNjLXJpZ2h0cy1yZXN0cmljdGVkPm5vPC94bXA6cmhjYy1yaWdodHMtcmVzdHJpY3RlZD4KICAgICAgICAgPHhtcDpicmFuZC1jb250ZW50LXN1YnR5cGU+UHJvZHVjdCBsb2dvczwveG1wOmJyYW5kLWNvbnRlbnQtc3VidHlwZT4KICAgICAgICAgPHhtcDpyaGNjLWRlcml2YXRpdmUtaWQ+REVSYWQ3OTRlZDMtOTFlYy00ZjQyLTk3M2QtN2JhNTEzYmVhNGJiPC94bXA6cmhjYy1kZXJpdmF0aXZlLWlkPgogICAgICAgICA8eG1wOnJoY2MtdXBsb2FkZWQtYnk+cG1laWxsZXVAcmVkaGF0LmNvbTwveG1wOnJoY2MtdXBsb2FkZWQtYnk+CiAgICAgICAgIDx4bXA6YnJhbmQtbG9nby1jb2xvcj5TdGFuZGFyZDwveG1wOmJyYW5kLWxvZ28tY29sb3I+CiAgICAgICAgIDx4bXA6cmhjYy1ub3RpZnktcG9ydGFsLXN1YnNjcmliZXJzLW9uLWNoYW5nZT55ZXM8L3htcDpyaGNjLW5vdGlmeS1wb3J0YWwtc3Vic2NyaWJlcnMtb24tY2hhbmdlPgogICAgICAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4KICAgICAgICAgPGRjOm1vZGlmaWVkPjIwMjQtMTAtMDJUMTk6Mzk6NTUuNjUwWjwvZGM6bW9kaWZpZWQ+CiAgICAgICAgIDxkYzp0aXRsZT4KICAgICAgICAgICAgPHJkZjpBbHQ+CiAgICAgICAgICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+TG9nby1SZWRfSGF0LU9wZW5fSW5ub3ZhdGlvbl9MYWJzLUEtU3RhbmRhcmQtUkdCPC9yZGY6bGk+CiAgICAgICAgICAgIDwvcmRmOkFsdD4KICAgICAgICAgPC9kYzp0aXRsZT4KICAgICAgICAgPHhtcFJpZ2h0czpVc2FnZVRlcm1zPgogICAgICAgICAgICA8cmRmOkFsdD4KICAgICAgICAgICAgICAgPHJkZjpsaSB4bWw6bGFuZz0ieC1kZWZhdWx0Ij5XZSBvbmx5IGNyZWF0ZSBsb2dvcyBmb3IgcHJvZHVjdHMsIG5vdCBmb3IgY29tcG9uZW50cywgZmVhdHVyZXMsIHBsdWctaW5zLCBvciBvcGVyYXRvcnMuIFdoZW4gcmVmZXJyaW5nIHRvIHNvbWV0aGluZyB0aGF0J3Mgbm90IGEgcHJvZHVjdCwgdHlwZSBvdXQgdGhlIG5hbWUgaW4gb3VyIGZvbnQgaW5zdGVhZC4mI3hBOyYjeEE7TGVhcm4gbW9yZSBhYm91dCBwcm9kdWN0IGxvZ29zLjwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpBbHQ+CiAgICAgICAgIDwveG1wUmlnaHRzOlVzYWdlVGVybXM+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgCjw/eHBhY2tldCBlbmQ9InciPz48L21ldGFkYXRhPgo8cGF0aCBkPSJNMjYzLjM5LDIyMC42OGMtMjEuMjEsMC0zNy44Ni0xNi41My0zNy44Ni0zNy41NHMxNi42NS0zNy41NSwzNy44Ni0zNy41NSwzOCwxNi41NCwzOCwzNy41NVMyODQuNjEsMjIwLjY4LDI2My4zOSwyMjAuNjhabTAtNjVjLTE1LjA4LDAtMjYuNzMsMTEuODYtMjYuNzMsMjcuNDZzMTEuNjUsMjcuNDUsMjYuNzMsMjcuNDUsMjYuODMtMTIsMjYuODMtMjcuNDVTMjc4LjU4LDE1NS42OCwyNjMuMzksMTU1LjY4WiIvPjxwYXRoIGQ9Ik0zMTEuNzUsMTY2LjZoMTAuM3Y1LjFhMjQuMTIsMjQuMTIsMCwwLDEsMTYuMjItNS45M2MxNSwwLDI2LjczLDEyLDI2LjczLDI3LjI1cy0xMS43NSwyNy4zNS0yNi45NCwyNy4zNWEyNi43MiwyNi43MiwwLDAsMS0xNS45MS01LjJ2MjUuOWgtMTAuNFptMTAuNCwxNC41NnYyMy45MmMzLjMzLDMuODUsOC44NCw2LjI0LDE0Ljc3LDYuMjQsMTAuMTksMCwxNy44OS03LjgsMTcuODktMTguMnMtNy44LTE4LjMtMTcuODktMTguM0MzMzAuODksMTc0LjgyLDMyNS41OCwxNzcuMTEsMzIyLjE1LDE4MS4xNloiLz48cGF0aCBkPSJNNDAwLjQ2LDIyMC40N2MtMTUuNiwwLTI3Ljc3LTEyLTI3Ljc3LTI3LjQ1LDAtMTUuMjksMTEuNjUtMjcuMjUsMjYuNTItMjcuMjUsMTQuNTYsMCwyNS41OSwxMi4wNiwyNS41OSwyNy42NnYzSDM4M2ExNy44NSwxNy44NSwwLDAsMCwxNy44OSwxNS4xOEEyMC41MSwyMC41MSwwLDAsMCw0MTQuMjksMjA3bDYuNjYsNi41NkEzMS41OSwzMS41OSwwLDAsMSw0MDAuNDYsMjIwLjQ3Wm0tMTcuMzctMzEuODJINDE0LjVjLTEuNTYtOC4xMS03LjgtMTQuMTUtMTUuNDktMTQuMTVDMzkxLDE3NC41LDM4NC42NSwxODAuMjMsMzgzLjA5LDE4OC42NVoiLz48cGF0aCBkPSJNNDM0LjY4LDE2Ni42aDEwLjR2NS4zQTIxLjgsMjEuOCwwLDAsMSw0NjEsMTY1LjU2YzEyLjE3LDAsMjAuNyw4LjQyLDIwLjcsMjAuN3YzMy4yOGgtMTAuNFYxODhjMC04LjMyLTUuMS0xMy40Mi0xMy4xMS0xMy40MmExNSwxNSwwLDAsMC0xMy4xLDYuODZ2MzguMDdoLTEwLjRaIi8+PHBhdGggZD0iTTUxNi42MywxNDYuNzRoMTAuOTJ2NzIuOEg1MTYuNjNaIi8+PHBhdGggZD0iTTU0MS4xNywxNjYuNmgxMC40djUuM2EyMS44LDIxLjgsMCwwLDEsMTUuOTEtNi4zNGMxMi4xNywwLDIwLjcsOC40MiwyMC43LDIwLjd2MzMuMjhoLTEwLjRWMTg4YzAtOC4zMi01LjEtMTMuNDItMTMuMTEtMTMuNDJhMTUsMTUsMCwwLDAtMTMuMSw2Ljg2djM4LjA3aC0xMC40WiIvPjxwYXRoIGQ9Ik02MDAuMTQsMTY2LjZoMTAuNHY1LjNhMjEuNzgsMjEuNzgsMCwwLDEsMTUuOTEtNi4zNGMxMi4xNywwLDIwLjcsOC40MiwyMC43LDIwLjd2MzMuMjhoLTEwLjRWMTg4YzAtOC4zMi01LjEtMTMuNDItMTMuMTEtMTMuNDJhMTUsMTUsMCwwLDAtMTMuMSw2Ljg2djM4LjA3aC0xMC40WiIvPjxwYXRoIGQ9Ik02ODQuMjcsMTY1LjU2QTI3LjUxLDI3LjUxLDAsMSwxLDY1Ni43MSwxOTMsMjcuMTgsMjcuMTgsMCwwLDEsNjg0LjI3LDE2NS41NlpNNzAxLjU0LDE5M2MwLTEwLjMtNy43LTE4LjMxLTE3LjI3LTE4LjMxcy0xNy4zNyw4LTE3LjM3LDE4LjMxLDcuNiwxOC40MSwxNy4zNywxOC40MUM2OTMuODQsMjExLjQzLDcwMS41NCwyMDMuMzEsNzAxLjU0LDE5M1oiLz48cGF0aCBkPSJNNzEzLjcsMTY2LjZoMTEuNDRsMTYuNTQsMzkuNjMsMTYuNTQtMzkuNjNoMTEuMTJsLTIyLjg4LDUyLjk0aC05Ljg4WiIvPjxwYXRoIGQ9Ik03NzMuMDksMjA0LjM1YzAtMTAsOC4xMS0xNi4xMiwyMS40Mi0xNi4xMkEzNy4yMywzNy4yMywwLDAsMSw4MDksMTkxLjE1di01LjYyYzAtNy40OS00LjQ3LTExLjIzLTEyLjktMTEuMjMtNC44OSwwLTkuODgsMS4zNS0xNi40Myw0LjQ3bC0zLjg1LTcuOGM3LjktMy43NSwxNC43Ny01LjQxLDIxLjc0LTUuNDEsMTMuNzMsMCwyMS42Myw2Ljc2LDIxLjYzLDE4LjkzdjM1SDgwOVYyMTVhMjUuMSwyNS4xLDAsMCwxLTE2LjQ0LDUuNTFDNzgxLDIyMC40Nyw3NzMuMDksMjEzLjkyLDc3My4wOSwyMDQuMzVabTIxLjg0LDguNDNhMjAuNDEsMjAuNDEsMCwwLDAsMTQtNXYtOS4xNmEyNy41NSwyNy41NSwwLDAsMC0xMy42My0zLjIyYy03LjU5LDAtMTIuMjcsMy40My0xMi4yNyw4Ljc0Qzc4My4wNywyMDkuMjQsNzg3Ljg1LDIxMi43OCw3OTQuOTMsMjEyLjc4WiIvPjxwYXRoIGQ9Ik04MzUuOSwxNzUuMzRIODI0LjY3VjE2Ni42SDgzNS45VjE1My4wOGwxMC4zLTIuNXYxNmgxNS42djguNzRIODQ2LjJWMjA0YzAsNS40MSwyLjE4LDcuMzksNy44LDcuMzlhMjAuNTUsMjAuNTUsMCwwLDAsNy41OS0xLjI1djguNzNhMzQuMzIsMzQuMzIsMCwwLDEtOS44OCwxLjU2Yy0xMC4yOSwwLTE1LjgxLTQuODgtMTUuODEtMTRaIi8+PHBhdGggZD0iTTg2OC4zNSwxNTEuNjJhNi4zOSw2LjM5LDAsMCwxLDYuMzQtNi40NCw2LjQ1LDYuNDUsMCwxLDEsMCwxMi44OUE2LjM5LDYuMzksMCwwLDEsODY4LjM1LDE1MS42MlptMTEuNTQsNjcuOTJoLTEwLjRWMTY2LjZoMTAuNFoiLz48cGF0aCBkPSJNOTE3LjMzLDE2NS41NkEyNy41MSwyNy41MSwwLDEsMSw4ODkuNzcsMTkzLDI3LjE3LDI3LjE3LDAsMCwxLDkxNy4zMywxNjUuNTZaTTkzNC42LDE5M2MwLTEwLjMtNy43LTE4LjMxLTE3LjI3LTE4LjMxUzkwMCwxODIuNzIsOTAwLDE5M3M3LjU5LDE4LjQxLDE3LjM2LDE4LjQxQzkyNi45LDIxMS40Myw5MzQuNiwyMDMuMzEsOTM0LjYsMTkzWiIvPjxwYXRoIGQ9Ik05NTQuNjcsMTY2LjZoMTAuNHY1LjNBMjEuOCwyMS44LDAsMCwxLDk4MSwxNjUuNTZjMTIuMTcsMCwyMC43LDguNDIsMjAuNywyMC43djMzLjI4aC0xMC40VjE4OGMwLTguMzItNS4xLTEzLjQyLTEzLjExLTEzLjQyYTE1LDE1LDAsMCwwLTEzLjEsNi44NnYzOC4wN2gtMTAuNFoiLz48cGF0aCBkPSJNMTAzNi42MiwxNDYuNzRoMTAuOTJ2NjMuMTNoNDEuOTF2OS42N2gtNTIuODNaIi8+PHBhdGggZD0iTTEwOTYuNTIsMjA0LjM1YzAtMTAsOC4xMS0xNi4xMiwyMS40My0xNi4xMmEzNy4yMiwzNy4yMiwwLDAsMSwxNC40NSwyLjkydi01LjYyYzAtNy40OS00LjQ3LTExLjIzLTEyLjg5LTExLjIzLTQuODksMC05Ljg4LDEuMzUtMTYuNDQsNC40N2wtMy44NC03LjhjNy45LTMuNzUsMTQuNzctNS40MSwyMS43My01LjQxLDEzLjczLDAsMjEuNjQsNi43NiwyMS42NCwxOC45M3YzNWgtMTAuMlYyMTVhMjUuMDcsMjUuMDcsMCwwLDEtMTYuNDMsNS41MUMxMTA0LjQzLDIyMC40NywxMDk2LjUyLDIxMy45MiwxMDk2LjUyLDIwNC4zNVptMjEuODQsOC40M2EyMC4zOCwyMC4zOCwwLDAsMCwxNC01di05LjE2YTI3LjUxLDI3LjUxLDAsMCwwLTEzLjYyLTMuMjJjLTcuNTksMC0xMi4yNywzLjQzLTEyLjI3LDguNzRDMTEwNi41MSwyMDkuMjQsMTExMS4yOSwyMTIuNzgsMTExOC4zNiwyMTIuNzhaIi8+PHBhdGggZD0iTTExODAuODcsMjIwLjM3YTI2LjQ4LDI2LjQ4LDAsMCwxLTE2LTUuM3Y0LjQ3aC0xMC4zdi03Mi44bDEwLjQtMi4yOXYyNy4xNGEyNC41NiwyNC41NiwwLDAsMSwxNi4xMy01LjgyYzE1LDAsMjYuNzIsMTIsMjYuNzIsMjcuMjVTMTE5Ni4wNSwyMjAuMzcsMTE4MC44NywyMjAuMzdaTTExNjUsMTgxLjE2djIzLjkyYzMuMzMsMy44NSw4Ljg1LDYuMjQsMTQuNzcsNi4yNCwxMC4yLDAsMTcuODktNy44LDE3Ljg5LTE4LjJzLTcuOC0xOC4zLTE3Ljg5LTE4LjNDMTE3My42OSwxNzQuODIsMTE2OC4zOSwxNzcuMTEsMTE2NSwxODEuMTZaIi8+PHBhdGggZD0iTTEyMTguMzEsMjA1LjgxYzUuNTEsNC4zNywxMS4zMyw2LjY2LDE3LjI2LDYuNjYsNy40OSwwLDEyLjY5LTMuMjMsMTIuNjktNy45MSwwLTMuNzQtMi43MS01LjkzLTguNTMtNi43NmwtOS41Ny0xLjM1Yy0xMC41LTEuNTYtMTUuODEtNi40NS0xNS44MS0xNC42NiwwLTkuNTcsOC4zMi0xNiwyMC43LTE2YTM2LjI4LDM2LjI4LDAsMCwxLDIxLjMyLDYuNzZsLTUuMyw2Ljg2Yy01LjgzLTMuODQtMTEuMTMtNS41MS0xNi43NS01LjUxLTYuMzQsMC0xMC42MSwyLjkxLTEwLjYxLDcuMTgsMCwzLjg1LDIuNSw1LjcyLDguNzQsNi42NWw5LjU3LDEuMzZjMTAuNSwxLjU2LDE2LDYuNTUsMTYsMTQuNzYsMCw5LjQ3LTkuNTYsMTYuNjQtMjIuMTUsMTYuNjQtOS4xNSwwLTE3LjM3LTIuNy0yMy4xOS03LjhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTI5LDg1YzEyLjUxLDAsMzAuNjEtMi41OCwzMC42MS0xNy40NmExNCwxNCwwLDAsMC0uMzEtMy40MmwtNy40NS0zMi4zNmMtMS43Mi03LjEyLTMuMjMtMTAuMzUtMTUuNzMtMTYuNkMxMjYuMzksMTAuMTksMTA1LjI2LDIsOTksMmMtNS44MiwwLTcuNTUsNy41NC0xNC40NSw3LjU0LTYuNjgsMC0xMS42NC01LjYtMTcuODktNS42LTYsMC05LjkxLDQuMDktMTIuOTMsMTIuNSwwLDAtOC40MSwyMy43Mi05LjQ5LDI3LjE2QTYuNDMsNi40MywwLDAsMCw0NCw0NS41NEM0NCw1NC43Niw4MC4zMyw4NSwxMjksODVtMzIuNTUtMTEuNDJjMS43Myw4LjE5LDEuNzMsOS4wNSwxLjczLDEwLjEzLDAsMTQtMTUuNzQsMjEuNzctMzYuNDMsMjEuNzdDODAsMTA1LjQ3LDM5LjA4LDc4LjEsMzkuMDgsNjBhMTguNDUsMTguNDUsMCwwLDEsMS41MS03LjMzQzIzLjc3LDUzLjUyLDIsNTYuNTQsMiw3NS43MiwyLDEwNy4yLDc2LjU5LDE0NiwxMzUuNjUsMTQ2YzQ1LjI4LDAsNTYuNy0yMC40OCw1Ni43LTM2LjY1LDAtMTIuNzItMTEtMjcuMTYtMzAuODMtMzUuNzgiLz48cGF0aCBkPSJNMTYxLjUyLDczLjU3YzEuNzMsOC4xOSwxLjczLDkuMDUsMS43MywxMC4xMywwLDE0LTE1Ljc0LDIxLjc3LTM2LjQzLDIxLjc3QzgwLDEwNS40NywzOS4wOCw3OC4xLDM5LjA4LDYwYTE4LjQ1LDE4LjQ1LDAsMCwxLDEuNTEtNy4zM2wzLjY2LTkuMDZBNi40Myw2LjQzLDAsMCwwLDQ0LDQ1LjU0QzQ0LDU0Ljc2LDgwLjMzLDg1LDEyOSw4NWMxMi41MSwwLDMwLjYxLTIuNTgsMzAuNjEtMTcuNDZhMTQsMTQsMCwwLDAtLjMxLTMuNDJaIi8+PHBhdGggZD0iTTU4MS4yNCw5NC4zYzAsMTEuODksNy4xNSwxNy42NywyMC4xOSwxNy42N2E1Mi4xMSw1Mi4xMSwwLDAsMCwxMS44OS0xLjY4Vjk2LjUxYTI0Ljg0LDI0Ljg0LDAsMCwxLTcuNjgsMS4xNmMtNS4zNywwLTcuMzYtMS42OC03LjM2LTYuNzNWNjkuOGgxNS41NlY1NS42SDU5OC4yOHYtMThsLTE3LDMuNjhWNTUuNkg1NzBWNjkuOGgxMS4yNVptLTUzLC4zMmMwLTMuNjgsMy42OS01LjQ3LDkuMjYtNS40N2E0My4xMiw0My4xMiwwLDAsMSwxMC4xLDEuMjZ2Ny4xNUEyMS41MSwyMS41MSwwLDAsMSw1MzcsMTAwLjE5Yy01LjQ2LDAtOC43My0yLjEtOC43My01LjU3bTUuMiwxNy41NmM2LDAsMTAuODQtMS4yNiwxNS4zNi00LjMxdjMuMzdoMTYuODJWNzUuNThjMC0xMy41Ni05LjE0LTIxLTI0LjM5LTIxLTguNTIsMC0xNi45NCwyLTI2LDYuMWw2LjEsMTIuNTJjNi41Mi0yLjc0LDEyLTQuNDIsMTYuODMtNC40Miw3LDAsMTAuNjIsMi43MywxMC42Miw4LjMxdjIuNzNhNDkuNTMsNDkuNTMsMCwwLDAtMTIuNjItMS41OGMtMTQuMzEsMC0yMi45Myw2LTIyLjkzLDE2LjczLDAsOS43OCw3Ljc4LDE3LjI0LDIwLjE5LDE3LjI0bS05Mi40NC0uOTRoMTguMDlWODIuNDJoMzAuMjl2MjguODJoMTguMDlWMzcuNjJINDg5LjQzVjY1LjkxSDQ1OS4xNFYzNy42Mkg0NDEuMDVaTTM3Mi4xMiw4My4zN2MwLTgsNi4zMS0xNC4xLDE0LjYyLTE0LjFhMTcuMjIsMTcuMjIsMCwwLDEsMTEuNzgsNC4zMlY5M2ExNi4zNiwxNi4zNiwwLDAsMS0xMS43OCw0LjQyYy04LjIsMC0xNC42Mi02LjEtMTQuNjItMTQuMDltMjYuNjEsMjcuODdoMTYuODNWMzMuOTRsLTE3LDMuNjhWNTguNTVhMjguMywyOC4zLDAsMCwwLTE0LjItMy42OGMtMTYuMTksMC0yOC45MiwxMi41MS0yOC45MiwyOC41QTI4LjI1LDI4LjI1LDAsMCwwLDM4My44LDExMmEyNS4xMiwyNS4xMiwwLDAsMCwxNC45My00LjgzWm0tNzcuMTktNDIuN2M1LjM2LDAsOS44OCwzLjQ3LDExLjY3LDguODNIMzEwYzEuNjgtNS41Nyw1Ljg5LTguODMsMTEuNTctOC44M00yOTIuODMsODMuNDdjMCwxNi4yLDEzLjI1LDI4LjgyLDMwLjI4LDI4LjgyLDkuMzYsMCwxNi4yLTIuNTMsMjMuMjUtOC40MmwtMTEuMjYtMTBjLTIuNjMsMi43NC02LjUyLDQuMjEtMTEuMTQsNC4yMWExNC4zOSwxNC4zOSwwLDAsMS0xMy42OC04LjgzaDM5LjY1Vjg1LjA1YzAtMTcuNjctMTEuODgtMzAuMzktMjguMDgtMzAuMzlhMjguNTcsMjguNTcsMCwwLDAtMjksMjguODFNMjYzLjQ5LDUzLjA4YzYsMCw5LjM2LDMuNzgsOS4zNiw4LjMxcy0zLjM3LDguMzEtOS4zNiw4LjMxSDI0NS42MVY1My4wOFptLTM2LDU4LjE2aDE4LjA5Vjg0LjQyaDEzLjc3bDEzLjg5LDI2LjgyaDIwLjE5bC0xNi4yLTI5LjQ1YTIyLjI3LDIyLjI3LDAsMCwwLDEzLjg4LTIwLjcyYzAtMTMuMjUtMTAuNDEtMjMuNDUtMjYtMjMuNDVIMjI3LjUyWiIvPjwvc3ZnPg==') no-repeat right center / contain; }
+    .title-slide { background:linear-gradient(135deg,#ee0000 0%,#cc0000 100%) !important; color:white !important; justify-content:space-between; padding:60px !important; }
+    .title-slide::after { display:none !important; }
+    .title-slide h1,.title-slide p { color:white !important; }
+    .main-title { font-size:3.2em; font-weight:300; line-height:1.1; margin:0; }
+    .subtitle { font-size:1.5em; font-weight:300; opacity:.9; margin-top:12px; }
+    .presenters { display:flex; justify-content:space-between; margin-top:auto; }
+    .presenter-name { font-size:1.15em; font-weight:500; }
+    .presenter-title { opacity:.85; }
+    .confidential { position:absolute; top:20px; right:24px; font-size:.7em; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+    .slide-header { display:flex; align-items:center; gap:20px; border-bottom:2px solid var(--rh-red); padding-bottom:12px; margin-bottom:8px; }
+    .slide-header .rh-logo { height:36px; width:auto; }
+    .slide-header h1 { color:var(--rh-red); font-size:1.6em; margin:0; flex:1; }
+    h2 { font-size:1.05em; margin:12px 0 18px; font-weight:400; }
+    ul.agenda { list-style:none; padding:0; margin:0; }
+    ul.agenda li { font-size:1.25em; padding:14px 0; border-bottom:1px solid #e0e0e0; color:var(--rh-black); }
+    ul.agenda li span { color:var(--rh-red); font-family:'Red Hat Display',sans-serif; font-weight:700; margin-right:12px; }
+    .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:1; }
+    .tech-tile { background:var(--rh-gray-light); border-top:4px solid var(--rh-red); border-radius:0 0 6px 6px; padding:18px; color:var(--rh-black); }
+    .tech-icon,.metric-icon,.rec-icon { color:var(--rh-red); margin-bottom:6px; }
+    .tech-icon svg,.metric-icon svg,.rec-icon svg { display:block; }
+    .tech-name { font-family:'Red Hat Display',sans-serif; font-weight:700; color:var(--rh-red); font-size:1.05em; }
+    .tech-desc { font-size:.88em; color:var(--rh-gray-dark); line-height:1.35; margin-top:6px; }
+    .metric-grid { display:flex; gap:16px; flex-wrap:wrap; }
+    .metric-card { flex:1; min-width:180px; background:var(--rh-gray-light); border-left:5px solid var(--rh-red); padding:20px; border-radius:0 6px 6px 0; }
+    .metric-card .value { font-family:'Red Hat Display',sans-serif; font-size:2.8em; font-weight:700; color:var(--rh-red); }
+    .metric-card .label { color:var(--rh-gray-dark); margin-top:4px; }
+    .rec-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .rec-card { background:var(--rh-gray-light); border-left:5px solid var(--rh-red); padding:16px 18px; border-radius:0 6px 6px 0; }
+    .rec-title { font-family:'Red Hat Display',sans-serif; font-weight:700; color:var(--rh-red); }
+    .rec-body { font-size:.9em; margin:6px 0; color:var(--rh-black); }
+    .rec-action { font-size:.8em; font-weight:700; color:var(--rh-black); }
+    .pick-note { margin-top:12px; font-size:.72em; color:var(--rh-gray-dark); font-family:'Red Hat Mono',monospace; }
+    .progress-bar { position:fixed; top:0; left:0; height:4px; background:var(--rh-red); width:20%; z-index:20; transition:width .2s; }
+    .navigation { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:rgba(21,21,21,.92); border-radius:999px; padding:8px 16px; display:flex; align-items:center; gap:16px; color:white; z-index:10; }
+    .nav-btn { width:36px; height:36px; border-radius:50%; border:none; background:var(--rh-red); color:white; font-size:1.2em; cursor:pointer; }
+    .nav-btn:disabled { background:#444; cursor:default; }
+    @media print {
+      @page { margin:0; size:A4 landscape; }
+      body { background:white; overflow:visible !important; }
+      .navigation,.progress-bar { display:none !important; }
+      .slide { display:flex !important; page-break-after:always; break-after:page; width:100vw; height:100vh; max-width:100vw; max-height:100vh; box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .title-slide { background:#EE0000 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .tech-tile,.metric-card,.rec-card { background:#f5f5f5 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="presentation-container"><div class="deck-container">
+      <div class="slide active title-slide">
+        <div class="confidential">CONFIDENTIAL — Red Hat associates only</div>
+        <div class="title-content">
+          <h1 class="main-title">RHDS skills test deck</h1>
+          <p class="subtitle">Presentation + icons + golden RHDS rules</p>
+          <p class="subtitle" style="font-size:1em;opacity:.8">10 Aug 2026</p>
+        </div>
+        <div class="presenters"><div class="presenter">
+          <div class="presenter-name">Skills validation</div>
+          <div class="presenter-title">Auto-picked @rhds/icons · UX Black #151515</div>
+        </div></div>
+      </div>
+      <div class="slide">
+        <div class="slide-header"><svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+                        <path d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+                    </svg><h1>Agenda</h1></div>
+        <h2>What this deck validates</h2>
+        <ul class="agenda">
+          <li><span>01</span> Brand tokens from branding rule / RHDS foundations</li>
+          <li><span>02</span> Icon auto-pick from red-hat-icons catalog</li>
+          <li><span>03</span> Tech tiles, metrics, and recommendations</li>
+          <li><span>04</span> Self-contained HTML (no RHDS runtime)</li>
+        </ul>
+      </div>
+      <div class="slide">
+        <div class="slide-header"><svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+                        <path d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+                    </svg><h1>Platform capabilities</h1></div>
+        <h2>Icons auto-selected from @rhds/icons (standard) by concept keywords</h2>
+        <div class="tech-grid">
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/automation (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M14.75 4.38h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62V5a.63.63 0 0 0-.63-.62Zm-.63 6H9.38V5.62h4.74Zm.63 4h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62v-6a.63.63 0 0 0-.63-.62Zm-.63 6H9.38v-4.76h4.74Z"/>
+  <rect x="8.13" y="24.38" width="7.25" height="7.25" rx=".63"/>
+  <path d="M24.25 23.38a.63.63 0 0 0-.63.62v1a2.38 2.38 0 0 1-2.37 2.38h-1.49l.93-.94a.62.62 0 0 0-.88-.88l-2 2a.57.57 0 0 0-.19.41.7.7 0 0 0 .19.47l2 2a.63.63 0 0 0 .88 0 .61.61 0 0 0 0-.88l-.93-.94h1.49A3.63 3.63 0 0 0 24.88 25v-1a.63.63 0 0 0-.63-.62Zm-6-14.76h3A2.38 2.38 0 0 1 23.62 11v1a.63.63 0 0 0 1.26 0v-1a3.63 3.63 0 0 0-3.63-3.62h-3a.62.62 0 1 0 0 1.24Zm3 10h.46a2.49 2.49 0 0 0 .3.73l-.32.33a.62.62 0 0 0 .88.88l.33-.32a2.55 2.55 0 0 0 .72.3V21a.63.63 0 0 0 1.25 0v-.46a2.49 2.49 0 0 0 .73-.3l.33.32a.62.62 0 0 0 .88-.88l-.32-.33a2.49 2.49 0 0 0 .3-.73h.46a.63.63 0 0 0 0-1.25h-.46a2.55 2.55 0 0 0-.3-.72l.32-.33c.58-.56-.32-1.46-.88-.88l-.33.32a2.49 2.49 0 0 0-.73-.3V15a.63.63 0 0 0-1.25 0v.46a2.55 2.55 0 0 0-.72.3l-.33-.32c-.56-.58-1.46.32-.88.88l.32.33a2.55 2.55 0 0 0-.3.72h-.46a.63.63 0 0 0 0 1.25Zm3-2a1.38 1.38 0 0 1 0 2.75 1.38 1.38 0 0 1 0-2.75Z"/>
+</svg>
+</div>
+              <div class="tech-name">Automation at scale</div>
+              <div class="tech-desc">Ansible playbooks and AAP for repeatable ops</div>
+            </div>
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/hybrid-cloud-infrastructure (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M10.5 25.62H28a.75.75 0 0 0 .26-.05 5.11 5.11 0 0 0 .36-10 9.12 9.12 0 0 0-17.28-4.07 7.12 7.12 0 1 0-.84 14.19Zm0-13a5.93 5.93 0 0 1 1.09.11.64.64 0 0 0 .69-.36 7.87 7.87 0 0 1 15.1 3.13v.5a.63.63 0 0 0 .56.66 3.87 3.87 0 0 1-.41 7.71h-17a5.88 5.88 0 0 1 0-11.76ZM31 28.38H5a.62.62 0 1 0 0 1.24h26a.62.62 0 0 0 0-1.24Z"/>
+</svg>
+</div>
+              <div class="tech-name">Hybrid cloud platform</div>
+              <div class="tech-desc">One operational model across footprints</div>
+            </div>
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/container (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="m30.44 10.46-12.13-7a.62.62 0 0 0-.62 0l-12.13 7a.63.63 0 0 0-.31.54v14a.63.63 0 0 0 .31.54l12.13 7a.64.64 0 0 0 .62 0l12.13-7a.63.63 0 0 0 .31-.54V11a.63.63 0 0 0-.31-.54Zm-.94 14.18L18 31.28 6.5 24.64V11.36L18 4.72l11.5 6.64Z"/>
+</svg>
+</div>
+              <div class="tech-name">Container workloads</div>
+              <div class="tech-desc">Cloud-native apps on Kubernetes</div>
+            </div>
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/ai-ml (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M27.008 19.332a11.339 11.339 0 0 1-10.34-10.343c-.03-.322-.344-.615-.668-.615-.324 0-.64.294-.667.617A11.338 11.338 0 0 1 4.996 19.332c-.325.026-.621.342-.621.668 0 .324.293.64.617.668a11.339 11.339 0 0 1 10.34 10.343c.03.322.344.615.668.615.324 0 .64-.294.667-.617a11.338 11.338 0 0 1 10.341-10.341c.324-.028.618-.344.618-.668s-.294-.64-.618-.668ZM16 28.055A12.584 12.584 0 0 0 7.945 20 12.584 12.584 0 0 0 16 11.945 12.584 12.584 0 0 0 24.055 20 12.584 12.584 0 0 0 16 28.055Zm15.402-19.62A4.478 4.478 0 0 1 27.564 4.6.609.609 0 0 0 27 4.1a.609.609 0 0 0-.564.498 4.478 4.478 0 0 1-3.84 3.838c-.26.036-.496.301-.496.564s.237.53.498.564a4.478 4.478 0 0 1 3.838 3.835c.033.262.3.5.564.5.263 0 .53-.237.564-.498a4.478 4.478 0 0 1 3.838-3.837h.002c.26-.036.496-.301.496-.564s-.237-.53-.498-.564ZM27 11.647A5.548 5.548 0 0 0 24.354 9 5.551 5.551 0 0 0 27 6.353 5.547 5.547 0 0 0 29.646 9 5.552 5.552 0 0 0 27 11.646Z"/>
+</svg>
+</div>
+              <div class="tech-name">AI / ML readiness</div>
+              <div class="tech-desc">Models and inference on open platforms</div>
+            </div>
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/api (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M29 23.38a2.62 2.62 0 0 0-2.54 2h-1.2l-1.82-1.82c-.56-.58-1.46.32-.88.88l2 2a.6.6 0 0 0 .44.18h1.46A2.62 2.62 0 1 0 29 23.38Zm0 4a1.38 1.38 0 0 1 0-2.75 1.38 1.38 0 0 1 0 2.75ZM22.62 22v-8a.61.61 0 0 0-.62-.62h-8a.61.61 0 0 0-.62.62v8a.61.61 0 0 0 .62.62h8a.61.61 0 0 0 .62-.62Zm-1.24-.62h-6.76v-6.76h6.76Zm9.62-6h-4a.61.61 0 0 0-.62.62v1.38H24a.62.62 0 0 0 0 1.24h2.38V20a.61.61 0 0 0 .62.62h4a.61.61 0 0 0 .62-.62v-4a.61.61 0 0 0-.62-.62Zm-.62 4h-2.76v-2.76h2.76ZM23 12.62a.62.62 0 0 0 .44-.18l1.82-1.82h1.2a2.62 2.62 0 1 0 0-1.24H25a.6.6 0 0 0-.44.18l-2 2a.62.62 0 0 0 .44 1.06Zm6-4a1.38 1.38 0 0 1 0 2.75 1.38 1.38 0 0 1 0-2.75Zm-22 4a2.62 2.62 0 0 0 2.54-2h1.2l1.82 1.82a.62.62 0 0 0 .88-.88l-2-2a.6.6 0 0 0-.44-.18H9.54A2.62 2.62 0 1 0 7 12.62Zm0-4a1.38 1.38 0 0 1 0 2.75 1.38 1.38 0 0 1 0-2.75Zm-2 12h4a.61.61 0 0 0 .62-.62v-1.38H12a.62.62 0 0 0 0-1.24H9.62V16a.61.61 0 0 0-.62-.62H5a.61.61 0 0 0-.62.62v4a.61.61 0 0 0 .62.62Zm.62-4h2.76v2.76H5.62Zm6.94 6.94-1.82 1.82h-1.2a2.62 2.62 0 1 0 0 1.24H11a.6.6 0 0 0 .44-.18l2-2c.56-.56-.32-1.44-.88-.88ZM7 27.38a1.38 1.38 0 0 1 0-2.75 1.38 1.38 0 0 1 0 2.75Z"/>
+</svg>
+</div>
+              <div class="tech-name">API-led integration</div>
+              <div class="tech-desc">Connect services with consistent patterns</div>
+            </div>
+            <div class="tech-tile">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/edge (auto-picked) -->
+              <div class="tech-icon"><svg fill="currentColor" aria-hidden="true" width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M24.34 16.52c-.2-5.53-7.67-7.28-10.3-2.42-2.56-.21-4.66 1.83-4.66 4.33 0 2.39 1.95 4.34 4.34 4.34h10c.08 0 .15-.01.22-.04 3.32-.54 3.64-5.26.4-6.21Zm-.91 5h-9.72c-4.46-.2-3.84-6.76.57-6.12.29.05.57-.1.69-.37 1.9-4.3 8.39-2.74 8.1 1.96-.02.33.23.62.56.66 2.42.28 2.22 3.84-.2 3.87Zm-18.8-3.49A.64.64 0 0 0 4 17.4c-.34.01-.63.29-.63.63.02.81 1.25.81 1.26 0Zm0 4.2c-.32.12-.49.48-.37.8.11.32.49.49.8.37.33-.12.49-.48.38-.8a.625.625 0 0 0-.81-.37ZM7.25 9.65c.18 0 .36-.08.48-.22.23-.27.19-.66-.08-.88a.61.61 0 0 0-.87.08.62.62 0 0 0 .07.88c.12.09.26.14.4.14Zm-2.63 4.18c.32.1.69-.04.8-.38a.623.623 0 0 0-.38-.8.623.623 0 0 0-.8.38c-.12.32.05.68.38.8Zm6.35-7.31c.11 0 .21-.03.31-.09.3-.17.4-.55.23-.85-.18-.3-.56-.4-.86-.23-.29.18-.4.56-.22.86.11.2.32.31.54.31Zm9.31-1.7c.33.06.66-.17.73-.51.12-.8-1.09-1.02-1.24-.21-.06.34.17.66.51.72Zm4.37 1.57c.29.19.69.07.85-.23a.621.621 0 1 0-1.08-.62c-.17.3-.07.68.23.85Zm-9.12-1.55s.07 0 .11-.01c.8-.14.58-1.37-.22-1.23-.34.06-.57.39-.51.73.06.3.32.51.62.51Zm-8.64 21.7a.62.62 0 1 0 .8.95.62.62 0 1 0-.8-.95Zm24.48-4.34a.623.623 0 0 0-.8.38c-.12.32.05.68.38.8.32.1.69-.04.8-.38a.623.623 0 0 0-.38-.8Zm-.82-8.82c.13.33.49.49.81.37.32-.12.49-.48.37-.81a.62.62 0 0 0-.81-.36c-.32.11-.48.47-.36.8h-.01Zm-2.3 13.21a.62.62 0 0 0 .08.88c.26.23.65.19.88-.07a.63.63 0 0 0-.08-.88.62.62 0 0 0-.88.07ZM32 17.32c-.35 0-.63.28-.63.63-.03.89 1.31.9 1.26-.01a.639.639 0 0 0-.63-.62ZM11.33 29.6a.621.621 0 0 0-.86.22c-.17.3-.07.69.23.86.3.16.68.07.86-.23.17-.3.07-.68-.23-.85Zm4.36 1.58a.623.623 0 1 0 .51.72.618.618 0 0 0-.51-.72Zm4.64-.01c-.34.06-.56.39-.5.73.05.34.39.57.72.5.34-.05.57-.38.51-.72a.628.628 0 0 0-.73-.51Zm8.36-21.58c.15 0 .29-.05.41-.15a.63.63 0 0 0 .07-.88.62.62 0 0 0-.88-.07.62.62 0 0 0-.07.88c.12.14.3.22.47.22ZM24.7 29.58a.63.63 0 0 0-.22.86c.16.3.56.4.85.22.71-.41.08-1.48-.62-1.08Z"/>
+</svg>
+</div>
+              <div class="tech-name">Edge delivery</div>
+              <div class="tech-desc">Push compute closer to the data source</div>
+            </div></div>
+        <p class="pick-note">Auto-picks: Automation at scale→automation · Hybrid cloud platform→hybrid-cloud-infrastructure · Container workloads→container · AI / ML readiness→ai-ml · API-led integration→api · Edge delivery→edge</p>
+      </div>
+      <div class="slide">
+        <div class="slide-header"><svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+                        <path d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+                    </svg><h1>Enablement snapshot</h1></div>
+        <h2>Key numbers — icons matched to metric labels</h2>
+        <div class="metric-grid">
+            <div class="metric-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/automation -->
+              <div class="metric-icon"><svg fill="currentColor" aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M14.75 4.38h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62V5a.63.63 0 0 0-.63-.62Zm-.63 6H9.38V5.62h4.74Zm.63 4h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62v-6a.63.63 0 0 0-.63-.62Zm-.63 6H9.38v-4.76h4.74Z"/>
+  <rect x="8.13" y="24.38" width="7.25" height="7.25" rx=".63"/>
+  <path d="M24.25 23.38a.63.63 0 0 0-.63.62v1a2.38 2.38 0 0 1-2.37 2.38h-1.49l.93-.94a.62.62 0 0 0-.88-.88l-2 2a.57.57 0 0 0-.19.41.7.7 0 0 0 .19.47l2 2a.63.63 0 0 0 .88 0 .61.61 0 0 0 0-.88l-.93-.94h1.49A3.63 3.63 0 0 0 24.88 25v-1a.63.63 0 0 0-.63-.62Zm-6-14.76h3A2.38 2.38 0 0 1 23.62 11v1a.63.63 0 0 0 1.26 0v-1a3.63 3.63 0 0 0-3.63-3.62h-3a.62.62 0 1 0 0 1.24Zm3 10h.46a2.49 2.49 0 0 0 .3.73l-.32.33a.62.62 0 0 0 .88.88l.33-.32a2.55 2.55 0 0 0 .72.3V21a.63.63 0 0 0 1.25 0v-.46a2.49 2.49 0 0 0 .73-.3l.33.32a.62.62 0 0 0 .88-.88l-.32-.33a2.49 2.49 0 0 0 .3-.73h.46a.63.63 0 0 0 0-1.25h-.46a2.55 2.55 0 0 0-.3-.72l.32-.33c.58-.56-.32-1.46-.88-.88l-.33.32a2.49 2.49 0 0 0-.73-.3V15a.63.63 0 0 0-1.25 0v.46a2.55 2.55 0 0 0-.72.3l-.33-.32c-.56-.58-1.46.32-.88.88l.32.33a2.55 2.55 0 0 0-.3.72h-.46a.63.63 0 0 0 0 1.25Zm3-2a1.38 1.38 0 0 1 0 2.75 1.38 1.38 0 0 1 0-2.75Z"/>
+</svg>
+</div>
+              <div class="value">128</div>
+              <div class="label">Playbooks automated</div>
+            </div>
+            <div class="metric-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/kubernetes-pod -->
+              <div class="metric-icon"><svg fill="currentColor" aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="m24.31 14-6-3.47a.62.62 0 0 0-.62 0l-6 3.47a.6.6 0 0 0-.31.54v6.92a.6.6 0 0 0 .31.54l6 3.47a.64.64 0 0 0 .62 0l6-3.47a.6.6 0 0 0 .31-.54v-6.92a.6.6 0 0 0-.31-.54Zm-.93 7.1L18 24.21l-5.38-3.11v-6.2L18 11.79l5.38 3.11Z"/>
+  <path d="M18 3.38A14.62 14.62 0 1 0 32.62 18 14.64 14.64 0 0 0 18 3.38Zm0 28A13.38 13.38 0 1 1 31.38 18 13.39 13.39 0 0 1 18 31.38Z"/>
+</svg>
+</div>
+              <div class="value">42</div>
+              <div class="label">Clusters managed</div>
+            </div>
+            <div class="metric-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/ai-ml -->
+              <div class="metric-icon"><svg fill="currentColor" aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M27.008 19.332a11.339 11.339 0 0 1-10.34-10.343c-.03-.322-.344-.615-.668-.615-.324 0-.64.294-.667.617A11.338 11.338 0 0 1 4.996 19.332c-.325.026-.621.342-.621.668 0 .324.293.64.617.668a11.339 11.339 0 0 1 10.34 10.343c.03.322.344.615.668.615.324 0 .64-.294.667-.617a11.338 11.338 0 0 1 10.341-10.341c.324-.028.618-.344.618-.668s-.294-.64-.618-.668ZM16 28.055A12.584 12.584 0 0 0 7.945 20 12.584 12.584 0 0 0 16 11.945 12.584 12.584 0 0 0 24.055 20 12.584 12.584 0 0 0 16 28.055Zm15.402-19.62A4.478 4.478 0 0 1 27.564 4.6.609.609 0 0 0 27 4.1a.609.609 0 0 0-.564.498 4.478 4.478 0 0 1-3.84 3.838c-.26.036-.496.301-.496.564s.237.53.498.564a4.478 4.478 0 0 1 3.838 3.835c.033.262.3.5.564.5.263 0 .53-.237.564-.498a4.478 4.478 0 0 1 3.838-3.837h.002c.26-.036.496-.301.496-.564s-.237-.53-.498-.564ZM27 11.647A5.548 5.548 0 0 0 24.354 9 5.551 5.551 0 0 0 27 6.353 5.547 5.547 0 0 0 29.646 9 5.552 5.552 0 0 0 27 11.646Z"/>
+</svg>
+</div>
+              <div class="value">9</div>
+              <div class="label">AI use cases</div>
+            </div></div>
+      </div>
+      <div class="slide">
+        <div class="slide-header"><svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+                        <path d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+                    </svg><h1>Recommendations</h1></div>
+        <h2>Next steps — including AI transparency per RHDS AI guidelines</h2>
+        <div class="rec-grid">
+            <div class="rec-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/automation -->
+              <div class="rec-icon"><svg fill="currentColor" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M14.75 4.38h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62V5a.63.63 0 0 0-.63-.62Zm-.63 6H9.38V5.62h4.74Zm.63 4h-6a.63.63 0 0 0-.63.62v6a.63.63 0 0 0 .63.62h6a.63.63 0 0 0 .63-.62v-6a.63.63 0 0 0-.63-.62Zm-.63 6H9.38v-4.76h4.74Z"/>
+  <rect x="8.13" y="24.38" width="7.25" height="7.25" rx=".63"/>
+  <path d="M24.25 23.38a.63.63 0 0 0-.63.62v1a2.38 2.38 0 0 1-2.37 2.38h-1.49l.93-.94a.62.62 0 0 0-.88-.88l-2 2a.57.57 0 0 0-.19.41.7.7 0 0 0 .19.47l2 2a.63.63 0 0 0 .88 0 .61.61 0 0 0 0-.88l-.93-.94h1.49A3.63 3.63 0 0 0 24.88 25v-1a.63.63 0 0 0-.63-.62Zm-6-14.76h3A2.38 2.38 0 0 1 23.62 11v1a.63.63 0 0 0 1.26 0v-1a3.63 3.63 0 0 0-3.63-3.62h-3a.62.62 0 1 0 0 1.24Zm3 10h.46a2.49 2.49 0 0 0 .3.73l-.32.33a.62.62 0 0 0 .88.88l.33-.32a2.55 2.55 0 0 0 .72.3V21a.63.63 0 0 0 1.25 0v-.46a2.49 2.49 0 0 0 .73-.3l.33.32a.62.62 0 0 0 .88-.88l-.32-.33a2.49 2.49 0 0 0 .3-.73h.46a.63.63 0 0 0 0-1.25h-.46a2.55 2.55 0 0 0-.3-.72l.32-.33c.58-.56-.32-1.46-.88-.88l-.33.32a2.49 2.49 0 0 0-.73-.3V15a.63.63 0 0 0-1.25 0v.46a2.55 2.55 0 0 0-.72.3l-.33-.32c-.56-.58-1.46.32-.88.88l.32.33a2.55 2.55 0 0 0-.3.72h-.46a.63.63 0 0 0 0 1.25Zm3-2a1.38 1.38 0 0 1 0 2.75 1.38 1.38 0 0 1 0-2.75Z"/>
+</svg>
+</div>
+              <div class="rec-title">Stand up an Automation CoE</div>
+              <div class="rec-body">Codify playbook standards and reuse.</div>
+              <div class="rec-action">Define owners and a 90-day backlog</div>
+            </div>
+            <div class="rec-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/hybrid-cloud-infrastructure -->
+              <div class="rec-icon"><svg fill="currentColor" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M10.5 25.62H28a.75.75 0 0 0 .26-.05 5.11 5.11 0 0 0 .36-10 9.12 9.12 0 0 0-17.28-4.07 7.12 7.12 0 1 0-.84 14.19Zm0-13a5.93 5.93 0 0 1 1.09.11.64.64 0 0 0 .69-.36 7.87 7.87 0 0 1 15.1 3.13v.5a.63.63 0 0 0 .56.66 3.87 3.87 0 0 1-.41 7.71h-17a5.88 5.88 0 0 1 0-11.76ZM31 28.38H5a.62.62 0 1 0 0 1.24h26a.62.62 0 0 0 0-1.24Z"/>
+</svg>
+</div>
+              <div class="rec-title">Pilot hybrid landing zone</div>
+              <div class="rec-body">Prove one ops model across two clouds.</div>
+              <div class="rec-action">Pick two apps for migration dry-run</div>
+            </div>
+            <div class="rec-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/app-secured -->
+              <div class="rec-icon"><svg fill="currentColor" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M31 4.38H5a.61.61 0 0 0-.62.62v26a.61.61 0 0 0 .62.62h17a.62.62 0 0 0 0-1.24H5.62V5.62h24.76V21a.62.62 0 0 0 1.24 0V5a.61.61 0 0 0-.62-.62Z"/>
+  <path d="m31.13 24-3-.64a.57.57 0 0 0-.26 0l-3 .64a.62.62 0 0 0-.49.61v3.46a3.62 3.62 0 0 0 7.24 0v-3.48a.62.62 0 0 0-.49-.59ZM25 8.37a.63.63 0 0 0-.62.63.63.63 0 0 0 1.25 0 .63.63 0 0 0-.63-.63Zm2 0a.63.63 0 0 0-.62.63.63.63 0 0 0 1.25 0 .63.63 0 0 0-.63-.63Z"/>
+</svg>
+</div>
+              <div class="rec-title">Secure the container path</div>
+              <div class="rec-body">Shift-left policy on image pipelines.</div>
+              <div class="rec-action">Enable scan gates in CI</div>
+            </div>
+            <div class="rec-card">
+              <!-- © Red Hat, Inc. CC-BY-4.0 — standard/ai-ml -->
+              <div class="rec-icon"><svg fill="currentColor" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <path d="M27.008 19.332a11.339 11.339 0 0 1-10.34-10.343c-.03-.322-.344-.615-.668-.615-.324 0-.64.294-.667.617A11.338 11.338 0 0 1 4.996 19.332c-.325.026-.621.342-.621.668 0 .324.293.64.617.668a11.339 11.339 0 0 1 10.34 10.343c.03.322.344.615.668.615.324 0 .64-.294.667-.617a11.338 11.338 0 0 1 10.341-10.341c.324-.028.618-.344.618-.668s-.294-.64-.618-.668ZM16 28.055A12.584 12.584 0 0 0 7.945 20 12.584 12.584 0 0 0 16 11.945 12.584 12.584 0 0 0 24.055 20 12.584 12.584 0 0 0 16 28.055Zm15.402-19.62A4.478 4.478 0 0 1 27.564 4.6.609.609 0 0 0 27 4.1a.609.609 0 0 0-.564.498 4.478 4.478 0 0 1-3.84 3.838c-.26.036-.496.301-.496.564s.237.53.498.564a4.478 4.478 0 0 1 3.838 3.835c.033.262.3.5.564.5.263 0 .53-.237.564-.498a4.478 4.478 0 0 1 3.838-3.837h.002c.26-.036.496-.301.496-.564s-.237-.53-.498-.564ZM27 11.647A5.548 5.548 0 0 0 24.354 9 5.551 5.551 0 0 0 27 6.353 5.547 5.547 0 0 0 29.646 9 5.552 5.552 0 0 0 27 11.646Z"/>
+</svg>
+</div>
+              <div class="rec-title">Disclose AI features early</div>
+              <div class="rec-body">Follow RHDS AI transparency notices.</div>
+              <div class="rec-action">Add labels on generative surfaces</div>
+            </div></div>
+      </div>
+      <div class="slide title-slide">
+        <div class="title-content" style="justify-content:center;">
+          <h1 class="main-title" style="font-size:4em;">Thank you</h1>
+          <p class="subtitle">Questions &amp; discussion</p>
+        </div>
+      </div>
+  </div></div>
+  <div class="navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">&lsaquo;</button>
+    <span><span id="currentSlide">1</span> / <span id="totalSlides"></span></span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">&rsaquo;</button>
+  </div>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    document.getElementById('totalSlides').textContent = slides.length;
+    function changeSlide(d) {
+      slides[current].classList.remove('active');
+      current = Math.max(0, Math.min(slides.length - 1, current + d));
+      slides[current].classList.add('active');
+      document.getElementById('currentSlide').textContent = current + 1;
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('nextBtn').disabled = current === slides.length - 1;
+      document.getElementById('progressBar').style.width = ((current + 1) / slides.length * 100) + '%';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+    changeSlide(0);
+  </script>
+</body>
+</html>

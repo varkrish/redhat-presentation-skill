@@ -98,8 +98,8 @@ complete_print_block: |
       .stops-grid { grid-template-columns: repeat(4, 1fr) !important; }
       .metric-grid { flex-direction: row !important; flex-wrap: wrap !important; }
       .rec-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      /* Footer OIL logo — ensure positioned correctly */
-      .slide:not(.title-slide)::after {
+      /* OIL footer print — only when body.with-oil-footer is set */
+      .with-oil-footer .slide:not(.title-slide)::after {
           bottom: 16px; right: 20px;
           width: 260px; height: 50px;
           print-color-adjust: exact;

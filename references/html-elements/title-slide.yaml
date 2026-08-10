@@ -15,7 +15,8 @@ constraints:
   - Background must be the red gradient (linear-gradient(135deg, #EE0000 0%, #CC0000 100%)).
   - All text is white or rgba(255,255,255,0.9).
   - No slide-header logo on title slides — omit the .slide-header entirely.
-  - Footer OIL logo hidden via CSS (::after is set to display:none on .title-slide).
+  - Footer OIL logo is opt-in only (`body.with-oil-footer`). Default decks have no OIL footer.
+  - When OIL is enabled, it is hidden on .title-slide via CSS.
   - Main title font-size 3.5em or larger (font-weight 300 for elegance).
   - Subtitle font-size 1.8em (font-weight 300).
   - Presenter names at the bottom left / right in a .presenters flex row.

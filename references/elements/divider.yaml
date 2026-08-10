@@ -1,4 +1,5 @@
 _generated: 2026-05-21 (deterministic from template)
+_updated: 2026-08-10 (brand standards alignment)
 _manual_fields:
 - when_to_use
 - constraints
@@ -9,20 +10,22 @@ type: element
 name: Section Divider
 description: Full-bleed coloured slide that signals a new section. No charts or body copy.
 section: Dividers
+brand_authority: .cursor/rules/branding.mdc; skills/red-hat-logo (no logos required on full-bleed red)
 when_to_use:
 - Between every major section of a deck (every 4–8 content slides).
 - As an agenda preview — list upcoming topics as the divider headline.
 - Never use as a content slide; remove all body copy.
 constraints:
-- Headline limited to three lines maximum.
-- Optional section marker text (e.g. 'Part 1') appears in small caps above the headline.
+- Headline limited to three lines maximum; sentence case.
+- Optional section marker text (e.g. "Part 1") appears above the headline — small caps / tracking OK for markers only.
 - Optional supporting copy of ≤ 30 words below headline — use sparingly.
 - No data, charts, or images other than the background.
-- Background is full Red Hat red or a branded gradient.
+- Background is full Red Hat red (#ee0000) or gradient #ee0000 → #cc0000.
+- Do not place standard dark-wordmark logo on red; omit logo or use one-colour white only.
 visual:
-  background: '#EE0000 solid or branded gradient'
+  background: '#ee0000 solid or linear-gradient(135deg, #ee0000, #cc0000)'
   headline_font: Red Hat Display, 32–40pt, white
-  section_marker_font: Red Hat Text Medium, 12pt, white, ALL CAPS
+  section_marker_font: Red Hat Text Medium, 12pt, white, letter-spaced
   supporting_copy_font: Red Hat Text, 16pt, white
   layout_zone: left 60% text, right 40% empty or subtle graphic
 rh_examples:

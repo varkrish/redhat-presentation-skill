@@ -14,28 +14,22 @@ when_to_use:
   - Works best with 3–6 tiles (1–2 rows of 3).
 
 constraints:
-  - .tech-layer: 0.7em, uppercase, letter-spacing 0.08em, var(--rh-gray-dark), bold.
-  - .tech-name: 1.05em, bold, var(--rh-red), line-height 1.2.
-  - .tech-detail: 0.8em, #4d4d4d, line-height 1.35.
+  - .tech-layer: 0.7em, uppercase, letter-spacing 0.08em, var(--rh-gray-dark), bold (700).
+  - .tech-name: 1.05em, bold, var(--rh-red), line-height 1.2; sentence case.
+  - .tech-detail: 0.8em, var(--rh-gray-dark), line-height 1.35.
+  - Optional .tech-icon: inline SVG from @rhds/icons (auto-pick via skills/red-hat-icons), ≤ 48px, fill currentColor, CC-BY-4.0 comment.
   - Red 4px top border on each tile (same pattern as stop-card).
   - Grid is 3-column. For 4 tiles use repeat(2, 1fr); for 6 tiles use repeat(3, 1fr).
   - .tech-layer is optional — omit if the layer/category distinction is not needed.
+  - Prefer technology icons over product logos in dense grids (brand product-logo standards).
 
 html_pattern: |
   <div class="tech-grid">
     <div class="tech-tile">
-      <div class="tech-layer">Layer / Category</div>
-      <div class="tech-name">Product Name</div>
+      <!-- © Red Hat, Inc. CC-BY-4.0 — @rhds/icons standard/{auto-picked-name} -->
+      <div class="tech-icon"><!-- inline SVG ≤ 48px --></div>
+      <div class="tech-layer">Layer / category</div>
+      <div class="tech-name">Product name</div>
       <div class="tech-detail">One to two sentence description of what this product does and its value.</div>
-    </div>
-    <div class="tech-tile">
-      <div class="tech-layer">Layer / Category</div>
-      <div class="tech-name">Second Product</div>
-      <div class="tech-detail">Description.</div>
-    </div>
-    <div class="tech-tile">
-      <div class="tech-layer">Layer / Category</div>
-      <div class="tech-name">Third Product</div>
-      <div class="tech-detail">Description.</div>
     </div>
   </div>

@@ -20,7 +20,7 @@ optional_elements:
 - data-table
 - timeline
 constraints:
-- Do not use red to represent negative data — use dark grey (#333333) or amber.
+- Do not use red to represent negative data — use dark grey (#595959 / #151515) or warning yellow (#f8ce1c) / danger orange (#f0561d).
 - All charts must have source citations.
 - 'For all charts: remember to not use colour alone to visualise and distinguish data — utilise text sizing, spacing, contrast.'
 - 'Column headers in tables: maximum two lines.'

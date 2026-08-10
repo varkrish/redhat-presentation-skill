@@ -12,10 +12,12 @@ when_to_use:
   - Never on .title-slide.
 
 constraints:
-  - Logo is always the inline Red Hat SVG — NEVER use <img src="..."> for the header logo.
-  - h1 text is right-aligned, color var(--rh-red), font-size 1.6em, max one line.
-  - Logo height is 45px.
+  - Logo is always inline Red Hat Logo A SVG from assets/logos/RedHat-logo.svg — NEVER <img src> to an external URL.
+  - Follow skills/red-hat-logo: preserve aspect ratio (height + width:auto); clear space ≥ height of “e” in “Red”; never stretch, recolour, shadow, or AI-generate.
+  - Logo height is 36–45px on 1400×900 slides.
+  - h1 text is right-aligned, color var(--rh-red), font-size 1.6em, max one line; sentence case.
   - After .slide-header, add an optional <h2> for the subheading (max two lines).
+  - Title/closing slides omit .slide-header entirely.
 
 rh_logo_svg: |
   <!-- Copy this exact SVG block into every content slide header -->

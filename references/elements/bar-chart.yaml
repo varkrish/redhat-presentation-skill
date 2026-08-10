@@ -1,4 +1,5 @@
 _generated: 2026-05-21 (deterministic from template)
+_updated: 2026-08-10 (brand standards alignment)
 _manual_fields:
 - when_to_use
 - constraints
@@ -9,24 +10,27 @@ type: element
 name: Bar / Column Chart
 description: Vertical or horizontal bar chart for comparing categories or showing trends.
 section: Data, tables, and timelines
+brand_authority: .cursor/rules/branding.mdc (contextual colours; red is brand identity only)
 when_to_use:
 - Market share comparison across competitors.
 - Year-over-year growth data (3–5 years).
 - Survey results or benchmark data.
 - Never use for continuous time-series — use a line chart instead.
 constraints:
-- 'Primary series colour: Red Hat red (#EE0000). Secondary: dark grey (#333333).'
-- Do NOT use red to represent negative or bad data — use grey or amber.
+- 'Primary series colour: Red Hat red (#ee0000). Secondary: UX Black / dark grey (#151515 or #595959).'
+- Do NOT use red to represent negative, error, or danger — use grey, warning yellow (#f8ce1c), or danger orange (#f0561d).
+- Optional positive series: success green (#3d7317).
 - Do not use colour alone to distinguish series — add labels or patterns.
 - Maximum 8 bars per chart for readability.
 - Source citation required below the chart.
-- 'Axis labels: Red Hat Text, 11pt; Chart title: Red Hat Display, 14pt bold.'
-- 'To edit: click chart → dropdown → ''Open source'' to update data.'
+- 'Axis labels: Red Hat Text, 11pt, #595959; Chart title: Red Hat Display, 14pt bold, #151515, sentence case.'
+- 'To edit: click chart → dropdown → Open source to update data.'
 visual:
-  primary_fill: '#EE0000'
-  secondary_fill: '#333333'
-  axis_font: 'Red Hat Text, 11pt, #555555'
-  title_font: Red Hat Display, 14pt, bold
+  primary_fill: '#ee0000'
+  secondary_fill: '#595959'
+  success_fill: '#3d7317'
+  axis_font: 'Red Hat Text, 11pt, #595959'
+  title_font: 'Red Hat Display, 14pt, bold, #151515'
   grid_lines: light grey horizontal only
   legend: below chart, horizontal
   background: white chart area, slide background transparent

@@ -22,18 +22,24 @@ tags:
 
 ## 1. Brand Authority
 
-**All colour values, font assignments, and accessibility rules come from the branding rule** (`.cursor/rules/branding.mdc`). Do not redefine brand constants here — read them from the rule.
+**Digital UI golden source:** Red Hat Design System — `skills/rhds/SKILL.md` and https://github.com/RedHat-UX/red-hat-design-system ([ux.redhat.com](https://ux.redhat.com)).
 
-Key points from the branding rule that apply to presentations:
+**Condensed agent values** (colour, fonts, a11y, print shorthand) live in `.cursor/rules/branding.mdc`. Do not invent conflicting brand constants.
+
+**Icons:** auto-pick via `skills/red-hat-icons/SKILL.md`.  
+**Logos / trademarks:** `skills/red-hat-logo/SKILL.md` (brand.redhat.com logo standards).  
+**AI features:** `skills/rh-ai-guidelines/SKILL.md`.
+
+Key points for presentations:
 - Use `#ee0000` / `#cc0000` for the title-slide gradient.
 - Body text uses 'Red Hat Text'; headings use 'Red Hat Display'.
 - UX Black is `#151515`, not `#000000`.
 - Sentence case for all headlines.
+- Prefer icons from https://github.com/RedHat-UX/red-hat-icons — follow `skills/red-hat-icons/SKILL.md`; inline the SVG (no runtime npm/CDN dependency).
+- Logos: Logo A in headers; clear space; never stretch/recolour/AI-generate — see `skills/red-hat-logo/SKILL.md`. **Do not add an Open Innovation Labs footer unless the user explicitly asks for it.**
 - Print blocks require `print-color-adjust: exact`.
 
-If the branding rule and this skill conflict, the branding rule wins.
-
-**Non-Cursor environments** (Claude, Antigravity): read `.cursor/rules/branding.mdc` in this repo for brand values.
+Conflict order: Brand logo standards (logos) → RHDS (digital UI) → branding rule → this skill (layout only). For presentation layout, this skill wins; for brand values, branding/RHDS/logo skills win.
 
 ---
 
@@ -44,7 +50,7 @@ When asked to create a Red Hat presentation:
 1. **Copy** `template/base-presentation.html` as the starting skeleton.
 2. **Replace** placeholder content slide by slide with real content.
 3. **Pick components** from `references/html-elements/` for each slide's content type.
-4. **Logo rule**: slide-header uses inline SVG (pre-baked into base template). Footer uses the OIL logo SVG via `::after` CSS, path: `../assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg` — or inline the SVG if the file must be self-contained.
+4. **Logo rule**: follow `skills/red-hat-logo/SKILL.md`. Slide-header uses inline SVG **Logo A** (from `assets/logos/RedHat-logo.svg`). Preserve aspect ratio; never stretch, recolour, or AI-generate logos. **Open Innovation Labs footer is opt-in only** — do not add it unless the user explicitly asks (then add `class="with-oil-footer"` on `<body>` and keep the Red Hat header logo on those slides).
 5. **Output**: a single `.html` file named `<topic>-<date>.html` (e.g. `1to1-23-jun-26.html`).
 
 ---
@@ -73,7 +79,7 @@ These extend the branding rule for slide layouts only:
   <title><!-- Deck title --></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&family=Red+Hat+Text:wght@400;700&family=Red+Hat+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;700&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>/* === PASTE FULL CSS FROM base-presentation.html === */</style>
 </head>
 <body>
@@ -148,10 +154,12 @@ Every non-title slide follows this pattern:
 ```
 
 **Rules**:
-- `.slide-header` always contains the inline SVG logo + `<h1>` slide title.
+- `.slide-header` always contains the inline SVG **Logo A** + `<h1>` slide title.
 - `<h2>` immediately after `.slide-header` is the subheading (optional but recommended).
-- Never put the logo as an `<img src="...">` — always inline SVG.
-- Footer OIL logo appears via CSS `::after` on `.slide:not(.title-slide)`.
+- Never put the logo as an `<img src="...">` — always inline SVG from official assets.
+- Preserve aspect ratio (`height` + `width: auto`); keep clear space ≥ height of the “e” in “Red” (see `skills/red-hat-logo`).
+- Do not stretch, recolour, add shadows/gradients, or AI-generate the logo.
+- **No Open Innovation Labs footer by default.** Only if the user explicitly requests an OIL / Innovation Labs footer: add `class="with-oil-footer"` on `<body>` (enables CSS `::after`). When present, OIL must stay paired with the Red Hat header logo on content slides.
 
 ---
 
@@ -173,7 +181,7 @@ Every non-title slide follows this pattern:
 ```
 
 - Background: `linear-gradient(135deg, #ee0000 0%, #cc0000 100%)`.
-- No header logo or footer logo on title/closing slides.
+- No header logo or footer logo on title/closing slides (full-bleed red; if a logo were ever required on red, use one-colour white only — see logo skill).
 - For a closing slide: omit `.presenters`, increase `font-size` on `.main-title`.
 
 ---
@@ -182,10 +190,14 @@ Every non-title slide follows this pattern:
 
 | File | Use |
 |------|-----|
-| `.cursor/rules/branding.mdc` | Brand values and constraints (colour, fonts, a11y, print) |
+| `.cursor/rules/branding.mdc` | Condensed brand shorthand (defers to RHDS when conflicting) |
+| `skills/rhds/SKILL.md` | **Golden** digital design system (ux.redhat.com) |
+| `skills/red-hat-logo/SKILL.md` | **Golden** logo / trademark standards (brand.redhat.com) |
+| `skills/rh-ai-guidelines/SKILL.md` | AI UX language (RHDS ai-guidelines submodule) |
+| `skills/red-hat-icons/SKILL.md` | Icon set selection, auto-pick, catalog (`@rhds/icons`) |
 | `assets/logos/RedHat-logo.svg` | Source for inline SVG (copy path data) |
-| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg` | Footer logo (OIL standard colour) |
-| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-White-RGB.svg` | Footer logo on dark backgrounds |
+| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg` | OIL footer (light) — **only when user opts in** |
+| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-White-RGB.svg` | OIL on dark — **only when user opts in** |
 | `template/base-presentation.html` | Canonical copy-paste starting point |
 | `template/component-library.html` | Live demo of every component |
 | `references/html-elements/*.yaml` | Per-component markup + constraints |
@@ -234,6 +246,9 @@ See `references/html-elements/print-guide.yaml` for the complete print CSS block
 - [ ] UX Black `#151515` used (not `#000000`)
 - [ ] Sentence case on all headlines
 - [ ] No external image references (inline SVG or data URIs only)
+- [ ] Logos follow `skills/red-hat-logo` (Logo A header, clear space, no stretch/AI)
+- [ ] No OIL / Innovation Labs footer unless the user explicitly requested it (`with-oil-footer`)
+- [ ] Icons follow `skills/red-hat-icons/SKILL.md` (prefer `@rhds/icons` / red-hat-icons; inline SVG)
 - [ ] Full `@media print` block included
 - [ ] Nav JS auto-detects slide count (no hardcoded number)
 
@@ -242,7 +257,7 @@ See `references/html-elements/print-guide.yaml` for the complete print CSS block
 ## 12. PPTX Reference (legacy)
 
 The original Red Hat Standard PPTX template rules are preserved in:
-- `references/elements/` — per-element PPTX constraints
+- `references/elements/` — per-element PPTX constraints (**aligned to branding.mdc / logo / icons skills**)
 - `references/sections/` — section-level PPTX narrative patterns
 
-These apply when the user explicitly requests a PowerPoint file.
+These apply when the user explicitly requests a PowerPoint file. Prefer `references/html-elements/` for HTML decks.
