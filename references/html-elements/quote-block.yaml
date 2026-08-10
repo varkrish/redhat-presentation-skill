@@ -1,33 +1,35 @@
-skill_id: rh-html-quote-block
+skill_id: rh-html-quote-feature
 type: html-element
-name: Quote Grid
-css_class: quote-grid > quote
+name: Quote Feature
+css_class: quote-feature
 description: >-
-  2-column masonry-style grid of verbatim quotes. Each .quote card has a red
-  left border, italic text, and light grey background. Used for participant
-  feedback, customer voice, or analyst quotes.
+  Single testimonial layout: visual panel on the left, quote + attribution on
+  the right. Default for customer/associate voice in RH Standard decks.
 
 when_to_use:
-  - Survey or event feedback slides — verbatim participant responses.
-  - Customer voice or testimonials.
-  - "What they said" pattern in event reports.
-  - Use 4–8 quotes per slide — fewer than 4 looks sparse, more than 8 becomes unreadable.
+  - One strong verbatim quote with attribution.
+  - Use legacy .quote-grid only when showing many short anonymous feedback blurbs.
 
 constraints:
-  - Quotes must be verbatim or clearly paraphrased — do not fabricate.
-  - Text is italic, font-size 0.95em.
-  - Red left border: 3px solid var(--rh-red).
-  - break-inside: avoid-column prevents quotes splitting across CSS columns.
-  - Do not include speaker attribution in the .quote div unless explicitly required
-    (for internal event feedback, attribution is usually omitted for anonymity).
-  - Use curly quotes: &ldquo; and &rdquo; — not straight quotes.
+  - Quote text: Red Hat Display ~1.25em, not italic-required; use curly quotes.
+  - Attribution below in .quote-attr.
+  - .quote-visual may be brand gradient or approved photography (.has-image).
+  - Do not fabricate quotes.
+  - Keep sentences readable — roughly 40–60 words max.
 
 html_pattern: |
-  <div class="quote-grid" style="margin-top: 12px;">
-    <div class="quote">&ldquo;Quote text here. Keep under 40 words for best visual balance.&rdquo;</div>
-    <div class="quote">&ldquo;Another participant quote demonstrating a specific challenge or insight.&rdquo;</div>
-    <div class="quote">&ldquo;A third quote that reinforces the theme of the slide.&rdquo;</div>
-    <div class="quote">&ldquo;A fourth quote. Use an even number for balanced column layout.&rdquo;</div>
-    <div class="quote">&ldquo;Fifth quote.&rdquo;</div>
-    <div class="quote">&ldquo;Sixth quote.&rdquo;</div>
+  <div class="slide-content">
+    <div class="quote-feature">
+      <div class="quote-visual" aria-hidden="true"></div>
+      <div class="quote-body">
+        <p class="quote-text">&ldquo;Verbatim quote here. Keep it to three or four lines.&rdquo;</p>
+        <div class="quote-attr">Name, Title, Team</div>
+      </div>
+    </div>
+  </div>
+
+legacy_grid: |
+  <div class="quote-grid">
+    <div class="quote">&ldquo;Short feedback quote.&rdquo;</div>
+    <div class="quote">&ldquo;Another short quote.&rdquo;</div>
   </div>

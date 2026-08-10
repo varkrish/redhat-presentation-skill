@@ -93,14 +93,48 @@ From Brand Standards — agents must not:
 
 ---
 
-## 6. Product, initiative, and tech icons
+## 6. Product logos & product technology icons (Brand Portal)
+
+**Catalog (required):** `skills/red-hat-logo/references/product-catalog.yaml`  
+**Assets root:** `assets/product-brand/` — see `assets/product-brand/README.md`
+
+Product marks are **not** `@rhds/icons` pictograms.
 
 | Need | Use |
 |------|-----|
-| Single product, enough space | Official **product logo** |
-| Small space or many products | **Technology icon** (`@rhds/icons` / `skills/red-hat-icons`) — not squished product logos |
+| Named Red Hat **product**, enough space (one product) | Official **product logo** from catalog (`logo_standard` / `logo_reverse`) |
+| Multiple products **or** tight tiles | Official **technology icon** from catalog (`tech_icon_standard`) + full product name nearby |
+| Generic concept (containers, security, edge…) | `@rhds/icons` via `skills/red-hat-icons` — only when copy is **not** naming a product |
 | Team / program (e.g. Open Innovation Labs) | **Initiative / universal logo** + Red Hat logo nearby |
 | Partner + Red Hat | Approved **co-brand** lockup only — balanced visual weight |
+
+### Agent workflow (product marks)
+
+1. Extract product keywords from title/copy (`openshift`, `ansible`, `rhel`, …).
+2. Resolve against `product-catalog.yaml` (keyword → product id).
+3. Choose logo vs technology icon using the table above.
+4. If the file `status` is `present`, inline/embed from the catalog path (preserve aspect ratio; no recolour/stretch).
+5. If `status` is `missing` (or file absent), fetch in this order only:
+   1. [Brand Portal](https://www.redhat.com/en/about/brand/standards/resources) (preferred)
+   2. Official `public_url` on `redhat.com/rhdc/managed-files/…` from the catalog entry
+   3. **STOP** — ask the user for the Brand Portal file
+6. **Never** scrape Google/Bing Images, logo dump sites, or Wikimedia guesses.
+7. **Never** invent, AI-generate, or substitute forbidden `@rhds/icons` names on the product entry  
+   (OpenShift ≠ `kubernetes-pod`; Ansible product ≠ `automation`).
+
+### Seeded products (see catalog for full list + file status)
+
+| ID | Name | Notes |
+|----|------|-------|
+| `openshift` | Red Hat OpenShift | Logo + tech icon |
+| `rhel` | Red Hat Enterprise Linux | Logo + tech icon |
+| `ansible-automation-platform` | Red Hat Ansible Automation Platform | Logo + tech icon |
+| `amq` | Red Hat AMQ | Tech icon ✓; logo via Brand Portal |
+| `openshift-ai`, `quay`, `odf`, `acm`, `acs`, … | Ecosystem products | See catalog |
+| `lightwell` | Lightwell (RH+IBM initiative) | No mark on managed-files yet |
+| `openshift-operator` | Operators (components) | **No logo** — type name + OpenShift tech icon |
+
+Also: `openshift-virtualization`, `openshift-streams-kafka`, `threescale`, `developer-hub`, `runtimes`, `certificate-system`, `device-edge`, `red-hat-ai`.
 
 OIL / Innovation Labs marks are **opt-in**. Do not place them on decks by default. When the user requests them, use the official initiative asset and keep a Red Hat logo nearby on the same layout.
 
@@ -122,6 +156,8 @@ Canonical assets in this repo:
 | `assets/logos/RedHat-logo.svg` | Logo A standard (headers) |
 | `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg` | OIL footer (light) — opt-in only |
 | `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-White-RGB.svg` | OIL on dark — opt-in only |
+| `assets/product-brand/` | Product logos + technology icons (Brand Portal / official managed-files) |
+| `skills/red-hat-logo/references/product-catalog.yaml` | Keyword → product asset map |
 
 ---
 
@@ -135,3 +171,7 @@ Canonical assets in this repo:
 - [ ] Correct colourway for background  
 - [ ] No shadows, gradients, recolours, or legacy marks  
 - [ ] Presentations: inline SVG in header; no logos on title/closing slides  
+- [ ] Named products resolved via `product-catalog.yaml` (not `@rhds/icons` substitutes)  
+- [ ] Missing product marks fetched from Brand Portal or official `public_url` only — never Google image scrapes  
+
+

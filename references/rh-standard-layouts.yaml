@@ -1,0 +1,237 @@
+# Red Hat Standard layout inventory
+# Extracted from PPTX OOXML (slideLayouts + slideMaster + theme)
+# Source: The Taco Initiative_ A Modest Proposal for Workplace Wellness.pptx
+#
+# Units: inches on a 13.333" × 7.5" slide (EMU / 914400)
+# Percentages are of slide width/height.
+
+slide_size:
+  width_in: 13.333
+  height_in: 7.5
+  width_emu: 12192000
+  height_emu: 6858000
+
+theme_colors:
+  dk1: "#151515"       # UX Black (text)
+  lt1: "#FFFFFF"
+  dk2: "#5F0000"       # deep red
+  lt2: "#A60000"
+  accent1: "#EE0000"   # Red Hat Red
+  accent2: "#F56E6E"
+  accent3: "#F9A8A8"
+  accent4: "#F2F2F2"
+  accent5: "#63993D"
+  accent6: "#F0561D"
+  hlink: "#0066CC"
+  folHlink: "#0097A7"
+
+master_chrome:
+  # slideMaster1.xml — shared across layouts
+  confidential_designator:
+    text: "Update confidential designator here"
+    pos: { x_in: 10.584, y_in: 0.295, w_in: 2.198, h_in: 0.327 }
+    pos_pct: { x: 79.4, y: 3.9 }
+    note: Top-right. Appears on title layouts via master.
+  version_field:
+    text: "Version number here V00000"
+    pos: { x_in: 8.765, y_in: 6.904, w_in: 2.699, h_in: 0.249 }
+    note: Often covered/unused on finished decks.
+
+# ── Layouts used by the Taco deck ──────────────────────────────────
+
+layouts_used_by_taco:
+  slide_1: { layout_xml: slideLayout13.xml, name: CUSTOM_3_2, role: title_opening }
+  slide_2: { layout_xml: slideLayout22.xml, name: CUSTOM_4_17, role: agenda_list }
+  slide_3: { layout_xml: slideLayout22.xml, name: CUSTOM_4_17, role: problem_list }
+  slide_4: { layout_xml: slideLayout25.xml, name: CUSTOM_4_17_1, role: two_column }
+  slide_5: { layout_xml: slideLayout21.xml, name: CUSTOM_4_18, role: metrics_open }
+  slide_6: { layout_xml: slideLayout21.xml, name: CUSTOM_4_18, role: pillars_open }
+  slide_7: { layout_xml: slideLayout36.xml, name: CUSTOM_4_7, role: quote_feature }
+  slide_8: { layout_xml: slideLayout21.xml, name: CUSTOM_4_18, role: table_open }
+  slide_9: { layout_xml: slideLayout22.xml, name: CUSTOM_4_17, role: implementation_list }
+  slide_10: { layout_xml: slideLayout2.xml, name: TITLE_1, role: ask_closing }
+
+# ── CUSTOM_3_2 — Opening title (matches user screenshot) ───────────
+
+CUSTOM_3_2:
+  xml: slideLayout13.xml
+  purpose: Opening title slide — white field, dark left rail, red title
+  assets:
+    - assets/rh-standard/logos/logo-a-title.png      # image3.png @ bottom-right
+    - assets/rh-standard/logos/logo-a-content.png    # image7.png (also present; smaller)
+  chrome:
+    left_rail:
+      fill: "#292929"
+      pos: { x_in: 0.0, y_in: 0.0, w_in: 0.965, h_in: 7.5 }
+      pos_pct: { x: 0, y: 0, w: 7.23, h: 100 }
+    red_accent_line:
+      # Vertical connector at bottom of rail
+      color: "#EE0000"
+      pos: { x_in: 0.49, y_in: 7.001, w_in: 0.0, h_in: 0.499 }
+      pos_pct: { x: 3.67, y: 93.34, h: 6.66 }
+      note: Thin vertical red segment near bottom of dark rail
+    logo_title:
+      file: assets/rh-standard/logos/logo-a-title.png
+      pos: { x_in: 11.053, y_in: 6.785, w_in: 1.728, h_in: 0.408 }
+      pos_pct: { x: 82.9, y: 90.46, w: 12.96, h: 5.44 }
+    logo_scrub_white:
+      # White rect behind logos so black wordmark is readable
+      fill: scheme.lt1
+      pos: { x_in: 9.735, y_in: 6.429, w_in: 3.598, h_in: 1.071 }
+  placeholders:
+    title:
+      ph: title
+      pos: { x_in: 6.19, y_in: 1.869, w_in: 6.273, h_in: 2.316 }
+      pos_pct: { x: 46.43, y: 24.92, w: 47.05, h: 30.87 }
+      font: Red Hat Display Medium
+      size_pt: 48
+      color: accent1  # #EE0000
+    subtitle_lower:
+      ph: subTitle/3
+      pos: { x_in: 6.19, y_in: 5.816, w_in: 2.231, h_in: 0.662 }
+      pos_pct: { x: 46.43, y: 77.55, w: 16.73, h: 8.83 }
+      font: Red Hat Display Medium
+      size_pt: 14
+      color: dk1  # #151515
+      note: >
+        Taco deck puts "A Strategic Framework for Weekly Joy" here (lower block).
+        Visual comps sometimes show subtitle closer under the title — prefer XML.
+    subtitle_mid_unused:
+      ph: subTitle/2
+      pos: { x_in: 6.19, y_in: 4.343, w_in: 4.863, h_in: 1.0 }
+      size_pt: 18
+      color: dk1
+  html_mapping: |
+    .title-slide with:
+      - .title-rail (left #292929, width ~7.23%)
+      - .title-rail-accent (red vertical at bottom of rail)
+      - .title-copy (main-title red 48pt-eq, subtitle dk1)
+      - .confidential (master top-right)
+      - .rh-logo bottom-right (Logo A)
+
+# ── Content chrome shared by CUSTOM_4_* ────────────────────────────
+
+content_chrome_shared:
+  # REQUIRED on every content slide — HTML: empty <div class="rh-ticks">
+  top_red_tick:
+    color: accent1
+    pos: { x_in: 0.49, y_in: 0.0, h_in: 0.969 }
+    pos_pct: { x: 3.67, y: 0, h: 12.93 }
+    note: Short vertical red line at top-left margin
+  bottom_red_tick:
+    color: accent1
+    pos: { x_in: 0.49, y_in: 7.001, h_in: 0.499 }
+    pos_pct: { x: 3.67, y: 93.34, h: 6.66 }
+    note: Short vertical red line at bottom-left margin
+  html: |
+    <div class="rh-ticks" aria-hidden="true"></div>
+    <!-- CSS ::before = top tick, ::after = bottom tick -->
+  logo_content:
+    file: assets/rh-standard/logos/logo-a-content.png
+    pos: { x_in: 11.714, y_in: 6.904, w_in: 1.067, h_in: 0.249 }
+    pos_pct: { x: 87.85, y: 92.06, w: 8.0, h: 3.33 }
+  section_marker_ph:
+    ph: subTitle/1
+    pos: { x_in: 0.49, y_in: 0.061, w_in: 5.631, h_in: 0.893 }
+    font: Red Hat Display Medium
+    size_pt: 10
+    color: accent1
+    note: Optional small section label top-left
+
+CUSTOM_4_17:
+  xml: slideLayout22.xml
+  purpose: Centered title + body list (agenda / problem / implementation)
+  inherits: content_chrome_shared
+  placeholders:
+    title:
+      pos: { x_in: 0.968, y_in: 1.203, w_in: 11.398, h_in: 0.605 }
+      size_pt: 28
+    subheading:
+      pos: { x_in: 0.968, y_in: 1.808, w_in: 11.398, h_in: 0.319 }
+      size_pt: 18
+      color: accent1
+    body:
+      pos: { x_in: 2.667, y_in: 2.5, w_in: 8.0, h_in: 4.0 }
+      pos_pct: { x: 20, y: 33.33, w: 60, h: 53.33 }
+
+CUSTOM_4_17_1:
+  xml: slideLayout25.xml
+  purpose: Two-column body under shared title
+  inherits: content_chrome_shared
+  placeholders:
+    title:
+      pos: { x_in: 0.968, y_in: 1.203, w_in: 11.398, h_in: 0.605 }
+      size_pt: 28
+    col_left:
+      pos: { x_in: 0.968, y_in: 2.506, w_in: 5.4, h_in: 4.076 }
+    col_right:
+      pos: { x_in: 6.966, y_in: 2.506, w_in: 5.4, h_in: 4.076 }
+
+CUSTOM_4_18:
+  xml: slideLayout21.xml
+  purpose: Open content canvas (metrics strip, pillars, tables) — title drawn on-slide
+  inherits: content_chrome_shared
+  note: >
+    Layout has no large title placeholder; Taco metrics/pillars/table slides
+    add title text boxes on the slide itself (left-aligned ~28pt + short red underline).
+
+CUSTOM_4_7:
+  xml: slideLayout36.xml
+  purpose: Quote feature — quote + attribution on right, icon accent
+  inherits: content_chrome_shared
+  assets:
+    - assets/rh-standard/icons/quote-mark.png
+  placeholders:
+    quote:
+      pos: { x_in: 4.884, y_in: 1.592, w_in: 7.354, h_in: 3.5 }
+      size_pt: 26
+    attribution:
+      pos: { x_in: 4.884, y_in: 5.508, w_in: 4.481, h_in: 0.466 }
+      size_pt: 14
+    quote_icon:
+      file: assets/rh-standard/icons/quote-mark.png
+      pos: { x_in: 3.74, y_in: 1.42, w_in: 0.8, h_in: 0.8 }
+
+TITLE_1:
+  xml: slideLayout2.xml
+  purpose: Closing / ask slide with social links column (optional)
+  assets:
+    - assets/rh-standard/logos/logo-a-title.png
+    - assets/rh-standard/icons/social-*.png
+  chrome:
+    red_ticks: "#800000"  # darker red connectors on this layout
+  placeholders:
+    title:
+      pos: { x_in: 2.279, y_in: 0.622, w_in: 5.364, h_in: 2.171 }
+      size_pt: 54
+      color: lt1  # white text — implies dark/photo background region in full template
+    body:
+      pos: { x_in: 2.279, y_in: 3.29, w_in: 4.534, h_in: 1.668 }
+      size_pt: 14
+      color: lt1
+
+# ── Asset catalogue ────────────────────────────────────────────────
+
+assets:
+  logos:
+    - path: assets/rh-standard/logos/logo-a-title.png
+      source_pptx: image3.png
+      px: 496×117
+      use: Title / closing bottom-right
+    - path: assets/rh-standard/logos/logo-a-content.png
+      source_pptx: image7.png
+      px: 306×72
+      use: Content slide bottom-right (default)
+    - path: assets/rh-standard/logos/logo-a-large.png
+      source_pptx: image9.png
+      px: 1226×290
+      use: Large logo variant
+  icons_taco:
+    - assets/rh-standard/icons/content-agenda.png
+    - assets/rh-standard/icons/content-problem.png
+    - assets/rh-standard/icons/content-metrics.png
+    - assets/rh-standard/icons/pillar-crunch.png
+    - assets/rh-standard/icons/pillar-community.png
+    - assets/rh-standard/icons/pillar-convenience.png
+    - assets/rh-standard/icons/pillar-customization.png
+    - assets/rh-standard/icons/quote-mark.png

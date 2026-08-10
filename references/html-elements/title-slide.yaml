@@ -1,54 +1,50 @@
 skill_id: rh-html-title-slide
 type: html-element
-name: Title Slide
-css_class: slide title-slide
+name: Title / Ask / Thank-you slides
+css_class: slide title-slide (+ is-ask | is-thankyou)
 description: >-
-  Full-bleed red gradient opening or closing slide. Used for the first slide
-  (with presenter names) and the last slide (Thank You / closing summary).
+  Opening: CUSTOM_3_2 dark left rail on white. Ask/thank-you: TITLE_1 — red band
+  (~86%) with white copy + social column, white footer bar (~14%) with Logo A,
+  and the two left red ticks.
 
 when_to_use:
-  - Always the first slide of every deck.
-  - Always the last slide of every deck ("Thank You" or summary).
-  - Never use for content — only for opening, section dividers, and closing.
+  - First slide: .title-slide (rail).
+  - Decision / ask: .title-slide.is-ask (red band + white footer).
+  - Thank-you: .title-slide.is-thankyou (same shell).
 
 constraints:
-  - Background must be the red gradient (linear-gradient(135deg, #EE0000 0%, #CC0000 100%)).
-  - All text is white or rgba(255,255,255,0.9).
-  - No slide-header logo on title slides — omit the .slide-header entirely.
-  - Footer OIL logo is opt-in only (`body.with-oil-footer`). Default decks have no OIL footer.
-  - When OIL is enabled, it is hidden on .title-slide via CSS.
-  - Main title font-size 3.5em or larger (font-weight 300 for elegance).
-  - Subtitle font-size 1.8em (font-weight 300).
-  - Presenter names at the bottom left / right in a .presenters flex row.
-  - Confidential designator: absolute-positioned, top-right, 0.7em, rgba white.
-  - The first .slide in the deck gets class="slide active title-slide".
+  - Ask/thank-you are NOT solid full-bleed edge-to-edge without footer — keep the white footer bar.
+  - Include .rh-ticks on ask/thank-you (top tick taller / darker #800000).
+  - Social column optional but default for ask/thank-you; icons from assets/rh-standard/icons/social-*.png.
+  - Logo A sits in .ask-footer (white), not on the red band.
+  - Never AI-generate logos.
 
 html_pattern: |
   <div class="slide active title-slide">
-    <!-- Optional: remove if not confidential -->
-    <div class="confidential">CONFIDENTIAL — Red Hat associates only</div>
-
-    <div class="title-content">
-      <h1 class="main-title">Presentation Title</h1>
-      <p class="subtitle">Subtitle or Event Name</p>
-      <!-- Optional: event details line -->
-      <p class="event-info">Stat one &bull; Stat two &bull; Date</p>
+    <div class="confidential">Update <strong>confidential</strong> designator here</div>
+    <div class="title-rail" aria-hidden="true"><span class="title-rail-accent"></span></div>
+    <div class="title-copy">
+      <h1 class="main-title">Presentation title</h1>
+      <p class="subtitle">Subtitle</p>
     </div>
-
-    <!-- Optional: omit .presenters on closing slides -->
-    <div class="presenters">
-      <div class="presenter">
-        <div class="presenter-name">Presenter Name</div>
-        <div class="presenter-title">Job Title</div>
-      </div>
-    </div>
+    <div class="slide-footer"><!-- Logo A --></div>
   </div>
 
-closing_variant: |
-  <!-- Closing / Thank You — no presenters, larger title -->
-  <div class="slide title-slide">
-    <div class="title-content">
-      <h1 class="main-title" style="font-size: 5em;">Thank You</h1>
-      <p class="subtitle">Questions &amp; Discussion</p>
+ask_variant: |
+  <div class="slide title-slide is-ask">
+    <div class="rh-ticks" aria-hidden="true"></div>
+    <div class="confidential">Update <strong>confidential</strong> designator here</div>
+    <div class="ask-band">
+      <div class="ask-main">
+        <h1 class="main-title">The ask</h1>
+        <p class="ask-body">Decision in two or three sentences.</p>
+      </div>
+      <div class="ask-social">
+        <a class="social-row" href="https://linkedin.com/company/red-hat">
+          <img src="..." alt=""><span>linkedin.com/company/red-hat</span>
+        </a>
+        <!-- youtube, facebook, twitter -->
+      </div>
     </div>
+    <div class="ask-footer"><!-- Logo A --></div>
   </div>

@@ -1,0 +1,1170 @@
+/* ── RED HAT STANDARD — HTML presentation styles ─────────
+   Canonical layout language aligned to Red Hat Standard PPTX.
+   Paste into <style> of every self-contained deck. */
+
+:root {
+    --rh-red:        #EE0000;
+    --rh-red-dark:   #CC0000;
+    --rh-red-deep:   #5F0000;
+    --rh-black:      #151515;
+    --rh-white:      #FFFFFF;
+    --rh-gray-light: #f5f5f5;
+    --rh-gray-mid:   #e0e0e0;
+    --rh-gray-dark:  #595959;
+    --rh-gray-caption: #999999;
+    --rh-success:    #3d7317;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    background: #1a1a1a;
+    color: var(--rh-black);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    overflow: hidden;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    text-transform: none;
+    font-weight: 500;
+    color: var(--rh-black);
+    margin: 0;
+}
+
+p, li {
+    font-size: 1em;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+strong, b { font-weight: 500; }
+
+/* ── SHELL ─────────────────────────────────────────────── */
+.presentation-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deck-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    max-width: 1400px;
+    max-height: 900px;
+    margin: 0 auto;
+}
+
+/* ── SLIDE BASE ────────────────────────────────────────── */
+.slide {
+    width: 95vw;
+    height: 95vh;
+    max-width: 1400px;
+    max-height: 900px;
+    margin: 0 auto;
+    padding: 48px 72px 56px 72px;
+    box-sizing: border-box;
+    display: none !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+    background: var(--rh-white);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+}
+
+.slide.active {
+    display: flex !important;
+    animation: slideFade 0.25s ease-out;
+}
+
+@keyframes slideFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* OIL footer — OPT-IN ONLY via body.with-oil-footer */
+.with-oil-footer .slide:not(.title-slide) {
+    padding-bottom: 100px;
+}
+.with-oil-footer .slide:not(.title-slide)::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    right: 28px;
+    width: min(300px, 42vw);
+    height: 58px;
+    background-image: url('../assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ── SHARED CHROME (all slides) ────────────────────────── */
+/* Two small vertical red ticks — OOXML CUSTOM_4_* cxnSp at x≈3.67% */
+.rh-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+.rh-ticks::before,
+.rh-ticks::after {
+    content: '';
+    position: absolute;
+    left: 3.67%;
+    width: 2px;
+    background: var(--rh-red);
+}
+.rh-ticks::before {
+    top: 0;
+    height: 12.93%; /* ~0.97" on 7.5" slide */
+}
+.rh-ticks::after {
+    bottom: 0;
+    height: 6.66%; /* ~0.50" on 7.5" slide */
+}
+
+.confidential {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-size: 0.7em;
+    color: var(--rh-gray-dark);
+    z-index: 4;
+    max-width: 240px;
+    text-align: right;
+    line-height: 1.3;
+}
+.confidential strong { font-weight: 500; }
+
+.slide-footer {
+    position: absolute;
+    right: 28px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 4;
+}
+.slide-footer .version {
+    font-size: 0.7em;
+    color: var(--rh-gray-caption);
+}
+.slide-footer .rh-logo {
+    height: 22px;
+    width: auto;
+    display: block;
+}
+.slide-footer .rh-logo-img {
+    height: 22px;
+    width: auto;
+    display: block;
+}
+
+/* Content slides need room for footer + left ticks */
+.slide:not(.title-slide) {
+    padding: 56px 72px 72px 80px;
+}
+
+.slide-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.85em;
+    font-weight: 500;
+    color: var(--rh-black);
+    line-height: 1.15;
+    margin: 0 0 28px 0;
+    max-width: 100%;
+}
+
+.slide-title.is-centered {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 36px;
+}
+
+.title-accent {
+    width: 36px;
+    height: 3px;
+    background: var(--rh-red);
+    margin: -16px 0 28px 0;
+    flex-shrink: 0;
+}
+
+.title-accent.is-centered {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slide-sub {
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 400;
+    color: var(--rh-gray-dark);
+    margin: -12px 0 24px 0;
+    line-height: 1.4;
+}
+
+.slide-caption {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.75em;
+    color: var(--rh-gray-caption);
+    line-height: 1.35;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+}
+
+/* Legacy alias */
+.slide-top { display: none; }
+
+/* ── TITLE SLIDE (CUSTOM_3_2 — dark left rail) ──────────── */
+.title-slide {
+    padding: 0 !important;
+    border: none !important;
+    flex-direction: row !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    background: var(--rh-white) !important;
+    color: var(--rh-black);
+}
+
+.title-slide.active { display: flex !important; }
+.title-slide::after { display: none !important; }
+
+/* Hide standard ticks on opening rail title — rail replaces them.
+   Ask/thank-you keep ticks (TITLE_1 chrome). */
+.title-slide:not(.is-ask):not(.is-thankyou) > .rh-ticks { display: none; }
+
+/* TITLE_1 ticks are darker red so they read on the red field */
+.title-slide.is-ask > .rh-ticks::before,
+.title-slide.is-thankyou > .rh-ticks::before {
+    background: #800000;
+    height: 33.29%; /* ~2.5" from layout XML */
+}
+.title-slide.is-ask > .rh-ticks::after,
+.title-slide.is-thankyou > .rh-ticks::after {
+    background: #800000;
+}
+
+.title-rail {
+    flex: 0 0 7.23%;
+    align-self: stretch;
+    background: #292929;
+    position: relative;
+}
+.title-rail-accent {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 6.66%;
+    background: var(--rh-red);
+}
+
+.title-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10% 80px 12%;
+    position: relative;
+}
+
+.title-copy .main-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3em !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    margin: 0 0 18px 0 !important;
+    color: var(--rh-red) !important;
+    text-align: left;
+}
+
+.title-copy .subtitle {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.15em !important;
+    font-weight: 400 !important;
+    color: var(--rh-black) !important;
+    margin: 0 !important;
+    text-align: left;
+    line-height: 1.35;
+    max-width: 16em;
+}
+
+.title-copy .event-info {
+    font-size: 0.95em;
+    color: var(--rh-gray-dark);
+    margin-top: 12px;
+}
+
+.title-copy .presenters {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+}
+
+.title-copy .presenter-name {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.title-copy .presenter-title {
+    font-size: 0.85em;
+    color: var(--rh-gray-dark);
+}
+
+/* Legacy split visual (optional) */
+.title-visual { display: none; }
+
+/* Full-bleed red title (optional) */
+.title-slide.is-fullbleed {
+    flex-direction: column !important;
+    background: linear-gradient(135deg, #EE0000 0%, #CC0000 100%) !important;
+    color: white !important;
+    padding: 60px !important;
+    justify-content: space-between !important;
+}
+.title-slide.is-fullbleed .title-rail { display: none; }
+.title-slide.is-fullbleed .title-copy {
+    flex: 1;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+.title-slide.is-fullbleed .main-title,
+.title-slide.is-fullbleed .subtitle,
+.title-slide.is-fullbleed .event-info,
+.title-slide.is-fullbleed .presenter-name,
+.title-slide.is-fullbleed .presenter-title { color: white !important; text-align: center; }
+.title-slide.is-fullbleed .confidential { color: rgba(255,255,255,0.7); }
+.title-slide.is-fullbleed .slide-footer { display: none; }
+.title-slide.is-fullbleed .presenters {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+/* Ask / thank-you — TITLE_1: red band (~85.7%) + white footer (~14.3%) */
+.title-slide.is-ask,
+.title-slide.is-thankyou {
+    flex-direction: column !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    background: #EE0000 !important;
+    padding: 0 !important;
+}
+.title-slide.is-ask .title-rail,
+.title-slide.is-thankyou .title-rail,
+.title-slide.is-ask .title-copy,
+.title-slide.is-thankyou .title-copy,
+.title-slide.is-ask > .slide-footer,
+.title-slide.is-thankyou > .slide-footer {
+    display: none !important;
+}
+
+.ask-band {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 64px 7% 48px 12%;
+    min-height: 0;
+    background: #EE0000;
+}
+
+.ask-main {
+    flex: 1 1 auto;
+    max-width: 36em;
+    min-width: 0;
+}
+
+.ask-main .main-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3.4em !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    margin: 0 0 20px 0 !important;
+    color: #ffffff !important;
+    text-align: left;
+}
+
+.title-slide.is-thankyou .ask-main .main-title {
+    font-size: 4.5em !important;
+}
+
+.ask-main .ask-body,
+.ask-main .subtitle {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+    max-width: 28em;
+}
+
+.ask-social {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 240px;
+    padding-top: 8px;
+}
+
+.ask-social .social-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.85em;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.ask-social .social-row img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: block;
+    object-fit: contain;
+    /* Icons are red-on-dark in source PNGs — invert to white-on-red */
+    filter: brightness(0) invert(1);
+}
+
+.ask-social .social-row span {
+    color: #ffffff;
+}
+
+.ask-footer {
+    flex: 0 0 14.3%;
+    min-height: 96px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 4% 0 4%;
+    position: relative;
+    z-index: 2;
+}
+
+.ask-footer .rh-logo {
+    height: 28px;
+    width: auto;
+    display: block;
+}
+
+.ask-footer .version {
+    position: absolute;
+    left: 8%;
+    font-size: 0.7em;
+    color: var(--rh-gray-caption);
+}
+
+.title-slide.is-ask .confidential,
+.title-slide.is-thankyou .confidential {
+    color: rgba(21, 21, 21, 0.55);
+    z-index: 8;
+}
+
+/* ── CONTENT LIST / AGENDA ─────────────────────────────── */
+.content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 720px;
+    width: 100%;
+}
+
+.content-list li {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.4;
+    padding: 10px 0;
+    color: var(--rh-black);
+    margin: 0;
+}
+
+.content-list.is-ruled li {
+    border-bottom: 1px solid var(--rh-gray-mid);
+}
+.content-list.is-ruled li:last-child { border-bottom: none; }
+
+/* Default agenda / body list: red disc bullets (CUSTOM_4_17) */
+.content-list.is-bullets {
+    list-style: none;
+}
+.content-list.is-bullets li {
+    position: relative;
+    padding: 12px 0 12px 1.4em;
+}
+.content-list.is-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rh-red);
+}
+
+.content-list.is-loose li {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 1.1em;
+}
+
+/* Agenda: centered bullets + icon pinned right-middle (CUSTOM_4_17) */
+.agenda-layout {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding: 0 12% 0 8%;
+}
+.agenda-layout .content-list {
+    flex: 0 1 60%;
+    max-width: 640px;
+    width: 100%;
+    margin: 0;
+}
+.agenda-layout .slide-icon {
+    position: absolute;
+    right: 3.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 105px;
+    height: 105px;
+    color: var(--rh-red);
+    pointer-events: none;
+}
+.agenda-layout .slide-icon img,
+.agenda-layout .slide-icon svg {
+    display: block;
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    fill: currentColor;
+}
+
+/* ── TWO COLUMN ────────────────────────────────────────── */
+.two-col {
+    display: flex;
+    gap: 40px;
+    margin-top: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.two-col .col { flex: 1; min-width: 0; }
+
+.two-col .col-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--rh-red);
+    margin-bottom: 14px;
+}
+
+.two-col .col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.two-col .col li {
+    font-size: 0.95em;
+    line-height: 1.4;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rh-gray-light);
+    margin: 0;
+    color: var(--rh-black);
+}
+
+/* ── METRIC STRIP (default KPIs) ───────────────────────── */
+.metric-strip {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 24px;
+    flex: 1;
+    max-height: 320px;
+}
+
+.metric-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 20px;
+    position: relative;
+}
+
+.metric-item + .metric-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 1px;
+    background: var(--rh-gray-mid);
+}
+
+.metric-item .value {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3.4em;
+    font-weight: 500;
+    color: var(--rh-red);
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.metric-item .label {
+    font-size: 0.9em;
+    line-height: 1.35;
+    color: var(--rh-black);
+    max-width: 16em;
+}
+
+/* Legacy metric cards — keep for older decks */
+.metric-grid {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    justify-content: center;
+    width: 100%;
+}
+.metric-card {
+    background-color: var(--rh-gray-light);
+    padding: 15px;
+    border-left: 5px solid var(--rh-red);
+    border-radius: 4px;
+    flex: 1;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.metric-card .value {
+    font-size: 2.2em;
+    font-weight: 500;
+    color: var(--rh-red);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+.metric-card .label {
+    font-size: 0.75em;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ── PILLAR / FEATURE CARDS ────────────────────────────── */
+/* Content-sized cards, vertically centered in slide-content (not stretched). */
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-block: auto;
+    align-items: start;
+}
+
+.pillar-card {
+    background: var(--rh-gray-light);
+    border-top: 3px solid var(--rh-red);
+    padding: 22px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    min-height: 0;
+}
+
+.pillar-card .pillar-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--rh-red);
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+.pillar-card .pillar-icon svg,
+.pillar-card .pillar-icon img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.pillar-card .pillar-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 500;
+    color: var(--rh-red);
+    margin-bottom: 10px;
+}
+
+.pillar-card .pillar-desc {
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: var(--rh-gray-dark);
+}
+
+/* Alias: stop-card maps to pillar look for numbered steps */
+.stops-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 8px 0;
+    width: 100%;
+}
+.stop-card {
+    background: var(--rh-gray-light);
+    border-top: 3px solid var(--rh-red);
+    padding: 22px 16px;
+    text-align: center;
+}
+.stop-card .stop-number { font-size: 1.8em; font-weight: 500; color: var(--rh-red); margin-bottom: 8px; }
+.stop-card .stop-title  { font-size: 0.95em; font-weight: 500; margin-bottom: 8px; color: var(--rh-black); }
+.stop-card .stop-desc   { font-size: 0.8em; color: var(--rh-gray-dark); line-height: 1.35; }
+
+/* ── QUOTE FEATURE ─────────────────────────────────────── */
+.quote-feature {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+    align-items: stretch;
+    margin-top: 8px;
+    width: 100%;
+    min-height: 0;
+}
+
+.quote-feature .quote-visual {
+    flex: 0 0 38%;
+    background:
+        linear-gradient(160deg, rgba(21,21,21,0.2) 0%, rgba(95,0,0,0.5) 100%),
+        linear-gradient(135deg, #151515 0%, #5F0000 100%);
+    min-height: 320px;
+    position: relative;
+}
+
+.quote-feature .quote-visual.has-image {
+    background-size: cover;
+    background-position: center;
+}
+
+.quote-feature .quote-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.quote-feature .quote-text {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--rh-black);
+    margin: 0 0 28px 0;
+}
+
+.quote-feature .quote-attr {
+    font-size: 0.9em;
+    color: var(--rh-gray-dark);
+    font-weight: 500;
+}
+
+/* Legacy quote grid */
+.quote-grid {
+    columns: 2 250px;
+    column-gap: 30px;
+    margin-top: 10px;
+    text-align: left;
+}
+.quote {
+    background-color: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    font-style: italic;
+    font-size: 0.95em;
+    break-inside: avoid-column;
+    line-height: 1.3;
+    border-radius: 0 6px 6px 0;
+}
+
+/* ── BAR CHART ─────────────────────────────────────────── */
+.bar-chart {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    width: 100%;
+}
+.bar-chart .bar-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.bar-chart .bar-label {
+    width: 30%;
+    font-weight: 500;
+    padding-right: 20px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.95em;
+}
+.bar-chart .bar-wrapper {
+    width: 70%;
+    background-color: var(--rh-gray-mid);
+    height: 28px;
+}
+.bar-chart .bar {
+    background-color: var(--rh-red);
+    height: 100%;
+    line-height: 28px;
+    color: white;
+    text-align: right;
+    font-weight: 500;
+    font-size: 0.9em;
+    padding-right: 12px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.bar-chart .bar.secondary { background-color: var(--rh-gray-dark); }
+.bar-chart .bar.tertiary  { background-color: #8a8a8a; }
+.bar-chart .bar.green     { background-color: var(--rh-success); }
+
+/* ── CHALLENGE / REC / TECH ────────────────────────────── */
+.challenge-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+.challenge-list li {
+    background: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    line-height: 1.45;
+}
+.challenge-list li strong { color: var(--rh-red); font-weight: 500; }
+
+.rec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+.rec-card {
+    background: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 16px 18px;
+}
+.rec-card .rec-title  { font-weight: 500; font-size: 0.95em; color: var(--rh-red); margin-bottom: 6px; }
+.rec-card .rec-detail { font-size: 0.85em; color: var(--rh-gray-dark); line-height: 1.4; }
+.rec-card .rec-action { font-size: 0.8em; font-weight: 500; color: var(--rh-black); margin-top: 8px; }
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+.tech-tile {
+    background: var(--rh-gray-light);
+    padding: 18px 16px;
+    border-top: 3px solid var(--rh-red);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tech-tile .tech-layer  { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rh-gray-dark); font-weight: 500; }
+.tech-tile .tech-name   { font-size: 1.05em; font-weight: 500; color: var(--rh-red); line-height: 1.2; }
+.tech-tile .tech-detail { font-size: 0.8em; color: var(--rh-gray-dark); line-height: 1.35; }
+.tech-tile .tech-icon { color: var(--rh-red); width: 40px; height: 40px; margin-bottom: 4px; }
+.tech-tile .tech-icon svg { display: block; width: 40px; height: 40px; }
+
+/* ── DATA TABLE ────────────────────────────────────────── */
+.table-container { margin-top: 8px; width: 100%; overflow: visible; }
+.leads-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    table-layout: fixed;
+}
+.leads-table th,
+.leads-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rh-gray-mid);
+    word-wrap: break-word;
+    vertical-align: top;
+}
+.leads-table th {
+    background-color: var(--rh-gray-light);
+    font-weight: 500;
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    border-bottom: 2px solid var(--rh-red);
+}
+.leads-table tr:last-child td { border-bottom: none; }
+
+/* ── DARK PANEL ────────────────────────────────────────── */
+.dark-panel {
+    background: #1a1a1a;
+    border-top: 3px solid var(--rh-red);
+    color: white;
+    padding: 20px;
+}
+
+/* ── NAV / PROGRESS ────────────────────────────────────── */
+.navigation {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: #141917;
+    padding: 12px 25px;
+    border-radius: 50px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+.nav-btn {
+    background: var(--rh-red);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-btn:hover:not(:disabled) { background: var(--rh-red-dark); transform: scale(1.1); }
+.nav-btn:disabled { background: #6a6e73; cursor: not-allowed; opacity: 0.5; }
+.slide-counter { color: white; font-weight: 500; font-size: 0.95rem; padding: 0 10px; }
+
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: var(--rh-red);
+    transition: width 0.3s ease;
+    z-index: 1001;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+/* Keep slide stage dimensions — only reflow grids. Stack title split below 700px. */
+@media (max-width: 1024px) {
+    .slide { padding: 40px 48px 48px; }
+    .metric-strip { gap: 0; }
+    .pillar-grid, .stops-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .slide {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        max-height: none;
+        padding: 24px 24px 64px 36px;
+        font-size: 14px;
+    }
+    .title-slide:not(.is-ask):not(.is-thankyou) {
+        flex-direction: row !important;
+        min-height: 100vh;
+    }
+    .title-rail { flex: 0 0 28px; }
+    .title-copy {
+        flex: 1;
+        padding: 48px 24px 72px 28px;
+    }
+    .ask-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 48px 8% 32px;
+        gap: 32px;
+    }
+    .ask-footer { min-height: 72px; flex-basis: auto; }
+    .agenda-layout {
+        flex-direction: column;
+        padding: 0 6%;
+        gap: 28px;
+    }
+    .agenda-layout .slide-icon {
+        position: static;
+        transform: none;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto;
+    }
+    .agenda-layout .slide-icon img,
+    .agenda-layout .slide-icon svg { width: 96px; height: 96px; }
+    .metric-strip { flex-direction: column; max-height: none; }
+    .metric-item + .metric-item::before {
+        left: 10%; right: 10%; top: 0; bottom: auto; width: auto; height: 1px;
+    }
+    .pillar-grid, .stops-grid, .tech-grid, .rec-grid { grid-template-columns: 1fr; }
+    .two-col, .quote-feature { flex-direction: column; gap: 20px; }
+    .quote-feature .quote-visual { flex: 0 0 160px; min-height: 160px; }
+}
+
+/* ── PRINT ─────────────────────────────────────────────── */
+@media print {
+    @page { margin: 0; size: A4 landscape; }
+    body { margin: 0; padding: 0; background: white; overflow: visible !important; }
+    .navigation, .progress-bar { display: none !important; }
+    .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        width: 100vw; height: 100vh;
+        max-width: 100vw; max-height: 100vh;
+        margin: 0; padding: 40px 56px 48px !important;
+        box-shadow: none; background: white;
+    }
+    .slide:last-child { page-break-after: avoid; break-after: avoid; }
+    .title-slide {
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-slide.is-fullbleed,
+    .title-slide.is-ask,
+    .title-slide.is-thankyou {
+        flex-direction: column !important;
+        background: #EE0000 !important;
+        padding: 0 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-band {
+        background: #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-footer {
+        background: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-main .main-title,
+    .ask-main .ask-body,
+    .ask-main .subtitle,
+    .ask-social .social-row,
+    .ask-social .social-row span {
+        color: #ffffff !important;
+    }
+    .title-slide.is-ask > .rh-ticks::before,
+    .title-slide.is-ask > .rh-ticks::after,
+    .title-slide.is-thankyou > .rh-ticks::before,
+    .title-slide.is-thankyou > .rh-ticks::after {
+        background: #800000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-rail, .title-rail-accent, .rh-ticks::before, .rh-ticks::after,
+    .content-list.is-bullets li::before, .quote-feature .quote-visual {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-rail { background: #292929 !important; }
+    .title-rail-accent, .rh-ticks::before, .rh-ticks::after,
+    .content-list.is-bullets li::before { background: #EE0000 !important; }
+    .title-slide:not(.is-ask):not(.is-thankyou):not(.is-fullbleed) .title-copy .main-title {
+        color: #EE0000 !important;
+    }
+    .title-accent { background: #EE0000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .metric-item .value { color: #EE0000 !important; }
+    .metric-item + .metric-item::before { background: #e0e0e0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .pillar-card, .stop-card, .tech-tile {
+        background: #f5f5f5 !important;
+        border-top: 3px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .pillar-card .pillar-title, .tech-tile .tech-name { color: #EE0000 !important; }
+    .bar-chart .bar { background-color: #EE0000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; color: white !important; }
+    .bar-chart .bar.secondary { background-color: #595959 !important; }
+    .challenge-list li, .rec-card, .quote {
+        background: #f5f5f5 !important;
+        border-left-color: #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .leads-table th {
+        background: #f5f5f5 !important;
+        border-bottom: 2px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .metric-card {
+        border-left: 5px solid #EE0000 !important;
+        background-color: #f5f5f5 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .metric-card .value { color: #EE0000 !important; }
+    .pillar-grid, .stops-grid { grid-template-columns: repeat(4, 1fr) !important; }
+    .metric-strip { flex-direction: row !important; }
+    .rec-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .with-oil-footer .slide:not(.title-slide)::after {
+        bottom: 16px; right: 20px;
+        width: 260px; height: 50px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .dark-panel {
+        background: #f5f5f5 !important;
+        color: #333333 !important;
+        border-top: none !important;
+        border-left: 3px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .dark-panel * { color: #333333 !important; }
+}

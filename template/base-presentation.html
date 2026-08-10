@@ -1,805 +1,1321 @@
 <!DOCTYPE html>
 <!-- =========================================================
-  RED HAT HTML PRESENTATION — BASE TEMPLATE
-  =========================================================
-  HOW TO USE:
-  1. Copy this file to your project folder.
-  2. Update <title> and all placeholder content.
-  3. Add/remove slides as needed (each <div class="slide">).
-  4. OIL footer is OFF by default. Only add class "with-oil-footer" on <body>
-     when the user explicitly asks for an Open Innovation Labs footer.
-     If enabled, update the CSS url(...) path or use a data URI for self-contained files.
-  5. See SKILL.md and references/html-elements/ for component details.
+  RED HAT HTML PRESENTATION — RH STANDARD LAYOUT
+  Canonical skeleton.
   ========================================================= -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presentation Title — Month DD, YYYY</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;700&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
     <style>
-        /* ── DESIGN TOKENS ─────────────────────────────────── */
-        :root {
-            --rh-red:        #EE0000;
-            --rh-red-dark:   #CC0000;
-            --rh-black:      #151515;
-            --rh-white:      #FFFFFF;
-            --rh-gray-light: #f5f5f5;
-            --rh-gray-dark:  #595959;
-            --rh-success:    #3d7317;
-        }
-
-        /* ── RESET & BASE ──────────────────────────────────── */
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
-            background: #1a1a1a;
-            color: var(--rh-black);
-            margin: 0;
-            padding: 0;
-            font-size: 16px;
-            overflow: hidden;
-            font-weight: 400;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: geometricPrecision;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
-            text-transform: none;
-            font-weight: 500;
-            color: var(--rh-black);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        h2 {
-            font-size: 1.1em;
-            margin-bottom: 5px;
-            margin-top: 15px;
-        }
-
-        h3 {
-            font-size: 1.05em;
-            margin-bottom: 5px;
-            margin-top: 10px;
-        }
-
-        p, li {
-            font-size: 1em;
-            line-height: 1.4;
-            margin-bottom: 8px;
-        }
-
-        /* Prefer medium over bold — 700 reads heavy/soft at slide sizes */
-        strong, b { font-weight: 500; }
-
-        /* ── PRESENTATION SHELL ────────────────────────────── */
-        .presentation-container {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .deck-container {
-            position: relative;
-            height: 100vh;
-            width: 100%;
-            max-width: 1400px;
-            max-height: 900px;
-            margin: 0 auto;
-        }
-
-        /* ── SLIDE BASE ─────────────────────────────────────── */
-        .slide {
-            width: 95vw;
-            height: 95vh;
-            max-width: 1400px;
-            max-height: 900px;
-            margin: 0 auto;
-            padding: 50px 80px 40px 80px;
-            box-sizing: border-box;
-            display: none !important;
-            flex-direction: column;
-            justify-content: flex-start;
-            overflow: hidden;
-            position: relative;
-            background: white;
-            /* Soft outer frame only — heavy blur can smudge slide text on some GPUs */
-            box-shadow: 0 8px 32px rgba(0,0,0,0.22);
-        }
-
-        .slide.active {
-            display: flex !important;
-            animation: slideFade 0.25s ease-out;
-        }
-
-        /* Content slides — default padding (no OIL footer unless opted in) */
-        .slide:not(.title-slide) {
-            padding-bottom: 40px;
-        }
-
-        /* Open Innovation Labs footer — OPT-IN ONLY.
-           Add class "with-oil-footer" on <body> (or .presentation-container)
-           when the user explicitly asks for an OIL / Innovation Labs footer.
-           Do NOT enable this by default. */
-        .with-oil-footer .slide:not(.title-slide) {
-            padding-bottom: 100px;
-        }
-        .with-oil-footer .slide:not(.title-slide)::after {
-            content: '';
-            position: absolute;
-            bottom: 20px;
-            right: 28px;
-            width: min(300px, 42vw);
-            height: 58px;
-            background-image: url('../assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: right center;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        @keyframes slideFade {
-            from { opacity: 0; }
-            to   { opacity: 1; }
-        }
-
-        /* ── SLIDE HEADER ───────────────────────────────────── */
-        /* Logo A (horizontal). Clear space ≥ “e” height — see skills/red-hat-logo.
-           Never stretch, recolour, or AI-generate the trademark. */
-        .slide-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            border-bottom: 2px solid var(--rh-red);
-            padding-bottom: 8px;
-            margin-bottom: 1px;
-            width: 100%;
-        }
-
-        .slide-header .rh-logo {
-            height: 36px;
-            width: auto; /* preserve aspect ratio — do not set a fixed width */
-            flex-shrink: 0;
-            display: block;
-            shape-rendering: geometricPrecision;
-        }
-
-        .slide-header h1 {
-            font-size: 1.6em;
-            color: var(--rh-red);
-            margin: 0;
-            text-align: right;
-            flex-grow: 1;
-        }
-
-        /* ── TITLE SLIDE ─────────────────────────────────────── */
-        .title-slide {
-            background: linear-gradient(135deg, #EE0000 0%, #CC0000 100%) !important;
-            color: white !important;
-            border: none !important;
-            padding: 60px !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-        }
-
-        .title-slide.active { display: flex !important; }
-        .title-slide::after { display: none !important; }
-
-        .title-slide .confidential {
-            position: absolute;
-            top: 20px;
-            right: 24px;
-            font-size: 0.7em;
-            color: rgba(255,255,255,0.7);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .title-slide .title-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .title-slide .main-title {
-            font-size: 3.5em !important;
-            font-weight: 300 !important;
-            line-height: 1.1 !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center;
-        }
-
-        .title-slide .subtitle {
-            font-size: 1.8em !important;
-            font-weight: 300 !important;
-            color: rgba(255,255,255,0.9) !important;
-            text-align: center;
-            margin: 1rem 0 !important;
-        }
-
-        .title-slide .event-info {
-            font-size: 1.1em;
-            color: rgba(255,255,255,0.8);
-            text-align: center;
-            margin-top: 0.5rem;
-        }
-
-        .title-slide .presenters {
-            display: flex;
-            justify-content: space-between;
-            margin-top: auto;
-            padding-top: 2rem;
-        }
-
-        .title-slide .presenter { color: white; }
-        .title-slide .presenter-name { font-size: 1.2em; font-weight: 500; margin-bottom: 5px; }
-        .title-slide .presenter-title { font-size: 1em; color: rgba(255,255,255,0.85); }
-
-        /* ── METRIC GRID ─────────────────────────────────────── */
-        .metric-grid {
-            display: flex;
-            gap: 15px;
-            margin: 10px 0;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .metric-card {
-            background-color: var(--rh-gray-light);
-            padding: 15px;
-            border-left: 5px solid var(--rh-red);
-            border-radius: 4px;
-            flex: 1;
-            text-align: center;
-            min-height: 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .metric-card .value {
-            font-size: 2.2em;
-            font-weight: 500;
-            color: var(--rh-red);
-            line-height: 1;
-            margin-bottom: 5px;
-        }
-
-        .metric-card .label {
-            font-size: 0.75em;
-            font-weight: 500;
-            line-height: 1.2;
-        }
-
-        /* ── BAR CHART ───────────────────────────────────────── */
-        .bar-chart {
-            list-style: none;
-            padding: 0;
-            margin: 10px 0;
-            width: 100%;
-        }
-
-        .bar-chart .bar-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .bar-chart .bar-label {
-            width: 30%;
-            font-weight: 500;
-            padding-right: 20px;
-            flex-shrink: 0;
-            text-align: right;
-            font-size: 0.95em;
-        }
-
-        .bar-chart .bar-wrapper {
-            width: 70%;
-            background-color: #e0e0e0;
-            border-radius: 4px;
-            height: 30px;
-        }
-
-        .bar-chart .bar {
-            background-color: var(--rh-red);
-            height: 100%;
-            line-height: 30px;
-            color: white;
-            text-align: right;
-            font-weight: 500;
-            font-size: 0.9em;
-            padding-right: 12px;
-            border-radius: 4px;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        .bar-chart .bar.secondary  { background-color: var(--rh-gray-dark); }
-        .bar-chart .bar.tertiary   { background-color: #8a8a8a; }
-        .bar-chart .bar.green      { background-color: var(--rh-success); }
-
-        /* ── QUOTE BLOCK ─────────────────────────────────────── */
-        .quote-grid {
-            columns: 2 250px;
-            column-gap: 30px;
-            margin-top: 10px;
-            text-align: left;
-        }
-
-        .quote {
-            background-color: var(--rh-gray-light);
-            border-left: 3px solid var(--rh-red);
-            padding: 12px 15px;
-            margin-bottom: 12px;
-            font-style: italic;
-            font-size: 0.95em;
-            break-inside: avoid-column;
-            line-height: 1.3;
-            border-radius: 0 6px 6px 0;
-        }
-
-        /* ── CHALLENGE LIST ──────────────────────────────────── */
-        .challenge-list {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0;
-        }
-
-        .challenge-list li {
-            background: var(--rh-gray-light);
-            border-left: 4px solid var(--rh-red);
-            padding: 12px 18px;
-            margin-bottom: 10px;
-            border-radius: 0 6px 6px 0;
-            font-size: 0.95em;
-            line-height: 1.5;
-        }
-
-        .challenge-list li strong { color: var(--rh-red); font-weight: 500; }
-
-        /* ── RECOMMENDATION CARD ─────────────────────────────── */
-        .rec-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-top: 10px;
-        }
-
-        .rec-card {
-            background: var(--rh-gray-light);
-            border-left: 5px solid var(--rh-red);
-            border-radius: 0 6px 6px 0;
-            padding: 14px 18px;
-        }
-
-        .rec-card .rec-title  { font-weight: 500; font-size: 0.95em; color: var(--rh-red); margin-bottom: 4px; }
-        .rec-card .rec-detail { font-size: 0.85em; color: var(--rh-gray-dark); line-height: 1.4; }
-        .rec-card .rec-action { font-size: 0.8em; font-weight: 500; color: var(--rh-black); margin-top: 6px; }
-
-        /* ── STOP / STEP CARDS ───────────────────────────────── */
-        .stops-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin: 15px 0;
-            width: 100%;
-        }
-
-        .stop-card {
-            background: var(--rh-gray-light);
-            border-top: 4px solid var(--rh-red);
-            border-radius: 0 0 6px 6px;
-            padding: 15px;
-            text-align: center;
-        }
-
-        .stop-card .stop-number { font-size: 1.8em; font-weight: 500; color: var(--rh-red); margin-bottom: 4px; }
-        .stop-card .stop-title  { font-size: 0.85em; font-weight: 500; margin-bottom: 6px; }
-        .stop-card .stop-desc   { font-size: 0.75em; color: var(--rh-gray-dark); line-height: 1.3; }
-
-        /* ── TECH TILE GRID ──────────────────────────────────── */
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-top: 14px;
-        }
-
-        .tech-tile {
-            background: var(--rh-gray-light);
-            border-radius: 6px;
-            padding: 14px 16px;
-            border-top: 4px solid var(--rh-red);
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .tech-tile .tech-layer  { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rh-gray-dark); font-weight: 500; }
-        .tech-tile .tech-name   { font-size: 1.05em; font-weight: 500; color: var(--rh-red); line-height: 1.2; }
-        .tech-tile .tech-detail { font-size: 0.8em; color: var(--rh-gray-dark); line-height: 1.35; }
-        /* Optional @rhds/icons — auto-pick via skills/red-hat-icons; keep ≤ 100px */
-        .tech-tile .tech-icon {
-            color: var(--rh-red);
-            width: 48px;
-            height: 48px;
-            margin-bottom: 4px;
-        }
-        .tech-tile .tech-icon svg {
-            display: block;
-            width: 48px;
-            height: 48px;
-        }
-
-        /* ── DATA TABLE ──────────────────────────────────────── */
-        .table-container { margin-top: 10px; width: 100%; overflow: visible; }
-
-        .leads-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85em;
-            table-layout: fixed;
-        }
-
-        .leads-table th,
-        .leads-table td {
-            padding: 6px 8px;
-            text-align: left;
-            border: 1px solid #ddd;
-            word-wrap: break-word;
-            vertical-align: top;
-        }
-
-        .leads-table th { background-color: var(--rh-gray-light); font-weight: 500; }
-        .leads-table tr:nth-child(even) { background-color: #f9f9f9; }
-
-        /* ── TWO-COLUMN LAYOUT ───────────────────────────────── */
-        .two-col      { display: flex; gap: 30px; margin-top: 10px; width: 100%; }
-        .two-col .col { flex: 1; }
-
-        /* ── DARK CONTRAST CARD ──────────────────────────────── */
-        /* Add class="dark-panel" alongside inline styles for print overrides.
-           See references/html-elements/dark-contrast-panel.yaml for full pattern. */
-        .dark-panel {
-            background: #1a1a1a;
-            border-radius: 6px;
-            border-top: 4px solid var(--rh-red);
-            color: white;
-        }
-
-        /* ── NAVIGATION BAR ──────────────────────────────────── */
-        .navigation {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            background: #141917;
-            padding: 12px 25px;
-            border-radius: 50px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            z-index: 1000;
-        }
-
-        .nav-btn {
-            background: var(--rh-red);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-btn:hover:not(:disabled) { background: var(--rh-red-dark); transform: scale(1.1); }
-        .nav-btn:disabled { background: #6a6e73; cursor: not-allowed; opacity: 0.5; }
-
-        .slide-counter { color: white; font-weight: 500; font-size: 0.95rem; padding: 0 10px; }
-
-        /* ── PROGRESS BAR ────────────────────────────────────── */
-        .progress-bar {
-            position: fixed;
-            top: 0; left: 0;
-            height: 4px;
-            background: var(--rh-red);
-            transition: width 0.3s ease;
-            z-index: 1001;
-        }
-
-        /* ── RESPONSIVE ──────────────────────────────────────── */
-        @media (max-width: 1024px) {
-            .slide { width: 100%; height: auto; min-height: 400px; padding: 30px; }
-            .metric-grid { flex-direction: column; gap: 10px; }
-            .stops-grid { grid-template-columns: repeat(2, 1fr); }
-            .two-col { flex-direction: column; gap: 15px; }
-        }
-
-        @media (max-width: 768px) {
-            .slide { padding: 20px; font-size: 14px; }
-            .stops-grid { grid-template-columns: 1fr; }
-            .tech-grid { grid-template-columns: 1fr 1fr; }
-            .rec-grid { grid-template-columns: 1fr; }
-        }
-
-        /* ── PRINT ───────────────────────────────────────────── */
-        @media print {
-            @page { margin: 0; size: A4 landscape; }
-            body { margin: 0; padding: 0; background: white; overflow: visible !important; }
-            .navigation, .progress-bar { display: none !important; }
-            .slide {
-                display: flex !important;
-                page-break-after: always;
-                break-after: page;
-                width: 100vw; height: 100vh;
-                max-width: 100vw; max-height: 100vh;
-                margin: 0; padding: 40px 60px !important;
-                box-shadow: none; background: white;
-            }
-            .slide:last-child { page-break-after: avoid; break-after: avoid; }
-            .title-slide {
-                background: #EE0000 !important;
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                padding: 60px !important;
-            }
-            .title-slide .presenter { color: white !important; }
-            /* Force colours for print */
-            .metric-card { border-left: 5px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .metric-card .value { color: #EE0000 !important; }
-            .bar-chart .bar { background-color: #EE0000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; color: white !important; }
-            .bar-chart .bar.secondary { background-color: #595959 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .bar-chart .bar-wrapper { background-color: #e0e0e0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .quote { border-left: 3px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .stop-card { border-top: 4px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .challenge-list li { border-left: 4px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .rec-card { border-left: 5px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .rec-card .rec-title { color: #EE0000 !important; }
-            .tech-tile { border-top: 4px solid #EE0000 !important; background-color: #f5f5f5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .tech-tile .tech-name { color: #EE0000 !important; }
-            .stops-grid { grid-template-columns: repeat(4, 1fr) !important; }
-            .metric-grid { flex-direction: row !important; flex-wrap: wrap !important; }
-            .rec-grid { grid-template-columns: repeat(2, 1fr) !important; }
-            .with-oil-footer .slide:not(.title-slide)::after {
-                bottom: 16px; right: 20px;
-                width: 260px; height: 50px;
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-            }
-            /* Dark contrast panels → light card for print */
-            .dark-panel {
-                background: #f5f5f5 !important;
-                color: #333333 !important;
-                border-top: none !important;
-                border-left: 4px solid #EE0000 !important;
-                border-radius: 0 6px 6px 0 !important;
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-            }
-            .dark-panel * { color: #333333 !important; }
-            .dark-panel [style*="color: var(--rh-red)"],
-            .dark-panel [style*="color:#EE0000"] { color: #EE0000 !important; }
-        }
+/* ── RED HAT STANDARD — HTML presentation styles ─────────
+   Canonical layout language aligned to Red Hat Standard PPTX.
+   Paste into <style> of every self-contained deck. */
+
+:root {
+    --rh-red:        #EE0000;
+    --rh-red-dark:   #CC0000;
+    --rh-red-deep:   #5F0000;
+    --rh-black:      #151515;
+    --rh-white:      #FFFFFF;
+    --rh-gray-light: #f5f5f5;
+    --rh-gray-mid:   #e0e0e0;
+    --rh-gray-dark:  #595959;
+    --rh-gray-caption: #999999;
+    --rh-success:    #3d7317;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    background: #1a1a1a;
+    color: var(--rh-black);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    overflow: hidden;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    text-transform: none;
+    font-weight: 500;
+    color: var(--rh-black);
+    margin: 0;
+}
+
+p, li {
+    font-size: 1em;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+strong, b { font-weight: 500; }
+
+/* ── SHELL ─────────────────────────────────────────────── */
+.presentation-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deck-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    max-width: 1400px;
+    max-height: 900px;
+    margin: 0 auto;
+}
+
+/* ── SLIDE BASE ────────────────────────────────────────── */
+.slide {
+    width: 95vw;
+    height: 95vh;
+    max-width: 1400px;
+    max-height: 900px;
+    margin: 0 auto;
+    padding: 48px 72px 56px 72px;
+    box-sizing: border-box;
+    display: none !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+    background: var(--rh-white);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+}
+
+.slide.active {
+    display: flex !important;
+    animation: slideFade 0.25s ease-out;
+}
+
+@keyframes slideFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* OIL footer — OPT-IN ONLY via body.with-oil-footer */
+.with-oil-footer .slide:not(.title-slide) {
+    padding-bottom: 100px;
+}
+.with-oil-footer .slide:not(.title-slide)::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    right: 28px;
+    width: min(300px, 42vw);
+    height: 58px;
+    background-image: url('../assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ── SHARED CHROME (all slides) ────────────────────────── */
+/* Two small vertical red ticks — OOXML CUSTOM_4_* cxnSp at x≈3.67% */
+.rh-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+.rh-ticks::before,
+.rh-ticks::after {
+    content: '';
+    position: absolute;
+    left: 3.67%;
+    width: 2px;
+    background: var(--rh-red);
+}
+.rh-ticks::before {
+    top: 0;
+    height: 12.93%; /* ~0.97" on 7.5" slide */
+}
+.rh-ticks::after {
+    bottom: 0;
+    height: 6.66%; /* ~0.50" on 7.5" slide */
+}
+
+.confidential {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-size: 0.7em;
+    color: var(--rh-gray-dark);
+    z-index: 4;
+    max-width: 240px;
+    text-align: right;
+    line-height: 1.3;
+}
+.confidential strong { font-weight: 500; }
+
+.slide-footer {
+    position: absolute;
+    right: 28px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 4;
+}
+.slide-footer .version {
+    font-size: 0.7em;
+    color: var(--rh-gray-caption);
+}
+.slide-footer .rh-logo {
+    height: 22px;
+    width: auto;
+    display: block;
+}
+.slide-footer .rh-logo-img {
+    height: 22px;
+    width: auto;
+    display: block;
+}
+
+/* Content slides need room for footer + left ticks */
+.slide:not(.title-slide) {
+    padding: 56px 72px 72px 80px;
+}
+
+.slide-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.85em;
+    font-weight: 500;
+    color: var(--rh-black);
+    line-height: 1.15;
+    margin: 0 0 28px 0;
+    max-width: 100%;
+}
+
+.slide-title.is-centered {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 36px;
+}
+
+.title-accent {
+    width: 36px;
+    height: 3px;
+    background: var(--rh-red);
+    margin: -16px 0 28px 0;
+    flex-shrink: 0;
+}
+
+.title-accent.is-centered {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slide-sub {
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 400;
+    color: var(--rh-gray-dark);
+    margin: -12px 0 24px 0;
+    line-height: 1.4;
+}
+
+.slide-caption {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.75em;
+    color: var(--rh-gray-caption);
+    line-height: 1.35;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+}
+
+/* Legacy alias */
+.slide-top { display: none; }
+
+/* ── TITLE SLIDE (CUSTOM_3_2 — dark left rail) ──────────── */
+.title-slide {
+    padding: 0 !important;
+    border: none !important;
+    flex-direction: row !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    background: var(--rh-white) !important;
+    color: var(--rh-black);
+}
+
+.title-slide.active { display: flex !important; }
+.title-slide::after { display: none !important; }
+
+/* Hide standard ticks on opening rail title — rail replaces them.
+   Ask/thank-you keep ticks (TITLE_1 chrome). */
+.title-slide:not(.is-ask):not(.is-thankyou) > .rh-ticks { display: none; }
+
+/* TITLE_1 ticks are darker red so they read on the red field */
+.title-slide.is-ask > .rh-ticks::before,
+.title-slide.is-thankyou > .rh-ticks::before {
+    background: #800000;
+    height: 33.29%; /* ~2.5" from layout XML */
+}
+.title-slide.is-ask > .rh-ticks::after,
+.title-slide.is-thankyou > .rh-ticks::after {
+    background: #800000;
+}
+
+.title-rail {
+    flex: 0 0 7.23%;
+    align-self: stretch;
+    background: #292929;
+    position: relative;
+}
+.title-rail-accent {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 6.66%;
+    background: var(--rh-red);
+}
+
+.title-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10% 80px 12%;
+    position: relative;
+}
+
+.title-copy .main-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3em !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    margin: 0 0 18px 0 !important;
+    color: var(--rh-red) !important;
+    text-align: left;
+}
+
+.title-copy .subtitle {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.15em !important;
+    font-weight: 400 !important;
+    color: var(--rh-black) !important;
+    margin: 0 !important;
+    text-align: left;
+    line-height: 1.35;
+    max-width: 16em;
+}
+
+.title-copy .event-info {
+    font-size: 0.95em;
+    color: var(--rh-gray-dark);
+    margin-top: 12px;
+}
+
+.title-copy .presenters {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+}
+
+.title-copy .presenter-name {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.title-copy .presenter-title {
+    font-size: 0.85em;
+    color: var(--rh-gray-dark);
+}
+
+/* Legacy split visual (optional) */
+.title-visual { display: none; }
+
+/* Full-bleed red title (optional) */
+.title-slide.is-fullbleed {
+    flex-direction: column !important;
+    background: linear-gradient(135deg, #EE0000 0%, #CC0000 100%) !important;
+    color: white !important;
+    padding: 60px !important;
+    justify-content: space-between !important;
+}
+.title-slide.is-fullbleed .title-rail { display: none; }
+.title-slide.is-fullbleed .title-copy {
+    flex: 1;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+.title-slide.is-fullbleed .main-title,
+.title-slide.is-fullbleed .subtitle,
+.title-slide.is-fullbleed .event-info,
+.title-slide.is-fullbleed .presenter-name,
+.title-slide.is-fullbleed .presenter-title { color: white !important; text-align: center; }
+.title-slide.is-fullbleed .confidential { color: rgba(255,255,255,0.7); }
+.title-slide.is-fullbleed .slide-footer { display: none; }
+.title-slide.is-fullbleed .presenters {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+/* Ask / thank-you — TITLE_1: red band (~85.7%) + white footer (~14.3%) */
+.title-slide.is-ask,
+.title-slide.is-thankyou {
+    flex-direction: column !important;
+    justify-content: stretch !important;
+    align-items: stretch !important;
+    background: #EE0000 !important;
+    padding: 0 !important;
+}
+.title-slide.is-ask .title-rail,
+.title-slide.is-thankyou .title-rail,
+.title-slide.is-ask .title-copy,
+.title-slide.is-thankyou .title-copy,
+.title-slide.is-ask > .slide-footer,
+.title-slide.is-thankyou > .slide-footer {
+    display: none !important;
+}
+
+.ask-band {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 64px 7% 48px 12%;
+    min-height: 0;
+    background: #EE0000;
+}
+
+.ask-main {
+    flex: 1 1 auto;
+    max-width: 36em;
+    min-width: 0;
+}
+
+.ask-main .main-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3.4em !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    margin: 0 0 20px 0 !important;
+    color: #ffffff !important;
+    text-align: left;
+}
+
+.title-slide.is-thankyou .ask-main .main-title {
+    font-size: 4.5em !important;
+}
+
+.ask-main .ask-body,
+.ask-main .subtitle {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+    max-width: 28em;
+}
+
+.ask-social {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 240px;
+    padding-top: 8px;
+}
+
+.ask-social .social-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-family: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.85em;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.ask-social .social-row img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: block;
+    object-fit: contain;
+    /* Icons are red-on-dark in source PNGs — invert to white-on-red */
+    filter: brightness(0) invert(1);
+}
+
+.ask-social .social-row span {
+    color: #ffffff;
+}
+
+.ask-footer {
+    flex: 0 0 14.3%;
+    min-height: 96px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 4% 0 4%;
+    position: relative;
+    z-index: 2;
+}
+
+.ask-footer .rh-logo {
+    height: 28px;
+    width: auto;
+    display: block;
+}
+
+.ask-footer .version {
+    position: absolute;
+    left: 8%;
+    font-size: 0.7em;
+    color: var(--rh-gray-caption);
+}
+
+.title-slide.is-ask .confidential,
+.title-slide.is-thankyou .confidential {
+    color: rgba(21, 21, 21, 0.55);
+    z-index: 8;
+}
+
+/* ── CONTENT LIST / AGENDA ─────────────────────────────── */
+.content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 720px;
+    width: 100%;
+}
+
+.content-list li {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.4;
+    padding: 10px 0;
+    color: var(--rh-black);
+    margin: 0;
+}
+
+.content-list.is-ruled li {
+    border-bottom: 1px solid var(--rh-gray-mid);
+}
+.content-list.is-ruled li:last-child { border-bottom: none; }
+
+/* Default agenda / body list: red disc bullets (CUSTOM_4_17) */
+.content-list.is-bullets {
+    list-style: none;
+}
+.content-list.is-bullets li {
+    position: relative;
+    padding: 12px 0 12px 1.4em;
+}
+.content-list.is-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rh-red);
+}
+
+.content-list.is-loose li {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 1.1em;
+}
+
+/* Agenda: centered bullets + icon pinned right-middle (CUSTOM_4_17) */
+.agenda-layout {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding: 0 12% 0 8%;
+}
+.agenda-layout .content-list {
+    flex: 0 1 60%;
+    max-width: 640px;
+    width: 100%;
+    margin: 0;
+}
+.agenda-layout .slide-icon {
+    position: absolute;
+    right: 3.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 105px;
+    height: 105px;
+    color: var(--rh-red);
+    pointer-events: none;
+}
+.agenda-layout .slide-icon img,
+.agenda-layout .slide-icon svg {
+    display: block;
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    fill: currentColor;
+}
+
+/* ── TWO COLUMN ────────────────────────────────────────── */
+.two-col {
+    display: flex;
+    gap: 40px;
+    margin-top: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.two-col .col { flex: 1; min-width: 0; }
+
+.two-col .col-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--rh-red);
+    margin-bottom: 14px;
+}
+
+.two-col .col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.two-col .col li {
+    font-size: 0.95em;
+    line-height: 1.4;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rh-gray-light);
+    margin: 0;
+    color: var(--rh-black);
+}
+
+/* ── METRIC STRIP (default KPIs) ───────────────────────── */
+.metric-strip {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 24px;
+    flex: 1;
+    max-height: 320px;
+}
+
+.metric-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 20px;
+    position: relative;
+}
+
+.metric-item + .metric-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 1px;
+    background: var(--rh-gray-mid);
+}
+
+.metric-item .value {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3.4em;
+    font-weight: 500;
+    color: var(--rh-red);
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.metric-item .label {
+    font-size: 0.9em;
+    line-height: 1.35;
+    color: var(--rh-black);
+    max-width: 16em;
+}
+
+/* Legacy metric cards — keep for older decks */
+.metric-grid {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    justify-content: center;
+    width: 100%;
+}
+.metric-card {
+    background-color: var(--rh-gray-light);
+    padding: 15px;
+    border-left: 5px solid var(--rh-red);
+    border-radius: 4px;
+    flex: 1;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.metric-card .value {
+    font-size: 2.2em;
+    font-weight: 500;
+    color: var(--rh-red);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+.metric-card .label {
+    font-size: 0.75em;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ── PILLAR / FEATURE CARDS ────────────────────────────── */
+/* Content-sized cards, vertically centered in slide-content (not stretched). */
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-block: auto;
+    align-items: start;
+}
+
+.pillar-card {
+    background: var(--rh-gray-light);
+    border-top: 3px solid var(--rh-red);
+    padding: 22px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    min-height: 0;
+}
+
+.pillar-card .pillar-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--rh-red);
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+.pillar-card .pillar-icon svg,
+.pillar-card .pillar-icon img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.pillar-card .pillar-title {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05em;
+    font-weight: 500;
+    color: var(--rh-red);
+    margin-bottom: 10px;
+}
+
+.pillar-card .pillar-desc {
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: var(--rh-gray-dark);
+}
+
+/* Alias: stop-card maps to pillar look for numbered steps */
+.stops-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 8px 0;
+    width: 100%;
+}
+.stop-card {
+    background: var(--rh-gray-light);
+    border-top: 3px solid var(--rh-red);
+    padding: 22px 16px;
+    text-align: center;
+}
+.stop-card .stop-number { font-size: 1.8em; font-weight: 500; color: var(--rh-red); margin-bottom: 8px; }
+.stop-card .stop-title  { font-size: 0.95em; font-weight: 500; margin-bottom: 8px; color: var(--rh-black); }
+.stop-card .stop-desc   { font-size: 0.8em; color: var(--rh-gray-dark); line-height: 1.35; }
+
+/* ── QUOTE FEATURE ─────────────────────────────────────── */
+.quote-feature {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+    align-items: stretch;
+    margin-top: 8px;
+    width: 100%;
+    min-height: 0;
+}
+
+.quote-feature .quote-visual {
+    flex: 0 0 38%;
+    background:
+        linear-gradient(160deg, rgba(21,21,21,0.2) 0%, rgba(95,0,0,0.5) 100%),
+        linear-gradient(135deg, #151515 0%, #5F0000 100%);
+    min-height: 320px;
+    position: relative;
+}
+
+.quote-feature .quote-visual.has-image {
+    background-size: cover;
+    background-position: center;
+}
+
+.quote-feature .quote-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.quote-feature .quote-text {
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--rh-black);
+    margin: 0 0 28px 0;
+}
+
+.quote-feature .quote-attr {
+    font-size: 0.9em;
+    color: var(--rh-gray-dark);
+    font-weight: 500;
+}
+
+/* Legacy quote grid */
+.quote-grid {
+    columns: 2 250px;
+    column-gap: 30px;
+    margin-top: 10px;
+    text-align: left;
+}
+.quote {
+    background-color: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    font-style: italic;
+    font-size: 0.95em;
+    break-inside: avoid-column;
+    line-height: 1.3;
+    border-radius: 0 6px 6px 0;
+}
+
+/* ── BAR CHART ─────────────────────────────────────────── */
+.bar-chart {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    width: 100%;
+}
+.bar-chart .bar-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.bar-chart .bar-label {
+    width: 30%;
+    font-weight: 500;
+    padding-right: 20px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.95em;
+}
+.bar-chart .bar-wrapper {
+    width: 70%;
+    background-color: var(--rh-gray-mid);
+    height: 28px;
+}
+.bar-chart .bar {
+    background-color: var(--rh-red);
+    height: 100%;
+    line-height: 28px;
+    color: white;
+    text-align: right;
+    font-weight: 500;
+    font-size: 0.9em;
+    padding-right: 12px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.bar-chart .bar.secondary { background-color: var(--rh-gray-dark); }
+.bar-chart .bar.tertiary  { background-color: #8a8a8a; }
+.bar-chart .bar.green     { background-color: var(--rh-success); }
+
+/* ── CHALLENGE / REC / TECH ────────────────────────────── */
+.challenge-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+.challenge-list li {
+    background: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    line-height: 1.45;
+}
+.challenge-list li strong { color: var(--rh-red); font-weight: 500; }
+
+.rec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+.rec-card {
+    background: var(--rh-gray-light);
+    border-left: 3px solid var(--rh-red);
+    padding: 16px 18px;
+}
+.rec-card .rec-title  { font-weight: 500; font-size: 0.95em; color: var(--rh-red); margin-bottom: 6px; }
+.rec-card .rec-detail { font-size: 0.85em; color: var(--rh-gray-dark); line-height: 1.4; }
+.rec-card .rec-action { font-size: 0.8em; font-weight: 500; color: var(--rh-black); margin-top: 8px; }
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+.tech-tile {
+    background: var(--rh-gray-light);
+    padding: 18px 16px;
+    border-top: 3px solid var(--rh-red);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tech-tile .tech-layer  { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rh-gray-dark); font-weight: 500; }
+.tech-tile .tech-name   { font-size: 1.05em; font-weight: 500; color: var(--rh-red); line-height: 1.2; }
+.tech-tile .tech-detail { font-size: 0.8em; color: var(--rh-gray-dark); line-height: 1.35; }
+.tech-tile .tech-icon { color: var(--rh-red); width: 40px; height: 40px; margin-bottom: 4px; }
+.tech-tile .tech-icon svg { display: block; width: 40px; height: 40px; }
+
+/* ── DATA TABLE ────────────────────────────────────────── */
+.table-container { margin-top: 8px; width: 100%; overflow: visible; }
+.leads-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    table-layout: fixed;
+}
+.leads-table th,
+.leads-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rh-gray-mid);
+    word-wrap: break-word;
+    vertical-align: top;
+}
+.leads-table th {
+    background-color: var(--rh-gray-light);
+    font-weight: 500;
+    font-family: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+    border-bottom: 2px solid var(--rh-red);
+}
+.leads-table tr:last-child td { border-bottom: none; }
+
+/* ── DARK PANEL ────────────────────────────────────────── */
+.dark-panel {
+    background: #1a1a1a;
+    border-top: 3px solid var(--rh-red);
+    color: white;
+    padding: 20px;
+}
+
+/* ── NAV / PROGRESS ────────────────────────────────────── */
+.navigation {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: #141917;
+    padding: 12px 25px;
+    border-radius: 50px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+.nav-btn {
+    background: var(--rh-red);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-btn:hover:not(:disabled) { background: var(--rh-red-dark); transform: scale(1.1); }
+.nav-btn:disabled { background: #6a6e73; cursor: not-allowed; opacity: 0.5; }
+.slide-counter { color: white; font-weight: 500; font-size: 0.95rem; padding: 0 10px; }
+
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: var(--rh-red);
+    transition: width 0.3s ease;
+    z-index: 1001;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+/* Keep slide stage dimensions — only reflow grids. Stack title split below 700px. */
+@media (max-width: 1024px) {
+    .slide { padding: 40px 48px 48px; }
+    .metric-strip { gap: 0; }
+    .pillar-grid, .stops-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .slide {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        max-height: none;
+        padding: 24px 24px 64px 36px;
+        font-size: 14px;
+    }
+    .title-slide:not(.is-ask):not(.is-thankyou) {
+        flex-direction: row !important;
+        min-height: 100vh;
+    }
+    .title-rail { flex: 0 0 28px; }
+    .title-copy {
+        flex: 1;
+        padding: 48px 24px 72px 28px;
+    }
+    .ask-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 48px 8% 32px;
+        gap: 32px;
+    }
+    .ask-footer { min-height: 72px; flex-basis: auto; }
+    .agenda-layout {
+        flex-direction: column;
+        padding: 0 6%;
+        gap: 28px;
+    }
+    .agenda-layout .slide-icon {
+        position: static;
+        transform: none;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto;
+    }
+    .agenda-layout .slide-icon img,
+    .agenda-layout .slide-icon svg { width: 96px; height: 96px; }
+    .metric-strip { flex-direction: column; max-height: none; }
+    .metric-item + .metric-item::before {
+        left: 10%; right: 10%; top: 0; bottom: auto; width: auto; height: 1px;
+    }
+    .pillar-grid, .stops-grid, .tech-grid, .rec-grid { grid-template-columns: 1fr; }
+    .two-col, .quote-feature { flex-direction: column; gap: 20px; }
+    .quote-feature .quote-visual { flex: 0 0 160px; min-height: 160px; }
+}
+
+/* ── PRINT ─────────────────────────────────────────────── */
+@media print {
+    @page { margin: 0; size: A4 landscape; }
+    body { margin: 0; padding: 0; background: white; overflow: visible !important; }
+    .navigation, .progress-bar { display: none !important; }
+    .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        width: 100vw; height: 100vh;
+        max-width: 100vw; max-height: 100vh;
+        margin: 0; padding: 40px 56px 48px !important;
+        box-shadow: none; background: white;
+    }
+    .slide:last-child { page-break-after: avoid; break-after: avoid; }
+    .title-slide {
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-slide.is-fullbleed,
+    .title-slide.is-ask,
+    .title-slide.is-thankyou {
+        flex-direction: column !important;
+        background: #EE0000 !important;
+        padding: 0 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-band {
+        background: #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-footer {
+        background: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .ask-main .main-title,
+    .ask-main .ask-body,
+    .ask-main .subtitle,
+    .ask-social .social-row,
+    .ask-social .social-row span {
+        color: #ffffff !important;
+    }
+    .title-slide.is-ask > .rh-ticks::before,
+    .title-slide.is-ask > .rh-ticks::after,
+    .title-slide.is-thankyou > .rh-ticks::before,
+    .title-slide.is-thankyou > .rh-ticks::after {
+        background: #800000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-rail, .title-rail-accent, .rh-ticks::before, .rh-ticks::after,
+    .content-list.is-bullets li::before, .quote-feature .quote-visual {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .title-rail { background: #292929 !important; }
+    .title-rail-accent, .rh-ticks::before, .rh-ticks::after,
+    .content-list.is-bullets li::before { background: #EE0000 !important; }
+    .title-slide:not(.is-ask):not(.is-thankyou):not(.is-fullbleed) .title-copy .main-title {
+        color: #EE0000 !important;
+    }
+    .title-accent { background: #EE0000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .metric-item .value { color: #EE0000 !important; }
+    .metric-item + .metric-item::before { background: #e0e0e0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .pillar-card, .stop-card, .tech-tile {
+        background: #f5f5f5 !important;
+        border-top: 3px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .pillar-card .pillar-title, .tech-tile .tech-name { color: #EE0000 !important; }
+    .bar-chart .bar { background-color: #EE0000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; color: white !important; }
+    .bar-chart .bar.secondary { background-color: #595959 !important; }
+    .challenge-list li, .rec-card, .quote {
+        background: #f5f5f5 !important;
+        border-left-color: #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .leads-table th {
+        background: #f5f5f5 !important;
+        border-bottom: 2px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .metric-card {
+        border-left: 5px solid #EE0000 !important;
+        background-color: #f5f5f5 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .metric-card .value { color: #EE0000 !important; }
+    .pillar-grid, .stops-grid { grid-template-columns: repeat(4, 1fr) !important; }
+    .metric-strip { flex-direction: row !important; }
+    .rec-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .with-oil-footer .slide:not(.title-slide)::after {
+        bottom: 16px; right: 20px;
+        width: 260px; height: 50px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .dark-panel {
+        background: #f5f5f5 !important;
+        color: #333333 !important;
+        border-top: none !important;
+        border-left: 3px solid #EE0000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .dark-panel * { color: #333333 !important; }
+}
+
     </style>
 </head>
 <body>
     <div class="progress-bar" id="progressBar"></div>
-
     <div class="presentation-container">
         <div class="deck-container">
 
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 1 — TITLE SLIDE
-                 ═══════════════════════════════════════════════ -->
             <div class="slide active title-slide">
-                <!-- Optional: remove if not confidential -->
-                <div class="confidential">CONFIDENTIAL — Red Hat associates only</div>
-
-                <div class="title-content">
+                <div class="confidential">Update <strong>confidential</strong> designator here</div>
+                <div class="title-rail" aria-hidden="true"><span class="title-rail-accent"></span></div>
+                <div class="title-copy">
                     <h1 class="main-title">Presentation title</h1>
                     <p class="subtitle">Subtitle or event name</p>
-                    <p class="event-info">Optional event details &bull; Location &bull; Date</p>
                 </div>
-
-                <div class="presenters">
-                    <div class="presenter">
-                        <div class="presenter-name">Presenter one</div>
-                        <div class="presenter-title">Job title</div>
-                    </div>
-                    <div class="presenter">
-                        <div class="presenter-name">Presenter two</div>
-                        <div class="presenter-title">Job title</div>
-                    </div>
-                </div>
+                <div class="slide-footer">
+                <span class="version">Version number here V00000</span>
+                <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
+<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
+<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+</svg>
             </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 2 — AGENDA
-                 ═══════════════════════════════════════════════ -->
+            </div>
             <div class="slide">
-                <div class="slide-header">
+                <div class="rh-ticks" aria-hidden="true"></div>
+                <div class="confidential">Update <strong>confidential</strong> designator here</div>
+                <h1 class="slide-title is-centered">Agenda</h1>
+                
+                <div class="slide-content">
+                    
+                    <div class="agenda-layout">
+                        <ul class="content-list is-bullets is-loose">
+                            <li><strong>Topic one:</strong> Short framing line</li>
+                            <li><strong>Topic two:</strong> Short framing line</li>
+                            <li><strong>Topic three:</strong> Short framing line</li>
+                            <li><strong>Topic four:</strong> Short framing line</li>
+                        </ul>
+                        <div class="slide-icon" aria-hidden="true">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                <span class="version">Version number here V00000</span>
+                <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
+<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
+<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+</svg>
+            </div>
+            </div>
+            <div class="slide">
+                <div class="rh-ticks" aria-hidden="true"></div>
+                <div class="confidential">Update <strong>confidential</strong> designator here</div>
+                <h1 class="slide-title">By the numbers</h1>
+                <div class="title-accent"></div>
+                <div class="slide-content">
+                    
+                    <div class="metric-strip">
+                        <div class="metric-item"><div class="value">73%</div><div class="label">Primary metric caption</div></div>
+                        <div class="metric-item"><div class="value">18</div><div class="label">Secondary metric caption</div></div>
+                        <div class="metric-item"><div class="value">Zero</div><div class="label">Tertiary metric caption</div></div>
+                        <div class="metric-item"><div class="value">100%</div><div class="label">Fourth metric caption</div></div>
+                    </div>
+                    <p class="slide-caption">Source note.</p>
+                </div>
+                <div class="slide-footer">
+                <span class="version">Version number here V00000</span>
+                <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
+<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
+<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+</svg>
+            </div>
+            </div>
+            <div class="slide">
+                <div class="rh-ticks" aria-hidden="true"></div>
+                <div class="confidential">Update <strong>confidential</strong> designator here</div>
+                <h1 class="slide-title is-centered">Before vs after</h1>
+                
+                <div class="slide-content">
+                    
+                    <div class="two-col">
+                        <div class="col"><div class="col-title">Before</div><ul><li>Point one</li><li>Point two</li><li>Point three</li></ul></div>
+                        <div class="col"><div class="col-title">After</div><ul><li>Point one</li><li>Point two</li><li>Point three</li></ul></div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                <span class="version">Version number here V00000</span>
+                <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
+<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
+<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
+<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
+</svg>
+            </div>
+            </div>
+            <div class="slide title-slide is-thankyou">
+                <div class="rh-ticks" aria-hidden="true"></div>
+                <div class="confidential">Update <strong>confidential</strong> designator here</div>
+                <div class="ask-band">
+                    <div class="ask-main">
+                        <h1 class="main-title">Thank you</h1>
+                        <p class="subtitle">Questions and discussion</p>
+                    </div>
+                    <div class="ask-social">
+                    <a class="social-row" href="https://linkedin.com/company/red-hat">
+                        <img src="data:image/png;base64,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" alt="">
+                        <span>linkedin.com/company/red-hat</span>
+                    </a>
+                    <a class="social-row" href="https://youtube.com/user/RedHatVideos">
+                        <img src="data:image/png;base64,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" alt="">
+                        <span>youtube.com/user/RedHatVideos</span>
+                    </a>
+                    <a class="social-row" href="https://facebook.com/redhatinc">
+                        <img src="data:image/png;base64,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" alt="">
+                        <span>facebook.com/redhatinc</span>
+                    </a>
+                    <a class="social-row" href="https://twitter.com/RedHat">
+                        <img src="data:image/png;base64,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" alt="">
+                        <span>twitter.com/RedHat</span>
+                    </a>
+                </div>
+                </div>
+                <div class="ask-footer">
                     <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
 <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
 <path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
 <path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
 </svg>
-                    <h1>Agenda</h1>
-                </div>
-                <h2>Today&rsquo;s topics</h2>
-                <ul style="font-size: 1.1em; line-height: 2.2; margin-top: 20px;">
-                    <li>Topic One</li>
-                    <li>Topic Two</li>
-                    <li>Topic Three</li>
-                    <li>Topic Four</li>
-                </ul>
-            </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 3 — METRICS
-                 ═══════════════════════════════════════════════ -->
-            <div class="slide">
-                <div class="slide-header">
-                    <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
-<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
-<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
-<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
-</svg>
-                    <h1>Highlights and key numbers</h1>
-                </div>
-                <h2>Summary of key metrics</h2>
-                <div class="metric-grid" style="margin-top: 24px; align-items: stretch;">
-                    <div class="metric-card">
-                        <div class="value">142</div>
-                        <div class="label">Metric One</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="value">87%</div>
-                        <div class="label">Metric Two</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="value">3</div>
-                        <div class="label">Metric Three</div>
-                    </div>
-                </div>
-                <p style="margin-top: 22px; font-size: 1em; background: var(--rh-gray-light); padding: 15px 18px; border-radius: 6px; border-left: 5px solid var(--rh-red);">
-                    <strong>Key insight:</strong> Replace this with a one-sentence takeaway from the data above.
-                </p>
-            </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 4 — BAR CHART
-                 ═══════════════════════════════════════════════ -->
-            <div class="slide">
-                <div class="slide-header">
-                    <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
-<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
-<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
-<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
-</svg>
-                    <h1>Category breakdown</h1>
-                </div>
-                <h2>Distribution by category — percentage of respondents</h2>
-                <ul class="bar-chart" style="margin-top: 14px;">
-                    <li class="bar-item">
-                        <span class="bar-label">Category A</span>
-                        <div class="bar-wrapper"><div class="bar" style="width:72%">72%</div></div>
-                    </li>
-                    <li class="bar-item">
-                        <span class="bar-label">Category B</span>
-                        <div class="bar-wrapper"><div class="bar" style="width:58%">58%</div></div>
-                    </li>
-                    <li class="bar-item">
-                        <span class="bar-label">Category C</span>
-                        <div class="bar-wrapper"><div class="bar secondary" style="width:41%">41%</div></div>
-                    </li>
-                    <li class="bar-item">
-                        <span class="bar-label">Category D</span>
-                        <div class="bar-wrapper"><div class="bar secondary" style="width:29%">29%</div></div>
-                    </li>
-                    <li class="bar-item">
-                        <span class="bar-label">Category E</span>
-                        <div class="bar-wrapper"><div class="bar tertiary" style="width:15%">15%</div></div>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 5 — CHALLENGE LIST
-                 ═══════════════════════════════════════════════ -->
-            <div class="slide">
-                <div class="slide-header">
-                    <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
-<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
-<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
-<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
-</svg>
-                    <h1>Key challenges</h1>
-                </div>
-                <h2>Common blockers and pain points identified</h2>
-                <ul class="challenge-list" style="margin-top: 14px;">
-                    <li><strong>Challenge One:</strong> Description of the first challenge and its impact.</li>
-                    <li><strong>Challenge Two:</strong> Description of the second challenge and its impact.</li>
-                    <li><strong>Challenge Three:</strong> Description of the third challenge and its impact.</li>
-                    <li><strong>Challenge Four:</strong> Description of the fourth challenge and its impact.</li>
-                </ul>
-            </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 SLIDE 6 — RECOMMENDATIONS
-                 ═══════════════════════════════════════════════ -->
-            <div class="slide">
-                <div class="slide-header">
-                    <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Hat">
-<path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
-<path fill="#151515" d="M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33l3.66-9.06A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45,12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42Z"/>
-<path fill="#151515" d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
-</svg>
-                    <h1>Recommendations and next steps</h1>
-                </div>
-                <h2>Actionable follow-ups by area</h2>
-                <div class="rec-grid">
-                    <div class="rec-card">
-                        <div class="rec-title">Recommendation One</div>
-                        <div class="rec-detail">Description of the recommended action and the rationale behind it.</div>
-                        <div class="rec-action">Action: Owner to complete by [date]</div>
-                    </div>
-                    <div class="rec-card">
-                        <div class="rec-title">Recommendation Two</div>
-                        <div class="rec-detail">Description of the recommended action and the rationale behind it.</div>
-                        <div class="rec-action">Action: Owner to complete by [date]</div>
-                    </div>
-                    <div class="rec-card">
-                        <div class="rec-title">Recommendation Three</div>
-                        <div class="rec-detail">Description of the recommended action and the rationale behind it.</div>
-                        <div class="rec-action">Action: Owner to complete by [date]</div>
-                    </div>
-                    <div class="rec-card">
-                        <div class="rec-title">Recommendation Four</div>
-                        <div class="rec-detail">Description of the recommended action and the rationale behind it.</div>
-                        <div class="rec-action">Action: Owner to complete by [date]</div>
-                    </div>
                 </div>
             </div>
-
-            <!-- ═══════════════════════════════════════════════
-                 LAST SLIDE — CLOSING / THANK YOU
-                 ═══════════════════════════════════════════════ -->
-            <div class="slide title-slide">
-                <div class="title-content">
-                    <h1 class="main-title" style="font-size: 5em;">Thank you</h1>
-                    <p class="subtitle">Questions and discussion</p>
-                </div>
-            </div>
-
         </div>
     </div>
-
-    <!-- Navigation bar -->
     <div class="navigation">
         <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">&lsaquo;</button>
         <span class="slide-counter">
@@ -807,38 +1323,29 @@
         </span>
         <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">&rsaquo;</button>
     </div>
-
     <script>
         let currentSlide = 1;
         const totalSlides = document.querySelectorAll('.slide').length;
-
         document.getElementById('totalSlides').textContent = totalSlides;
-
         function showSlide(n) {
             const slides = document.querySelectorAll('.slide');
             if (n > totalSlides) currentSlide = totalSlides;
             else if (n < 1) currentSlide = 1;
             else currentSlide = n;
-
             slides.forEach(s => s.classList.remove('active'));
             slides[currentSlide - 1].classList.add('active');
             document.getElementById('currentSlide').textContent = currentSlide;
-
-            const progress = (currentSlide / totalSlides) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
-
+            document.getElementById('progressBar').style.width = (currentSlide / totalSlides) * 100 + '%';
             document.getElementById('prevBtn').disabled = currentSlide === 1;
             document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
         }
-
         function changeSlide(n) { showSlide(currentSlide + n); }
-
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp')   changeSlide(-1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
         });
-
         showSlide(1);
+
     </script>
 </body>
 </html>

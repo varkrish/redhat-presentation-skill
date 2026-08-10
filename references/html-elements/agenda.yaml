@@ -1,0 +1,44 @@
+skill_id: rh-html-agenda
+type: html-element
+name: Agenda / Bullet List with Icon
+css_class: agenda-layout + content-list.is-bullets + slide-icon
+description: >-
+  Red Hat Standard agenda / list slide (CUSTOM_4_17). Centered title, red disc
+  bullets, optional large icon on the right. Every content slide also includes
+  .rh-ticks (top + bottom left red vertical lines), confidential designator,
+  and bottom-right Logo A footer.
+
+when_to_use:
+  - Agenda (slide 2 of longer decks).
+  - Problem / implementation lists with one supporting icon.
+  - Prefer over ruled hairline lists for narrative bullets.
+
+constraints:
+  - Title: .slide-title.is-centered — no .title-accent under agenda titles.
+  - List: .content-list.is-bullets (red 8px discs via ::before).
+  - Icon: .slide-icon with inline SVG or data-URI PNG from assets/rh-standard/icons/.
+  - Always include .rh-ticks, .confidential, and .slide-footer on the slide.
+  - Max ~6 bullets; keep lines readable.
+
+html_pattern: |
+  <div class="slide">
+    <div class="rh-ticks" aria-hidden="true"></div>
+    <div class="confidential">Update <strong>confidential</strong> designator here</div>
+    <h1 class="slide-title is-centered">Agenda</h1>
+    <div class="slide-content">
+      <div class="agenda-layout">
+        <ul class="content-list is-bullets is-loose">
+          <li><strong>Topic one:</strong> Short framing line</li>
+          <li><strong>Topic two:</strong> Short framing line</li>
+          <li><strong>Topic three:</strong> Short framing line</li>
+        </ul>
+        <div class="slide-icon" aria-hidden="true">
+          <!-- inline SVG or data-URI from assets/rh-standard/icons/ -->
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span class="version">Version number here V00000</span>
+      <!-- Logo A inline SVG -->
+    </div>
+  </div>

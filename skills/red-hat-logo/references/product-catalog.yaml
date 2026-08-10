@@ -1,0 +1,290 @@
+# Product brand catalog — logos & technology icons
+#
+# Authority:
+#   Brand Portal: https://www.redhat.com/en/about/brand/standards/resources
+#   Product logos: https://www.redhat.com/en/about/brand/standards/product-logos
+#   Technology icons: https://www.redhat.com/en/about/brand/standards/icons/technology-icons
+#
+# Fetch order when an asset is missing:
+#   1. Brand Portal (preferred)
+#   2. Official redhat.com managed-files (public_url)
+#   3. STOP — ask the user
+#
+# Brand rules agents must remember:
+#   - Logos exist for PRODUCTS only — not components, features, plug-ins, or operators.
+#   - For operators: type the name + use the parent product technology icon (usually OpenShift).
+#   - Lightwell is a Red Hat + IBM joint initiative; no product logo on managed-files yet.
+
+source: brand-portal
+guidelines:
+  product_logos: https://www.redhat.com/en/about/brand/standards/product-logos
+  technology_icons: https://www.redhat.com/en/about/brand/standards/icons/technology-icons
+  brand_portal: https://www.redhat.com/en/about/brand/standards/resources
+
+selection:
+  single_product_enough_space: product_logo
+  multiple_products_or_tight_space: technology_icon
+  generic_concept_not_product: rhds_icons
+  operator_or_component: type_name_plus_parent_product_tech_icon
+
+assets_root: assets/product-brand
+public_cdn_base: https://www.redhat.com/rhdc/managed-files
+
+# ── Platform products ──────────────────────────────────────────────
+
+products:
+  openshift:
+    name: Red Hat OpenShift
+    short_name: OpenShift
+    keywords: [openshift, red hat openshift, ocp, rosa]
+    brand_portal_search: "OpenShift"
+    forbidden_rhds_substitutes: [kubernetes-pod, container, kubernetes-service]
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/openshift/Logo-Red_Hat-OpenShift-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB.svg
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/openshift/Technology_icon-Red_Hat-OpenShift-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-OpenShift-Standard-RGB.svg
+
+  rhel:
+    name: Red Hat Enterprise Linux
+    short_name: RHEL
+    keywords: [rhel, red hat enterprise linux, enterprise linux]
+    brand_portal_search: "Enterprise Linux"
+    forbidden_rhds_substitutes: [server, host]
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/rhel/Logo-Red_Hat-Enterprise_Linux-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Enterprise_Linux-A-Standard-RGB.svg
+      logo_standard_png:
+        path: assets/product-brand/logos/rhel/Logo-Red_Hat-Enterprise_Linux-A-Standard-RGB.png
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Enterprise_Linux-A-Standard-RGB.png
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/rhel/Technology_icon-Red_Hat-Enterprise_Linux-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-Enterprise_Linux-Standard-RGB.svg
+
+  ansible-automation-platform:
+    name: Red Hat Ansible Automation Platform
+    short_name: Ansible Automation Platform
+    keywords: [ansible automation platform, ansible, aap, red hat ansible]
+    brand_portal_search: "Ansible Automation Platform"
+    forbidden_rhds_substitutes: [automation, cloud-automation, network-automation]
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/ansible-automation-platform/Logo-Red_Hat-Ansible_Automation_Platform-A-Standard-RGB.png
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Ansible_Automation_Platform-A-Standard-RGB.png
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/ansible-automation-platform/Technology_icon-Red_Hat-Ansible_Automation_Platform-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-Ansible_Automation_Platform-Standard-RGB.svg
+
+  red-hat-ai:
+    name: Red Hat AI
+    short_name: Red Hat AI
+    keywords: [red hat ai, rhai]
+    brand_portal_search: "Red Hat AI"
+    forbidden_rhds_substitutes: [ai-ml, ai-model]
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/red-hat-ai/Technology_icon-Red_Hat-AI-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-AI-Standard-RGB.svg
+
+  openshift-ai:
+    name: Red Hat OpenShift AI
+    short_name: OpenShift AI
+    keywords: [openshift ai, rhoai]
+    brand_portal_search: "OpenShift AI"
+    forbidden_rhds_substitutes: [ai-ml, ai-model]
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/openshift-ai/Logo-Red_Hat-OpenShift_AI-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-OpenShift_AI-A-Standard-RGB.svg
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/openshift-ai/Technology_icon-Red_Hat-OpenShift_AI-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-OpenShift_AI-Standard-RGB.svg
+
+  # ── Messaging / integration ──────────────────────────────────────
+
+  amq:
+    name: Red Hat AMQ
+    short_name: AMQ
+    keywords: [amq, red hat amq, amq streams, amq broker, jboss amq]
+    brand_portal_search: "AMQ"
+    notes: >
+      Technology icon present on managed-files. Product logo lockup not published
+      at the probed paths — prefer tech icon + full name, or Brand Portal for logo.
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/amq/Technology_icon-Red_Hat-AMQ-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-AMQ-Standard-RGB.svg
+      logo_standard:
+        path: assets/product-brand/logos/amq/Logo-Red_Hat-AMQ-A-Standard-RGB.svg
+        status: missing
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-AMQ-A-Standard-RGB.svg
+        notes: 404 on managed-files — get from Brand Portal if needed
+
+  openshift-streams-kafka:
+    name: Red Hat OpenShift Streams for Apache Kafka
+    short_name: OpenShift Streams
+    keywords: [openshift streams, apache kafka, kafka streams]
+    brand_portal_search: "OpenShift Streams"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/openshift-streams-kafka/Logo-Red_Hat-OpenShift_Streams_for_Apache_Kafka-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-OpenShift_Streams_for_Apache_Kafka-A-Standard-RGB.svg
+
+  threescale:
+    name: Red Hat 3scale API Management
+    short_name: 3scale
+    keywords: [3scale, api management, threescale]
+    brand_portal_search: "3scale"
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/threescale/Technology_icon-Red_Hat-3scale_API_Management-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-3scale_API_Management-Standard-RGB.svg
+
+  # ── OpenShift ecosystem ──────────────────────────────────────────
+
+  openshift-data-foundation:
+    name: Red Hat OpenShift Data Foundation
+    short_name: ODF
+    keywords: [openshift data foundation, odf, ceph]
+    brand_portal_search: "OpenShift Data Foundation"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/openshift-data-foundation/Logo-Red_Hat-OpenShift_Data_Foundation-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-OpenShift_Data_Foundation-A-Standard-RGB.svg
+
+  openshift-virtualization:
+    name: Red Hat OpenShift Virtualization
+    short_name: OpenShift Virtualization
+    keywords: [openshift virtualization, ocp virt, kubevirt]
+    brand_portal_search: "OpenShift Virtualization"
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/openshift-virtualization/Technology_icon-Red_Hat-OpenShift_Virtualization-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-OpenShift_Virtualization-Standard-RGB.svg
+
+  quay:
+    name: Red Hat Quay
+    short_name: Quay
+    keywords: [quay, container registry]
+    brand_portal_search: "Quay"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/quay/Logo-Red_Hat-Quay-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Quay-A-Standard-RGB.svg
+
+  acm:
+    name: Red Hat Advanced Cluster Management for Kubernetes
+    short_name: ACM
+    keywords: [acm, advanced cluster management]
+    brand_portal_search: "Advanced Cluster Management"
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/acm/Technology_icon-Red_Hat-Advanced_Cluster_Management_for_Kubernetes-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-Advanced_Cluster_Management_for_Kubernetes-Standard-RGB.svg
+
+  acs:
+    name: Red Hat Advanced Cluster Security for Kubernetes
+    short_name: ACS
+    keywords: [acs, advanced cluster security, stackrox]
+    brand_portal_search: "Advanced Cluster Security"
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/acs/Technology_icon-Red_Hat-Advanced_Cluster_Security_for_Kubernetes-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-Advanced_Cluster_Security_for_Kubernetes-Standard-RGB.svg
+
+  device-edge:
+    name: Red Hat Device Edge
+    short_name: Device Edge
+    keywords: [device edge, microshift]
+    brand_portal_search: "Device Edge"
+    files:
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/device-edge/Technology_icon-Red_Hat-Device_Edge-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Technology_icon-Red_Hat-Device_Edge-Standard-RGB.svg
+
+  developer-hub:
+    name: Red Hat Developer Hub
+    short_name: Developer Hub
+    keywords: [developer hub, rhdh, backstage]
+    brand_portal_search: "Developer Hub"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/developer-hub/Logo-Red_Hat-Developer_Hub-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Developer_Hub-A-Standard-RGB.svg
+
+  runtimes:
+    name: Red Hat Runtimes
+    short_name: Runtimes
+    keywords: [runtimes, red hat runtimes, jboss]
+    brand_portal_search: "Runtimes"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/runtimes/Logo-Red_Hat-Runtimes-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Runtimes-A-Standard-RGB.svg
+
+  certificate-system:
+    name: Red Hat Certificate System
+    short_name: Certificate System
+    keywords: [certificate system, rhcs]
+    brand_portal_search: "Certificate System"
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/certificate-system/Logo-Red_Hat-Certificate_System-A-Standard-RGB.svg
+        status: present
+        public_url: https://www.redhat.com/rhdc/managed-files/Logo-Red_Hat-Certificate_System-A-Standard-RGB.svg
+
+  # ── Special cases (no product logo / not a product) ──────────────
+
+  lightwell:
+    name: Lightwell
+    short_name: Lightwell
+    keywords: [lightwell, project lightwell]
+    brand_portal_search: "Lightwell"
+    kind: initiative  # Red Hat + IBM joint initiative — not a standard product logo
+    notes: >
+      No Logo-Red_Hat-Lightwell or technology icon found on managed-files.
+      Do not invent a mark. Use Red Hat Logo A + typed “Lightwell”, or obtain
+      approved initiative/co-brand assets from Brand Portal / #help-brand.
+    files:
+      logo_standard:
+        path: assets/product-brand/logos/lightwell/Logo-Red_Hat-Lightwell-A-Standard-RGB.svg
+        status: missing
+      tech_icon_standard:
+        path: assets/product-brand/technology-icons/lightwell/Technology_icon-Red_Hat-Lightwell-Standard-RGB.svg
+        status: missing
+
+  openshift-operator:
+    name: OpenShift operator  # component — not a product
+    short_name: Operator
+    keywords: [operator, operators, olm, operator framework, openshift operator]
+    kind: component
+    notes: >
+      Brand standards: logos are NOT created for operators/components.
+      Type the operator name in Red Hat Text and pair with the OpenShift
+      technology icon (or parent product icon). Never invent an Operator logo.
+    use_instead: openshift
+    files: {}

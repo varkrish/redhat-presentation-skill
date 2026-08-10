@@ -144,15 +144,26 @@ When slide or UI copy mentions a concept, **pick the icon automatically** — do
 6. **Deduplicate** on a slide: one concept → one icon; do not reuse the same icon for unrelated tiles.
 7. **Miss:** omit the icon or use adjacent text only — never invent an SVG or fall back to emoji.
 
-### Keyword → `standard` icon map
+### Product marks vs pictograms (read first)
+
+If copy names a **Red Hat product** (OpenShift, Ansible Automation Platform, RHEL, Red Hat AI, …):
+
+1. **Stop** — do **not** use this map for the product mark.
+2. Resolve via `skills/red-hat-logo/references/product-catalog.yaml` and `assets/product-brand/`.
+3. Use the official **technology icon** or **product logo** from that catalog.
+
+This map is for **generic concepts only**.  
+**Forbidden substitutes:** OpenShift ↛ `kubernetes-pod`; Ansible product ↛ `automation`; Red Hat AI ↛ `ai-ml`.
+
+### Keyword → `standard` icon map (concepts only)
 
 | Priority keywords in copy | Icon |
 |---------------------------|------|
-| automation, ansible, playbook, aap | `automation` |
+| automation, playbook *(concept — not the Ansible product mark)* | `automation` |
 | hybrid cloud, hybrid | `hybrid-cloud-infrastructure` |
-| kubernetes, k8s, openshift | `kubernetes-pod` (else `container`) |
+| kubernetes, k8s *(concept — not the OpenShift product mark)* | `kubernetes-pod` (else `container`) |
 | container, cloud-native | `container` |
-| ai, ml, generative, llm | `ai-ml` (else `ai-model`) |
+| ai, ml, generative, llm *(concept — not Red Hat AI product mark)* | `ai-ml` (else `ai-model`) |
 | architecture, reference architecture | `architecture` |
 | devops, cicd, platform engineering | `devops` |
 | api, integration | `api` |

@@ -1,0 +1,130 @@
+# Red Hat brand color swatches
+# Source: https://www.redhat.com/en/about/brand/standards/color
+# Do not invent hex values outside this file for brand/marketing work.
+
+authority: https://www.redhat.com/en/about/brand/standards/color
+
+core:
+  red-05: "#fef0f0"
+  red-10: "#fce3e3"
+  red-20: "#fbc5c5"
+  red-30: "#f9a8a8"
+  red-40: "#f56e6e"
+  red-50: "#ee0000"   # Red Hat red
+  red-60: "#a60000"
+  red-70: "#5f0000"
+  red-80: "#3f0000"
+  white: "#ffffff"
+  gray-10: "#f2f2f2"
+  gray-20: "#e0e0e0"
+  gray-30: "#c7c7c7"
+  gray-40: "#a3a3a3"
+  gray-45: "#8c8c8c"
+  gray-50: "#707070"
+  gray-60: "#4d4d4d"
+  gray-70: "#383838"
+  gray-80: "#292929"
+  gray-90: "#1f1f1f"
+  gray-95: "#151515"  # UX black
+  black: "#000000"
+
+secondary:
+  orange-10: "#ffe8cc"
+  orange-20: "#fccb8f"
+  orange-30: "#f8ae54"
+  orange-40: "#f5921b"
+  orange-50: "#ca6c0f"
+  orange-60: "#9e4a06"
+  orange-70: "#732e00"
+  orange-80: "#4d1f00"
+  yellow-10: "#fff4cc"
+  yellow-20: "#ffe072"
+  yellow-30: "#ffcc17"
+  yellow-40: "#dca614"
+  yellow-50: "#b98412"
+  yellow-60: "#96640f"
+  yellow-70: "#73480b"
+  yellow-80: "#54330b"
+  teal-10: "#daf2f2"
+  teal-20: "#b9e5e5"
+  teal-30: "#9ad8d8"
+  teal-40: "#63bdbd"
+  teal-50: "#37a3a3"
+  teal-60: "#147878"
+  teal-70: "#004d4d"
+  teal-80: "#003333"
+  purple-10: "#ece6ff"
+  purple-20: "#d0c5f4"
+  purple-30: "#b6a6e9"
+  purple-40: "#876fd4"
+  purple-50: "#5e40be"
+  purple-60: "#3d2785"
+  purple-70: "#21134d"
+  purple-80: "#1b0d33"
+
+information:
+  success-green-10: "#e9f7df"
+  success-green-20: "#d1f1bb"
+  success-green-30: "#afdc8f"
+  success-green-40: "#87bb62"
+  success-green-50: "#63993d"
+  success-green-60: "#3d7317"
+  success-green-70: "#204d00"
+  success-green-80: "#183301"
+  danger-orange-10: "#ffe3d9"
+  danger-orange-20: "#fbbea8"
+  danger-orange-30: "#f89b78"
+  danger-orange-40: "#f4784a"
+  danger-orange-50: "#f0561d"
+  danger-orange-60: "#b1380b"
+  danger-orange-70: "#731f00"
+  danger-orange-80: "#4c1405"
+  interaction-blue-10: "#e0f0ff"
+  interaction-blue-20: "#b9dafc"
+  interaction-blue-30: "#92c5f9"
+  interaction-blue-40: "#4394e5"
+  interaction-blue-50: "#0066cc"
+  interaction-blue-60: "#004d99"
+  interaction-blue-70: "#003366"
+  interaction-blue-80: "#032142"
+
+people:
+  cool-tone-10: "#ffe3dc"
+  cool-tone-20: "#f7c8bb"
+  cool-tone-30: "#e8a997"
+  cool-tone-40: "#ce8873"
+  cool-tone-50: "#a66552"
+  cool-tone-60: "#724335"
+  cool-tone-70: "#40251d"
+  warm-tone-10: "#ffe9dc"
+  warm-tone-20: "#f9d5c0"
+  warm-tone-30: "#edbea1"
+  warm-tone-40: "#d8a381"
+  warm-tone-50: "#b88564"
+  warm-tone-60: "#8e6549"
+  warm-tone-70: "#664934"
+
+# Presentation / agent shortcuts (map legacy shorthand → brand tokens)
+presentation_aliases:
+  rh_red: red-50          # #ee0000
+  rh_red_dark: red-60     # #a60000 — prefer over unofficial #cc0000
+  rh_deep_red: red-70     # #5f0000
+  rh_black: gray-95       # #151515
+  rh_white: white
+  rh_gray_light: gray-10  # #f2f2f2 (prefer over #f5f5f5)
+  rh_gray_dark: gray-60   # #4d4d4d
+  rh_success: success-green-60
+  rh_danger: danger-orange-50
+  rh_warning: yellow-30
+  rh_link: interaction-blue-50
+
+semantic:
+  brand: red-50
+  error_decrease: danger-orange-50
+  caution: orange-40
+  warning: yellow-30
+  success_increase: success-green-60
+  neutral: teal-50
+  link: interaction-blue-50
+  info: purple-50
+  null: gray-50

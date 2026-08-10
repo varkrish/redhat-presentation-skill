@@ -4,7 +4,8 @@ description: >-
   Red Hat branded HTML slideshow template and component library.
   Use this skill whenever asked to create a Red Hat presentation, deck, report,
   or slideshow. Produces a single self-contained .html file — no build tools,
-  no dependencies beyond Google Fonts.
+  no dependencies beyond Google Fonts. Layout language matches Red Hat Standard
+  (open titles, metric strips, split title/ask slides).
 tags:
   - redhat
   - presentation
@@ -17,6 +18,7 @@ tags:
 
 > **Read this file completely before generating or editing any Red Hat presentation.**
 > The canonical format is a **single `.html` file**. Never produce a PPTX unless explicitly asked.
+> **Default layout language:** Red Hat Standard (see `template/rh-standard-styles.css`).
 
 ---
 
@@ -26,17 +28,21 @@ tags:
 
 **Condensed agent values** (colour, fonts, a11y, print shorthand) live in `.cursor/rules/branding.mdc`. Do not invent conflicting brand constants.
 
-**Icons:** auto-pick via `skills/red-hat-icons/SKILL.md`.  
-**Logos / trademarks:** `skills/red-hat-logo/SKILL.md` (brand.redhat.com logo standards).  
+**Color:** `skills/red-hat-color/SKILL.md` + `references/palette.yaml` — [brand color standards](https://www.redhat.com/en/about/brand/standards/color).  
+**Icons (concepts):** auto-pick via `skills/red-hat-icons/SKILL.md`.  
+**Product logos / product technology icons:** `skills/red-hat-logo/SKILL.md` + `skills/red-hat-logo/references/product-catalog.yaml` + `assets/product-brand/`.  
+**Logos / trademarks (Logo A, OIL):** `skills/red-hat-logo/SKILL.md`.  
 **AI features:** `skills/rh-ai-guidelines/SKILL.md`.
 
 Key points for presentations:
-- Use `#ee0000` / `#cc0000` for the title-slide gradient.
+- Brand reds: red-50 `#ee0000`, red-60 `#a60000`, red-70 `#5f0000` — never use red for negative/error; prefer brand tokens over inventing hexes.
 - Body text uses 'Red Hat Text'; headings use 'Red Hat Display'.
 - UX Black is `#151515`, not `#000000`.
 - Sentence case for all headlines.
-- Prefer icons from https://github.com/RedHat-UX/red-hat-icons — follow `skills/red-hat-icons/SKILL.md`; inline the SVG (no runtime npm/CDN dependency).
-- Logos: Logo A in headers; clear space; never stretch/recolour/AI-generate — see `skills/red-hat-logo/SKILL.md`. **Do not add an Open Innovation Labs footer unless the user explicitly asks for it.**
+- Named products (OpenShift, Ansible, RHEL, …): use `product-catalog.yaml` technology icons/logos — **never** substitute `@rhds/icons` pictograms (`kubernetes-pod` is not OpenShift).
+- Generic concept icons: https://github.com/RedHat-UX/red-hat-icons — follow `skills/red-hat-icons/SKILL.md`; inline the SVG.
+- Logos: Logo A as corner chrome on content slides; clear space; never stretch/recolour/AI-generate — see `skills/red-hat-logo/SKILL.md`. **Do not add an Open Innovation Labs footer unless the user explicitly asks for it.**
+- Missing product marks: Brand Portal → official `redhat.com/rhdc/managed-files` URL from catalog → ask user. Never scrape Google Images.
 - Print blocks require `print-color-adjust: exact`.
 
 Conflict order: Brand logo standards (logos) → RHDS (digital UI) → branding rule → this skill (layout only). For presentation layout, this skill wins; for brand values, branding/RHDS/logo skills win.
@@ -47,22 +53,24 @@ Conflict order: Brand logo standards (logos) → RHDS (digital UI) → branding 
 
 When asked to create a Red Hat presentation:
 
-1. **Copy** `template/base-presentation.html` as the starting skeleton.
+1. **Copy** `template/base-presentation.html` as the starting skeleton (or paste CSS from `template/rh-standard-styles.css`).
 2. **Replace** placeholder content slide by slide with real content.
 3. **Pick components** from `references/html-elements/` for each slide's content type.
-4. **Logo rule**: follow `skills/red-hat-logo/SKILL.md`. Slide-header uses inline SVG **Logo A** (from `assets/logos/RedHat-logo.svg`). Preserve aspect ratio; never stretch, recolour, or AI-generate logos. **Open Innovation Labs footer is opt-in only** — do not add it unless the user explicitly asks (then add `class="with-oil-footer"` on `<body>` and keep the Red Hat header logo on those slides).
+4. **Logo rule**: follow `skills/red-hat-logo/SKILL.md`. Content slides use inline SVG **Logo A** in `.slide-top` (from `assets/logos/RedHat-logo-inline.svg`). Preserve aspect ratio; never stretch, recolour, or AI-generate logos. **Open Innovation Labs footer is opt-in only.**
 5. **Output**: a single `.html` file named `<topic>-<date>.html` (e.g. `1to1-23-jun-26.html`).
+
+Reference fidelity deck: `test/taco-initiative-10-aug-26.html`.
 
 ---
 
 ## 3. Presentation-Specific Constants
 
-These extend the branding rule for slide layouts only:
-
 | Property | Value |
 |----------|-------|
-| Light grey (slide backgrounds) | `#f5f5f5` |
-| Dark grey (captions) | `#595959` |
+| Light grey (cards / table headers) | `#f5f5f5` |
+| Dark grey (secondary text) | `#595959` |
+| Caption grey | `#999999` |
+| Deep red (visual panels) | `#5F0000` |
 | Slide aspect ratio | 16:9 (max 1400 × 900px) |
 | Font stack fallback | `'Red Hat Display', 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif` |
 
@@ -77,36 +85,26 @@ These extend the branding rule for slide layouts only:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><!-- Deck title --></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;700&family=Red+Hat+Text:wght@300;400;500;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>/* === PASTE FULL CSS FROM base-presentation.html === */</style>
+  <!-- Google Fonts: Red Hat Display / Text / Mono -->
+  <style>/* === PASTE FULL CSS FROM rh-standard-styles.css === */</style>
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
   <div class="presentation-container">
     <div class="deck-container">
 
-      <!-- SLIDE 1: TITLE (always first) -->
+      <!-- SLIDE 1: TITLE SPLIT -->
       <div class="slide active title-slide"> ... </div>
 
-      <!-- SLIDE N: CONTENT SLIDES -->
+      <!-- CONTENT SLIDES -->
       <div class="slide"> ... </div>
 
-      <!-- LAST SLIDE: CLOSING (title-slide variant) -->
-      <div class="slide title-slide"> ... </div>
+      <!-- LAST: ASK / CLOSING -->
+      <div class="slide title-slide is-ask"> ... </div>
 
     </div>
   </div>
-
-  <!-- Navigation bar -->
-  <div class="navigation">
-    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">&lsaquo;</button>
-    <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides"></span></span>
-    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">&rsaquo;</button>
-  </div>
-
-  <script>/* === PASTE NAV JS FROM base-presentation.html === */</script>
+  <!-- navigation + nav JS from base-presentation.html -->
 </body>
 </html>
 ```
@@ -117,72 +115,89 @@ These extend the branding rule for slide layouts only:
 
 | Slide Type | CSS Class(es) | When to Use |
 |-----------|---------------|-------------|
-| Title / Closing | `.slide.title-slide` | First and last slide; full-bleed red gradient |
-| Content (standard) | `.slide` + `.slide-header` | Every information slide |
-| Agenda | `.slide` + `<ul>` | Second slide; list of topics |
-| Metrics | `.slide` + `.metric-grid` + `.metric-card` | KPIs, highlights (2–4 cards) |
-| Bar Chart | `.slide` + `.bar-chart` | Category comparison with percentages |
-| Quotes | `.slide` + `.quote-grid` + `.quote` | Verbatim feedback or testimonials |
-| Challenge List | `.slide` + `.challenge-list` | Pain points, blockers, requirements |
-| Recommendations | `.slide` + `.rec-grid` + `.rec-card` | Action items, next steps |
-| Stop / Step Grid | `.slide` + `.stops-grid` + `.stop-card` | Journey stages, numbered steps (4 per row) |
-| Tech Tile Grid | `.slide` + `.tech-grid` + `.tech-tile` | Product/solution portfolio (3-col grid) |
-| Data Table | `.slide` + `.leads-table` | Tabular data: accounts, comparisons |
-| Two-Column | `.slide` + `.two-col` | Side-by-side content panels |
-| Dark Contrast Panel | `.dark-panel` | Problem/solution pairs with dark card |
+| Title (split) | `.slide.title-slide` + `.title-visual` + `.title-copy` | Opening slide; visual left, copy right |
+| Ask (TITLE_1) | `.slide.title-slide.is-ask` | Red band + white footer, social column, left ticks |
+| Thank you | `.slide.title-slide.is-thankyou` | Same TITLE_1 shell as ask |
+| Content (standard) | `.slide` + `.slide-top` + `.slide-title` + `.title-accent` | Default information slide |
+| Agenda / bullet list | `.content-list` (+ `.is-centered` title) | Agenda, problem lists, next steps |
+| Metric strip | `.metric-strip` + `.metric-item` | KPIs with vertical hairline dividers (default) |
+| Metric cards (legacy) | `.metric-grid` + `.metric-card` | Only if user asks for card style |
+| Two-column | `.two-col` + `.col` + `.col-title` | Comparisons, before/after |
+| Pillar cards | `.pillar-grid` + `.pillar-card` | 3–4 equal foundations / themes |
+| Stop / Step grid | `.stops-grid` + `.stop-card` | Numbered journey stages |
+| Quote feature | `.quote-feature` | Single testimonial with visual |
+| Quote grid (legacy) | `.quote-grid` + `.quote` | Many short feedback quotes |
+| Recommendations | `.rec-grid` + `.rec-card` | Action items |
+| Tech tile grid | `.tech-grid` + `.tech-tile` | Product/solution portfolio |
+| Data table | `.leads-table` | Tabular options / comparisons |
+| Bar chart | `.bar-chart` | Category percentages |
+| Challenge list | `.challenge-list` | Pain points with emphasis labels |
+| Dark contrast panel | `.dark-panel` | Problem/solution dark callout |
 
-Detailed markup patterns for each: see `references/html-elements/`.
+Detailed markup: `references/html-elements/`.
 
 ---
 
 ## 6. Standard Content Slide Pattern
 
-Every non-title slide follows this pattern:
+Every content slide includes **two small vertical red ticks** (top-left + bottom-left), confidential top-right, and Logo A bottom-right.
 
 ```html
 <div class="slide">
-  <div class="slide-header">
-    <svg class="rh-logo" viewBox="0 0 613 145" xmlns="http://www.w3.org/2000/svg">
-      <path fill="#e00" d="M127.47,83.49c12.51,0,30.61-2.58,30.61-17.46a14,14,0,0,0-.31-3.42l-7.45-32.36c-1.72-7.12-3.23-10.35-15.73-16.6C124.89,8.69,103.76.5,97.51.5,91.69.5,90,8,83.06,8c-6.68,0-11.64-5.6-17.89-5.6-6,0-9.91,4.09-12.93,12.5,0,0-8.41,23.72-9.49,27.16A6.43,6.43,0,0,0,42.53,44c0,9.22,36.3,39.45,84.94,39.45M160,72.07c1.73,8.19,1.73,9.05,1.73,10.13,0,14-15.74,21.77-36.43,21.77C78.54,104,37.58,76.6,37.58,58.49a18.45,18.45,0,0,1,1.51-7.33C22.27,52,.5,55,.5,74.22c0,31.48,74.59,70.28,133.65,70.28,45.28,0,56.7-20.48,56.7-36.65,0-12.72-11-27.16-30.83-35.78"/>
-      <path d="M579.74,92.8c0,11.89,7.15,17.67,20.19,17.67a52.11,52.11,0,0,0,11.89-1.68V95a24.84,24.84,0,0,1-7.68,1.16c-5.37,0-7.36-1.68-7.36-6.73V68.3h15.56V54.1H596.78v-18l-17,3.68V54.1H568.49V68.3h11.25Zm-53,.32c0-3.68,3.69-5.47,9.26-5.47a43.12,43.12,0,0,1,10.1,1.26v7.15a21.51,21.51,0,0,1-10.63,2.63c-5.46,0-8.73-2.1-8.73-5.57m5.2,17.56c6,0,10.84-1.26,15.36-4.31v3.37h16.82V74.08c0-13.56-9.14-21-24.39-21-8.52,0-16.94,2-26,6.1l6.1,12.52c6.52-2.74,12-4.42,16.83-4.42,7,0,10.62,2.73,10.62,8.31v2.73a49.53,49.53,0,0,0-12.62-1.58c-14.31,0-22.93,6-22.93,16.73,0,9.78,7.78,17.24,20.19,17.24m-92.44-.94h18.09V80.92h30.29v28.82H506V36.12H487.93V64.41H457.64V36.12H439.55ZM370.62,81.87c0-8,6.31-14.1,14.62-14.1A17.22,17.22,0,0,1,397,72.09V91.54A16.36,16.36,0,0,1,385.24,96c-8.2,0-14.62-6.1-14.62-14.09m26.61,27.87h16.83V32.44l-17,3.68V57.05a28.3,28.3,0,0,0-14.2-3.68c-16.19,0-28.92,12.51-28.92,28.5a28.25,28.25,0,0,0,28.4,28.6,25.12,25.12,0,0,0,14.93-4.83ZM320,67c5.36,0,9.88,3.47,11.67,8.83H308.47C310.15,70.3,314.36,67,320,67M291.33,82c0,16.2,13.25,28.82,30.28,28.82,9.36,0,16.2-2.53,23.25-8.42l-11.26-10c-2.63,2.74-6.52,4.21-11.14,4.21a14.39,14.39,0,0,1-13.68-8.83h39.65V83.55c0-17.67-11.88-30.39-28.08-30.39a28.57,28.57,0,0,0-29,28.81M262,51.58c6,0,9.36,3.78,9.36,8.31S268,68.2,262,68.2H244.11V51.58Zm-36,58.16h18.09V82.92h13.77l13.89,26.82H292l-16.2-29.45a22.27,22.27,0,0,0,13.88-20.72c0-13.25-10.41-23.45-26-23.45H226Z"/>
-    </svg>
-    <h1>Slide title here</h1>
+  <div class="rh-ticks" aria-hidden="true"></div>
+  <div class="confidential">Update <strong>confidential</strong> designator here</div>
+  <h1 class="slide-title">Slide title here</h1>
+  <div class="title-accent"></div><!-- optional; omit on centered agenda titles -->
+  <div class="slide-content">
+    <!-- component markup -->
   </div>
-  <h2>Optional subheading — one line max</h2>
-  <!-- component markup here -->
+  <div class="slide-footer">
+    <span class="version">Version number here V00000</span>
+    <!-- Logo A inline SVG -->
+  </div>
+</div>
+```
+
+**Agenda / list with icon** (CUSTOM_4_17):
+
+```html
+<h1 class="slide-title is-centered">Agenda</h1>
+<div class="slide-content">
+  <div class="agenda-layout">
+    <ul class="content-list is-bullets is-loose">
+      <li><strong>Topic:</strong> Framing line</li>
+    </ul>
+    <div class="slide-icon"><!-- data-URI or inline SVG --></div>
+  </div>
 </div>
 ```
 
 **Rules**:
-- `.slide-header` always contains the inline SVG **Logo A** + `<h1>` slide title.
-- `<h2>` immediately after `.slide-header` is the subheading (optional but recommended).
-- Never put the logo as an `<img src="...">` — always inline SVG from official assets.
-- Preserve aspect ratio (`height` + `width: auto`); keep clear space ≥ height of the “e” in “Red” (see `skills/red-hat-logo`).
-- Do not stretch, recolour, add shadows/gradients, or AI-generate the logo.
-- **No Open Innovation Labs footer by default.** Only if the user explicitly requests an OIL / Innovation Labs footer: add `class="with-oil-footer"` on `<body>` (enables CSS `::after`). When present, OIL must stay paired with the Red Hat header logo on content slides.
+- Do **not** use the retired `.slide-header` bar.
+- Always include `.rh-ticks` on content slides.
+- Agenda: centered title, **red disc bullets** (`.is-bullets`), one icon on the right — no `.title-accent`.
+- Open content (metrics/pillars): left title + optional short `.title-accent`.
+- **No OIL footer by default.**
 
 ---
 
-## 7. Title Slide Pattern
+## 7. Title Slide (dark left rail) + Ask
 
 ```html
 <div class="slide active title-slide">
-  <div class="title-content">
+  <div class="confidential">Update <strong>confidential</strong> designator here</div>
+  <div class="title-rail" aria-hidden="true"><span class="title-rail-accent"></span></div>
+  <div class="title-copy">
     <h1 class="main-title">Presentation title</h1>
-    <p class="subtitle">Event or date</p>
+    <p class="subtitle">Subtitle</p>
   </div>
-  <div class="presenters">
-    <div class="presenter">
-      <div class="presenter-name">Full Name</div>
-      <div class="presenter-title">Job title</div>
-    </div>
-  </div>
+  <div class="slide-footer"><!-- Logo A --></div>
 </div>
 ```
 
-- Background: `linear-gradient(135deg, #ee0000 0%, #cc0000 100%)`.
-- No header logo or footer logo on title/closing slides (full-bleed red; if a logo were ever required on red, use one-colour white only — see logo skill).
-- For a closing slide: omit `.presenters`, increase `font-size` on `.main-title`.
+- Opening: left rail `#292929` (~7.23% width) with short red accent at the bottom of the rail; main title `#EE0000`.
+- Ask / thank-you (TITLE_1): **red band (~86%)** + **white footer (~14%)**, white title/body left, social links right, Logo A in the white footer, `.rh-ticks` on the left.
+- Opening rail titles hide `.rh-ticks`; ask/thank-you keep them.
 
 ---
 
@@ -190,74 +205,74 @@ Every non-title slide follows this pattern:
 
 | File | Use |
 |------|-----|
-| `.cursor/rules/branding.mdc` | Condensed brand shorthand (defers to RHDS when conflicting) |
-| `skills/rhds/SKILL.md` | **Golden** digital design system (ux.redhat.com) |
-| `skills/red-hat-logo/SKILL.md` | **Golden** logo / trademark standards (brand.redhat.com) |
-| `skills/rh-ai-guidelines/SKILL.md` | AI UX language (RHDS ai-guidelines submodule) |
-| `skills/red-hat-icons/SKILL.md` | Icon set selection, auto-pick, catalog (`@rhds/icons`) |
-| `assets/logos/RedHat-logo.svg` | Source for inline SVG (copy path data) |
-| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-Standard-RGB.svg` | OIL footer (light) — **only when user opts in** |
-| `assets/logos/Logo-Red_Hat-Open_Innovation_Labs-A-White-RGB.svg` | OIL on dark — **only when user opts in** |
-| `template/base-presentation.html` | Canonical copy-paste starting point |
-| `template/component-library.html` | Live demo of every component |
+| `.cursor/rules/branding.mdc` | Condensed brand shorthand |
+| `skills/rhds/SKILL.md` | Golden digital design system |
+| `skills/red-hat-color/SKILL.md` | Brand color palette, semantics, a11y |
+| `skills/red-hat-color/references/palette.yaml` | Full brand swatch tokens |
+| `skills/red-hat-logo/SKILL.md` | Logo / trademark standards |
+| `skills/rh-ai-guidelines/SKILL.md` | AI UX language |
+| `skills/red-hat-icons/SKILL.md` | Icon set selection |
+| `assets/logos/RedHat-logo-inline.svg` | Source for inline Logo A |
+| `assets/product-brand/` | Product logos + technology icons (Brand Portal / official managed-files) |
+| `skills/red-hat-logo/references/product-catalog.yaml` | Product keyword → logo/tech-icon map |
+| `template/rh-standard-styles.css` | Canonical CSS (paste into decks) |
+| `template/base-presentation.html` | Starting skeleton |
+| `template/component-library.html` | Live demo of components |
 | `references/html-elements/*.yaml` | Per-component markup + constraints |
+| `test/taco-initiative-10-aug-26.html` | RH Standard fidelity reference |
+| `references/rh-standard-layouts.yaml` | OOXML-derived layout geometry (title rail, chrome, placeholders) |
+| `references/rh-standard-layouts/xml/` | Source layout/master/theme XML from the Standard PPTX |
+| `assets/rh-standard/` | Logos, icons, photos extracted from the Standard PPTX |
 
 ---
 
 ## 9. Confidentiality Designator
 
-Add to title slide when classification is required:
+On title slides:
 
 ```html
 <div class="confidential">CONFIDENTIAL — Red Hat associates only</div>
 ```
 
+On content slides, optional text in `.slide-top` (right side).
+
 ---
 
 ## 10. Print / PDF Export
 
-Follow the branding rule's print guidance (Section 8). Additionally for presentations:
-
 1. Open in **Chrome** or **Edge** (Safari strips backgrounds).
-2. `Ctrl+P` → "Save as PDF" → Landscape, Margins: None, Background graphics: On.
-3. Each slide prints as one landscape page via `break-after: page`.
+2. `Ctrl+P` / `Cmd+P` → Save as PDF → Landscape, Margins: None, Background graphics: On.
+3. Include the full `@media print` block from `template/rh-standard-styles.css`.
 
-The `@media print` block in `template/base-presentation.html` must:
-- Show all slides simultaneously (`display: flex !important`).
-- Hide `.navigation` and `.progress-bar`.
-- Force brand colours with `print-color-adjust: exact`.
-- Override `.dark-panel` to a light card with red left border for readability.
-
-When generating a new deck, always include the full `@media print` block from the template. Never strip or abbreviate it. Do not hardcode a slide count — the JS auto-detects it.
-
-See `references/html-elements/print-guide.yaml` for the complete print CSS block.
+See `references/html-elements/print-guide.yaml`.
 
 ---
 
 ## 11. Generating a New Deck — Checklist
 
-- [ ] Start from `template/base-presentation.html`
+- [ ] Start from `template/base-presentation.html` / `rh-standard-styles.css`
 - [ ] Set `<title>` to the deck name
-- [ ] Slide 1: title slide with presenter names and date (sentence case)
-- [ ] Slide 2: agenda (if deck has 5+ slides)
-- [ ] Content slides: pick component type, apply correct CSS classes
-- [ ] Last slide: closing title slide
-- [ ] All text uses 'Red Hat Text' for body, 'Red Hat Display' for headings
-- [ ] UX Black `#151515` used (not `#000000`)
+- [ ] Slide 1: title **split** (visual + copy), sentence case
+- [ ] Slide 2: agenda with centered title when deck has 5+ slides
+- [ ] Content slides: `.slide-top` logo + `.slide-title` + `.title-accent`
+- [ ] KPIs use `.metric-strip` (not cards) unless asked otherwise
+- [ ] Last slide: `.title-slide.is-ask` or `.title-slide.is-thankyou` (full-bleed red)
+- [ ] Red Hat Display for headings, Red Hat Text for body
+- [ ] UX Black `#151515` (not `#000000`)
 - [ ] Sentence case on all headlines
-- [ ] No external image references (inline SVG or data URIs only)
-- [ ] Logos follow `skills/red-hat-logo` (Logo A header, clear space, no stretch/AI)
-- [ ] No OIL / Innovation Labs footer unless the user explicitly requested it (`with-oil-footer`)
-- [ ] Icons follow `skills/red-hat-icons/SKILL.md` (prefer `@rhds/icons` / red-hat-icons; inline SVG)
+- [ ] No external image dependencies at runtime (inline SVG or data URIs)
+- [ ] Logos follow `skills/red-hat-logo`
+- [ ] No OIL footer unless explicitly requested
+- [ ] Icons follow `skills/red-hat-icons/SKILL.md`
 - [ ] Full `@media print` block included
-- [ ] Nav JS auto-detects slide count (no hardcoded number)
+- [ ] Nav JS auto-detects slide count
 
 ---
 
 ## 12. PPTX Reference (legacy)
 
-The original Red Hat Standard PPTX template rules are preserved in:
-- `references/elements/` — per-element PPTX constraints (**aligned to branding.mdc / logo / icons skills**)
+Original Red Hat Standard PPTX element constraints remain in:
+- `references/elements/` — per-element PPTX constraints
 - `references/sections/` — section-level PPTX narrative patterns
 
-These apply when the user explicitly requests a PowerPoint file. Prefer `references/html-elements/` for HTML decks.
+Use only when the user explicitly requests a PowerPoint file. Prefer `references/html-elements/` for HTML decks.

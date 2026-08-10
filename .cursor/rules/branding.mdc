@@ -8,25 +8,34 @@ alwaysApply: true
 
 When generating UI, CSS, or documentation, adhere strictly to these Red Hat guidelines.
 
+> **Golden source for brand color:** [Color — Brand Standards](https://www.redhat.com/en/about/brand/standards/color) — follow `skills/red-hat-color/SKILL.md` + `skills/red-hat-color/references/palette.yaml`.  
 > **Golden source for digital UI:** [Red Hat Design System](https://github.com/RedHat-UX/red-hat-design-system) ([ux.redhat.com](https://ux.redhat.com)).  
-> This rule is a condensed agent shorthand. If it conflicts with RHDS foundations/tokens/elements, **RHDS wins**.  
-> See `skills/rhds/SKILL.md`. AI-specific UX: `skills/rh-ai-guidelines/SKILL.md`. Icons: `skills/red-hat-icons/SKILL.md`. Logos/trademarks: `skills/red-hat-logo/SKILL.md`.
+> Conflict order: Brand color page (palette + meaning) → RHDS/PatternFly (UI components) → this rule (shorthand).  
+> See also: `skills/rhds/SKILL.md`, `skills/rh-ai-guidelines/SKILL.md`, `skills/red-hat-icons/SKILL.md`, `skills/red-hat-logo/SKILL.md`.
 
-## 1. Color Palette (Core)
-- **Red Hat Red:** `#ee0000` (Brand identity only — never for errors or danger states).
-- **Dark Red:** `#cc0000` (Gradients and hover states paired with Red Hat Red).
-- **UX Black:** `#151515`.
-- **White:** `#ffffff`.
+## 1. Color — Core (brand.redhat.com)
+- **red-50 (Red Hat red):** `#ee0000` — brand accent only; **never** for error/decrease/negative. Include pops of red in every branded piece; do not flood.
+- **red-60:** `#a60000` · **red-70:** `#5f0000` (deep accents / panels). Do not invent `#cc0000`.
+- **gray-95 (UX black):** `#151515` · **white:** `#ffffff` · **black:** `#000000`.
+- **gray-10:** `#f2f2f2` (light surfaces) · **gray-60:** `#4d4d4d` (secondary text) · **gray-80:** `#292929` (dark chrome/rails).
+- Full swatches + secondary/expressive/people palettes: `skills/red-hat-color/references/palette.yaml`.
+- Secondary (orange/yellow/teal/purple): with core only; max 1–2 families per composition. Information palette = status/links only, not decoration.
 
-## 2. Extended Neutrals
-- **Light Grey:** `#f5f5f5` (Backgrounds, cards, alternating rows).
-- **Dark Grey:** `#595959` (Secondary text, captions).
+## 2. Color — Semantic associations
+| Meaning | Token | Hex |
+|---------|-------|-----|
+| Brand | red-50 | `#ee0000` |
+| Error / decrease | danger-orange-50 | `#f0561d` |
+| Warning | yellow-30 | `#ffcc17` |
+| Success / increase | success-green-60 | `#3d7317` |
+| Links / interaction | interaction-blue-50 | `#0066cc` |
+| Info / tip | purple-50 | `#5e40be` |
+| Null / disabled | gray | e.g. `#707070` |
 
-## 3. Contextual Colors
-- **Success:** `#3d7317` (success-green-60).
-- **Error/Danger:** `#f0561d` (danger-orange-50).
-- **Warning:** `#f8ce1c` (yellow-30).
-- **Info/Links:** `#0066cc` (interaction-blue-50).
+## 3. Color — Don'ts & a11y (brand)
+- No off-palette hexes; no AI art colors left uncorrected; no invented gradients.
+- Never use color alone for meaning — add labels/icons.
+- WCAG AA: small text ≥ 4.5:1; large text/icons ≥ 3:1.
 
 ## 4. Typography
 - **Headings:** Use 'Red Hat Display'.
@@ -75,8 +84,10 @@ When generating UI, CSS, or documentation, adhere strictly to these Red Hat guid
 - Hide navigation and progress UI in print.
 
 ## 10. Documentation Sources
-- **RHDS (golden, digital):** https://github.com/RedHat-UX/red-hat-design-system · https://ux.redhat.com
+- **Color (golden, brand):** https://www.redhat.com/en/about/brand/standards/color · `skills/red-hat-color/`
+- **RHDS (golden, digital UI):** https://github.com/RedHat-UX/red-hat-design-system · https://ux.redhat.com
 - **Logo standards (golden, trademarks):** https://www.redhat.com/en/about/brand/standards/logo
+- **Product logos / tech icons:** https://www.redhat.com/en/about/brand/standards/product-logos · `assets/product-brand/`
 - Brand Standards: https://www.redhat.com/en/about/brand/standards
 - Red Hat Icons: https://github.com/RedHat-UX/red-hat-icons
 - UI Icons: https://www.redhat.com/en/about/brand/standards/icons/ui-icons

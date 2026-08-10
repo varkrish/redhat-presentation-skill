@@ -1,47 +1,53 @@
-skill_id: rh-html-metric-card
+skill_id: rh-html-metric-strip
 type: html-element
-name: Metric Card
-css_class: metric-grid > metric-card
+name: Metric Strip
+css_class: metric-strip > metric-item
 description: >-
-  KPI highlight card with a large bold number/stat and a short label beneath it.
-  Cards are arranged in a horizontal flex row (.metric-grid).
+  Default KPI layout for Red Hat Standard HTML decks. Large red values with short
+  captions, separated by vertical hairline dividers — not bordered cards.
 
 when_to_use:
-  - Executive summary or highlights slides with 2–4 key numbers.
-  - Event stats (attendance, completions, satisfaction scores).
-  - ROI figures, market data, progress metrics.
-  - Maximum 4 cards per slide — use 2 or 3 for maximum visual impact.
+  - Executive summary or highlights with 2–4 key numbers.
+  - Prefer this over .metric-card for all new decks.
+  - Maximum 4 items per strip.
 
 constraints:
-  - Value text: 2.2em, font-weight 700, color var(--rh-red).
-  - Label text: 0.75em, font-weight 700, below value.
-  - Each card has a red 5px left border.
-  - Cards must all be the same height — use align-items:stretch on .metric-grid.
-  - Never use more than 4 cards in a single .metric-grid row.
-  - Source citation required below the slide if stats are externally sourced.
+  - Value: Red Hat Display, ~3.4em, color #EE0000, weight 500.
+  - Label: short caption under the value (1–3 lines), centered.
+  - Dividers are 1px vertical hairlines between items (CSS ::before).
+  - Optional .slide-caption below for source/methodology.
+  - Never use colour alone — labels carry the meaning.
 
 html_pattern: |
-  <div class="metric-grid" style="margin-top: 24px; align-items: stretch;">
-    <div class="metric-card">
-      <div class="value">125</div>
-      <div class="label">Total Participants</div>
+  <h1 class="slide-title">By the numbers</h1>
+  <div class="title-accent"></div>
+  <div class="slide-content">
+    <div class="metric-strip">
+      <div class="metric-item">
+        <div class="value">73%</div>
+        <div class="label">Primary metric description in one or two short lines</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">18</div>
+        <div class="label">Secondary metric description</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">Zero</div>
+        <div class="label">Tertiary metric description</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">100%</div>
+        <div class="label">Fourth metric description</div>
+      </div>
     </div>
-    <div class="metric-card">
-      <div class="value">92%</div>
-      <div class="label">Completion Rate</div>
-    </div>
-    <div class="metric-card">
-      <div class="value">4.7</div>
-      <div class="label">Avg Satisfaction (out of 5)</div>
-    </div>
+    <p class="slide-caption">Source or methodology note.</p>
   </div>
 
-extended_variant: |
-  <!-- Metric card with additional paragraph content -->
-  <div class="metric-card">
-    <div class="label">Status</div>
-    <div class="value" style="font-size: 1.6em;">Delivered</div>
-    <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.95em;">
-      Short description of this metric or achievement.
-    </p>
+legacy_cards: |
+  <!-- Only if the user explicitly asks for card-style metrics -->
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="value">125</div>
+      <div class="label">Total participants</div>
+    </div>
   </div>

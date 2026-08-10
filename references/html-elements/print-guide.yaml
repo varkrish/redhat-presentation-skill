@@ -31,6 +31,8 @@ what_the_print_block_does:
   - ".navigation and .progress-bar are hidden."
   - "print-color-adjust: exact on every coloured element — prevents browsers stripping backgrounds."
   - "Colour values hardcoded as hex (not var(--rh-red)) in !important overrides for maximum compatibility."
+  - "Source of truth: template/rh-standard-styles.css (also inlined in base-presentation.html)."
+  - "RH Standard classes covered: .title-visual, .title-accent, .metric-strip, .pillar-card, .quote-feature."
 
 dark_panel_print_behaviour:
   problem: >-

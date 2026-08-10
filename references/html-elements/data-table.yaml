@@ -13,12 +13,12 @@ when_to_use:
   - Keep to under 8 rows for readability within a single slide.
 
 constraints:
-  - Always use table-layout: fixed with explicit width% on th/td elements.
-  - Total column widths must sum to 100%.
-  - Header row: background var(--rh-gray-light), font-weight bold.
-  - Even rows: background #f9f9f9 (via :nth-child(even)).
-  - Font size: 0.85em — do not go smaller than 0.75em.
-  - Wrap the table in .table-container for margin/overflow control.
+  - Pair with RH Standard chrome: .slide-title + .title-accent (not .slide-header).
+  - Prefer optional column widths; table-layout: fixed when columns risk overflow.
+  - Header row: background #f5f5f5, bottom border 2px #EE0000.
+  - Row separators: light bottom borders (no heavy outer grid).
+  - Font size: ~0.9em — do not go smaller than 0.75em.
+  - Optional .slide-caption under the table for footnotes.
   - Do not use a table for data that would be better as a bar chart or card list.
 
 html_pattern: |
