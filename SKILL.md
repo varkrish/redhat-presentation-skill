@@ -59,7 +59,7 @@ When asked to create a Red Hat presentation:
 4. **Logo rule**: follow `skills/red-hat-logo/SKILL.md`. Content slides use inline SVG **Logo A** in `.slide-top` (from `assets/logos/RedHat-logo-inline.svg`). Preserve aspect ratio; never stretch, recolour, or AI-generate logos. **Open Innovation Labs footer is opt-in only.**
 5. **Output**: a single `.html` file named `<topic>-<date>.html` (e.g. `1to1-23-jun-26.html`).
 
-Reference fidelity deck: `test/taco-initiative-10-aug-26.html`.
+Reference demos: `template/base-presentation.html` and `template/component-library.html`.
 
 ---
 
@@ -219,7 +219,6 @@ Every content slide includes **two small vertical red ticks** (top-left + bottom
 | `template/base-presentation.html` | Starting skeleton |
 | `template/component-library.html` | Live demo of components |
 | `references/html-elements/*.yaml` | Per-component markup + constraints |
-| `test/taco-initiative-10-aug-26.html` | RH Standard fidelity reference |
 | `references/rh-standard-layouts.yaml` | OOXML-derived layout geometry (title rail, chrome, placeholders) |
 | `references/rh-standard-layouts/xml/` | Source layout/master/theme XML from the Standard PPTX |
 | `assets/rh-standard/` | Logos, icons, photos extracted from the Standard PPTX |
